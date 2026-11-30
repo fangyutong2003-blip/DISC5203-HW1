@@ -74,7 +74,7 @@ def figures(results):
         ax.margins(y=.16)
     fig.suptitle('Same assembly and response-reading procedure; different declared buildings');fig.tight_layout();save(fig,'Three_Building_Comparison.png')
     broken=results[0]['sensitivities']['broken_model'];fig,axes=plt.subplots(1,2,figsize=(9,3.8));ratios=broken['all_period_ratios_to_correct']
-    axes[0].plot(np.arange(1,len(ratios)+1),ratios,'o',ms=3);axes[0].axhline(1/np.sqrt(2),color='#b33939',ls='--',label='1/sqrt(2) prediction');axes[0].set(xlabel='Mode',ylabel='Broken / correct period',title='Omitted 0.5 stiffness factor');axes[0].legend(fontsize=8)
+    axes[0].plot(np.arange(1,len(ratios)+1),ratios,'o',ms=3);axes[0].axhline(1/np.sqrt(2),color='#b33939',ls='--',label='1/sqrt(2) = 0.7071 prediction');axes[0].set(xlabel='Mode',ylabel='Broken / correct period',title='Omitted 0.5 stiffness factor',ylim=(.68,.74));axes[0].ticklabel_format(axis='y',style='plain',useOffset=False);axes[0].legend(fontsize=8)
     axes[1].bar(['Correct','Broken'],[1,broken['displacement_ratio_to_correct']],color=['#185e63','#b33939']);axes[1].set(ylabel='Fixed-load maximum drift / correct drift',title='Same load, same mass and geometry');fig.tight_layout();save(fig,'Plan3_Broken_Model.png')
 
 
@@ -226,7 +226,9 @@ def build_report(results):
 
 def main():
     results=[json.loads((HW/'outputs'/name/'results.json').read_text())for name in NAMES]
-    figures(results);build_report(results)
+    figures(results)
+    from restructure_report import build_review_report
+    build_review_report(results)
     print('Built continuous English review report, comparison CSV and',len(list(FIG.glob('*.png'))),'figures from results.json')
 
 

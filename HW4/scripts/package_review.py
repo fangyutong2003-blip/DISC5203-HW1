@@ -1,7 +1,9 @@
 """Preserve a complete tracked review snapshot, readable history and verified ZIP."""
 from datetime import datetime,timezone
+import argparse
 import hashlib
 import json
+import re
 from pathlib import Path,PurePosixPath
 import shutil
 import subprocess
@@ -20,7 +22,10 @@ def sha(data):return hashlib.sha256(data).hexdigest()
 
 
 def main():
-    folder=Path.home()/'Desktop/DISC5203_HW4_Review_Fangyutong_21353319_2026-11-30'
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--revision',default='');args=parser.parse_args()
+    if args.revision and not re.fullmatch(r'[A-Za-z0-9_-]+',args.revision):raise ValueError('Invalid revision name')
+    suffix='_'+args.revision if args.revision else''
+    folder=Path.home()/('Desktop/DISC5203_HW4_Review_Fangyutong_21353319_2026-11-30'+suffix)
     archive=folder.with_suffix('.zip')
     if folder.exists()or archive.exists():raise FileExistsError('Previous review preserved; choose a new delivery revision')
     if subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=ROOT).strip():raise ValueError('Commit tracked edits before packaging')
@@ -41,6 +46,7 @@ Student: Fangyutong,21353319. Date:2026-11-30. Source commit: `{head}`.
 This is an English computational review draft, not a student-signed final submission. The student has not approved the briefing, spectrum basis or final verdict. L10/Appendix A are unavailable and the NIST comparative model remains conditional.
 
 1. Read [the continuous English report](HW4_Final_Report.md).
+   The [rendered PDF](output/pdf/HW4_Reading_Report_R2.pdf) and [HTML reading edition](HW4_Reading_Report_R2.html) provide real tables and embedded/displayed figures. The earlier [Step09 report](HW4_Step_09_Review_Report.md) is retained.
 2. Inspect [pending student review](HW4/records/Student_Review_Pending.md) and [the actual iteration log](HW4/records/Iteration_Log.md).
 3. Inspect [actual independent numerical checks](HW4/records/Step_05_Independent_Validation.json) and REVIEW_VALIDATION.json.
 4. Use [reproduction instructions](HW4/README.md). No Git or API key is needed to inspect retained numerical results.
@@ -79,7 +85,8 @@ Repository branch: https://github.com/fangyutong2003-blip/DISC5203-HW1/tree/code
              'extracted_numerical_and_links_passed':True,'archive_all_file_hashes_passed':True,
              'status':'Review draft; human briefing/spectrum/verdict still pending'}
     archive.with_suffix('.sha256.txt').write_text(receipt['sha256']+'  '+archive.name+'\n',encoding='utf-8')
-    write(ROOT/'HW4/records/Step_09_Review_Delivery.json',receipt);print(json.dumps(receipt,indent=2))
+    receipt_name='Step_10_Review_'+args.revision+'_Delivery.json'if args.revision else'Step_09_Review_Delivery.json'
+    write(ROOT/'HW4/records'/receipt_name,receipt);print(json.dumps(receipt,indent=2))
 
 
 if __name__=='__main__':main()

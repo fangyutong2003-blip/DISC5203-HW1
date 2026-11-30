@@ -4,6 +4,8 @@ Student: Fangyutong,21353319. Course: DISC5203. Date started:2026-11-30. Final d
 
 The English report is at the repository root as HW4_Final_Report.md. This is a review draft until the student confirms the briefing, spectrum and engineering verdict. No LMS submission is implied.
 
+The R2 reading edition is [the rendered PDF](../output/pdf/HW4_Reading_Report_R2.pdf), with [a browser-readable HTML edition](../HW4_Reading_Report_R2.html). The first two pages give the main model, results, judgements and open decisions. The [Step09 report](../HW4_Step_09_Review_Report.md) remains unchanged as earlier evidence. The current body describes only the adopted version; history and process links are collected in the appendices.
+
 ## Start with the review record
 
 - [Actual student instruction](records/Step_00_Student_Instructions.md)
@@ -36,10 +38,15 @@ python HW4/scripts/member_readout.py
 python HW4/scripts/compatibility_diagnostic.py
 python HW4/scripts/independent_checks.py HW4/outputs/Plan3/results.json HW4/outputs/Eccentric_Core_Demonstrator/results.json HW4/outputs/NIST_Conditional/results.json --report HW4/records/Step_05_Independent_Validation.json
 python HW4/scripts/make_report.py
+python HW4/scripts/render_report.py
 python HW4/scripts/verify_project.py
 ```
 
 A replay may change timestamps, floating-point roundoff and arbitrary eigenvector signs. It does not constitute a new student prediction, approval, source reading or independently verified spectrum.
+
+Rendering uses reportlab and pypdf. The delivered PDF used the bundled Python document runtime, separately from the numerical interpreter. The renderer locates fonts through platform candidates and embeds available TrueType fonts; it does not require a single Windows-only font path. It embeds real images and tables, and writes a rendering audit. HTML preserves relative image paths; PDF evidence links target the public HW4 branch. Inspect the output pages before delivery.
+
+Run `python HW4/scripts/audit_reading_pdf.py --render-pages` with pypdfium2 available to audit the actual PDF and save page images. The `--visual-review-complete` flag must only be used after inspecting those pages; it records agent visual inspection, not student engineering approval. The R2 review package uses `python HW4/scripts/package_review.py --revision R2` and preserves the older review folder/ZIP.
 
 ## Git and actual staged-data hooks
 

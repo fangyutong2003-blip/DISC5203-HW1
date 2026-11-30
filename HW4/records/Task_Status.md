@@ -15,5 +15,6 @@ Date: 2026-11-30. Student final review is pending. All agent-authored interpreta
 | Workflow | Pre-solve Git freezes, raw logs, language/syntax and staged numerical hook, actual damaged-fixture rejection and repair | Retained; meaningful commits ongoing |
 | Student briefing/predictions/verdict | Actual instruction and separate agent proposal retained | Student confirmation and personal judgement PENDING |
 | Course spectrum/source review | L10/Appendix A not found among supplied downloads | PENDING; current illustrative spectrum must be reviewed |
+| R2 report presentation | Current-result main body, two-page summary, separate historical draft, real rendered PDF/HTML | Revised; underlying engineering assumptions and human approval status unchanged |
 
 The final due date is2026-12-03. Checkpoint2026-11-26 has passed. No LMS upload or teacher message is implied by local progress or Git commits.

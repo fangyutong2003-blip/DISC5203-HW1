@@ -1,0 +1,211 @@
+{
+  "scope": "Rendered tables/images and portable PDF links; numerical results are unchanged",
+  "source_md_sha256": "566cc009041486f0eabc667b04a1c9d27c88f4b674c01be8e5647b08699a3f15",
+  "pdf_sha256": "b32ddd01ccbf194182ac1c5866745914573e016c95fd9bc6c0485d4a86c05be5",
+  "pdf": "C:\\Users\\099fyt\\Documents\\computer method\\output\\pdf\\HW4_Reading_Report_R2.pdf",
+  "html": "C:\\Users\\099fyt\\Documents\\computer method\\HW4_Reading_Report_R2.html",
+  "fonts": {
+    "Body": "C:\\Windows\\Fonts\\arial.ttf",
+    "BodyBold": "C:\\Windows\\Fonts\\arialbd.ttf",
+    "BodyItalic": "C:\\Windows\\Fonts\\ariali.ttf",
+    "Mono": "C:\\Windows\\Fonts\\consola.ttf"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "text_characters": 1688,
+      "image_count": 1,
+      "raw_markdown_image_syntax": false,
+      "raw_table_delimiter": false
+    },
+    {
+      "page": 2,
+      "text_characters": 2311,
+      "image_count": 0,
+      "raw_markdown_image_syntax": false,
+      "raw_table_delimiter": false
+    },
+    {
+      "page": 3,
+      "text_characters": 2973,
+      "image_count": 0,
+      "raw_markdown_image_syntax": false,
+      "raw_table_delimiter": false
+    },
+    {
+      "page": 4,
+      "text_characters": 1228,
+      "image_count": 1,
+      "raw_markdown_image_syntax": false,
+      "raw_table_delimiter": false
+    },
+    {
+      "page": 5,
+      "text_characters": 2040,
+      "image_count": 1,
+      "raw_markdown_image_syntax": false,
+      "raw_table_delimiter": false
+    },
+    {
+      "page": 6,
+      "text_characters": 3247,
+      "image_count": 0,
+      "raw_markdown_image_syntax": false,
+      "raw_table_delimiter": false
+    },
+    {
+      "page": 7,
+      "text_characters": 1615,
+      "image_count": 1,
+      "raw_markdown_image_syntax": false,
+      "raw_table_delimiter": false
+    },
+    {
+      "page": 8,
+      "text_characters": 2145,
+      "image_count": 1,
+      "raw_markdown_image_syntax": false,
+      "raw_table_delimiter": false
+    },
+    {
+      "page": 9,
+      "text_characters": 2142,
+      "image_count": 0,
+      "raw_markdown_image_syntax": false,
+      "raw_table_delimiter": false
+    },
+    {
+      "page": 10,
+      "text_characters": 710,
+      "image_count": 2,
+      "raw_markdown_image_syntax": false,
+      "raw_table_delimiter": false
+    },
+    {
+      "page": 11,
+      "text_characters": 696,
+      "image_count": 2,
+      "raw_markdown_image_syntax": false,
+      "raw_table_delimiter": false
+    },
+    {
+      "page": 12,
+      "text_characters": 2199,
+      "image_count": 0,
+      "raw_markdown_image_syntax": false,
+      "raw_table_delimiter": false
+    }
+  ],
+  "figures_referenced": [
+    "HW4/outputs/figures/Plan3_3D_Model.png",
+    "HW4/outputs/figures/Plan3_Roof_Modes.png",
+    "HW4/outputs/figures/Plan3_Response_Profiles.png",
+    "HW4/outputs/figures/Plan3_Broken_Model.png",
+    "HW4/outputs/figures/Three_Building_Comparison.png",
+    "HW4/outputs/figures/Eccentric_Core_Demonstrator_Roof_Modes.png",
+    "HW4/outputs/figures/Eccentric_Core_Demonstrator_Response_Profiles.png",
+    "HW4/outputs/figures/NIST_Conditional_Roof_Modes.png",
+    "HW4/outputs/figures/NIST_Conditional_Response_Profiles.png"
+  ],
+  "page_count": 12,
+  "visual_inspection_status": "passed",
+  "automated_pdf_checks": {
+    "passed": true,
+    "page_bounds": [
+      {
+        "page": 1,
+        "out_of_safe_bounds": []
+      },
+      {
+        "page": 2,
+        "out_of_safe_bounds": []
+      },
+      {
+        "page": 3,
+        "out_of_safe_bounds": []
+      },
+      {
+        "page": 4,
+        "out_of_safe_bounds": []
+      },
+      {
+        "page": 5,
+        "out_of_safe_bounds": []
+      },
+      {
+        "page": 6,
+        "out_of_safe_bounds": []
+      },
+      {
+        "page": 7,
+        "out_of_safe_bounds": []
+      },
+      {
+        "page": 8,
+        "out_of_safe_bounds": []
+      },
+      {
+        "page": 9,
+        "out_of_safe_bounds": []
+      },
+      {
+        "page": 10,
+        "out_of_safe_bounds": []
+      },
+      {
+        "page": 11,
+        "out_of_safe_bounds": []
+      },
+      {
+        "page": 12,
+        "out_of_safe_bounds": []
+      }
+    ],
+    "sparse_pages": [],
+    "image_occurrences": 9,
+    "portable_https_links": 20,
+    "raw_markdown_image_or_table_markers": false,
+    "first_two_pages_summary_checked": true,
+    "unchanged_numerical_evidence": [
+      {
+        "building": "Plan3",
+        "sha256": "7aa19a7a4e79dda98dfd0ad090271716981b347c032249a481b3e94cf90bb8d4",
+        "matches_pre_editorial_audit": true
+      },
+      {
+        "building": "Eccentric_Core_Demonstrator",
+        "sha256": "51c97f3a532cc64a580184c948705af05aeae40046d12c8203b4ed77ee8a8041",
+        "matches_pre_editorial_audit": true
+      },
+      {
+        "building": "NIST_Conditional",
+        "sha256": "b8d51afc1460fbce493fef316400a7f7fbdf405ecb143d11124a04417aad523d",
+        "matches_pre_editorial_audit": true
+      }
+    ]
+  },
+  "document_runtime_packages": {
+    "reportlab": "4.4.9",
+    "pypdf": "6.21.4",
+    "pypdfium2": "5.13.0"
+  },
+  "visual_review": {
+    "reviewer": "Agent visual inspection, not student engineering approval",
+    "pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "method": "All-page contact sheet plus full-resolution page inspection",
+    "findings": "No clipping/overlap, orphan pages or missing figures; broken-model ratio axis made directly readable"
+  }
+}

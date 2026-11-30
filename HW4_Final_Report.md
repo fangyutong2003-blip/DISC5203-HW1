@@ -1,317 +1,319 @@
-# DISC 5203 Homework 4 - Three-dimensional building earthquake response
+# DISC 5203 - Homework 4
 
-**Student:** Fangyutong  
-**Student ID:** 21353319  
-**Prepared:** 30 November 2026  
-**Status:** Agent-prepared English review draft; student briefing confirmation, source-spectrum review and personal verdict remain pending. Final due 3 December 2026.
+## Five-storey building: earthquake response and engineering judgement
 
-This report extends the retained HW3 state rather than starting a new project. It contains actual continuous spatial OpenSees analyses, not a repetition of isolated floor springs. The original Plan 3 and two declared additional buildings use the same builder, signed post-processing and x-only earthquake procedures. No time-history, nonlinear capacity or verified site-hazard acceptance is claimed.
+**Fangyutong | Student ID 21353319 | Revised 30 November 2026**
 
-Start with the [actual student instruction](HW4/records/Step_00_Student_Instructions.md), [agent-authored pre-solve briefing/predictions](HW4/records/Step_00_PreSolve_Briefing_Proposal.md), [interpretation register](HW4/records/Step_00_Requirements_and_Ambiguities.md), [task status](HW4/records/Task_Status.md), [iteration log](HW4/records/Iteration_Log.md), and [pending human review](HW4/records/Student_Review_Pending.md). Student predictions or approval are not backdated.
+**Review status:** calculations are complete for the stated idealisations. The course spectrum, connection interpretation and student-authored verdict remain unconfirmed. This is an English review draft, not a signed final submission.
 
-## 1. Preserved inputs, briefing and modelling decisions
+The original Plan 3 is extended from HW1-HW3 into a continuous five-storey frame-and-wall building. The same building is analysed under an assumed x-only earthquake by equivalent static and response-spectrum methods. The following are the governing results, rather than a history of intermediate attempts.
 
-The assigned drawing remains Plan 3 (student-ID final digit 9). All nine column sections and twelve wall rectangles/centres come from the original HW3 record; the separate T9/T10 redesign is not silently substituted. HW2 supplies 25 labelled beams. D03 is split at the actual C1 support, yielding 26 beam segments per floor. A declared 0.45m endpoint association threshold reconciles the old beam grid and image-derived axes; one unsupported shared beam joint remains a joint rather than an invented column. [Input and full connection audit](HW4/inputs/Plan3.json) retain original coordinates and all decisions.
+### Main building - results to read first
+| Analysis | Base shear (kN) | Roof CM x (mm) | Max corner drift (%) | Max torsion ratio |
+|---|---|---|---|---|
+| Static, no accidental offset | 565.38 | 3.990 | 0.0394 | 1.287 |
+| Static, +5% offset | 565.38 | 3.899 | 0.0325 | 1.056 |
+| Static, -5% offset | 565.38 | 4.080 | 0.0464 | 1.513 |
+| Response spectrum, CQC | 355.79 | 2.675 | 0.0367 | 1.317 |
+| Response spectrum, SRSS | 312.52 | 2.405 | 0.0376 | 1.322 |
 
-The floor footprint and CM are reused without image re-extraction. O1/O2 remain void; S1 is a separately retained equivalent-horizontal mass zone. Prescribed floor mass stays 8.75 kN/m2 divided by 9.81, with no second addition of vertical-member mass. The primary polar inertia uses the assignment bounding-box formula; exact inherited irregular-floor inertia is separately tested.
+The fundamental period is **0.3844 s**. Six modes reach 90% effective x mass; all 15 inertial modes are retained. CQC is the primary spectrum result because the coupled modes are close. Under the adverse -5% accidental offset, the static torsion ratio is **1.513**, above the assignment's 1.4 extreme threshold.
 
-| Decision | Primary model |
+![Plan 3: actual continuous spatial model](HW4/outputs/figures/Plan3_3D_Model.png)
+
+**Interpretation:** torsion is consequential even in this relatively short building. Raw drifts above are elastic displacements under q = 3 reduced design demand; they are not a verified site-specific safety or nonlinear-capacity assessment.
+
+<!-- PAGEBREAK -->
+## 1. What is modelled, and what still needs a decision
+
+The original, unmodified HW3 walls are used; the separate T9/T10 alignment proposal is not substituted. O1/O2 remain voids. S1 remains a separate equivalent-horizontal mass zone. Frame vertical/rocking freedoms are retained rather than suppressing them to force a 15-equation model.
+
+| Item | Adopted value / meaning |
 |---|---|
-| Storeys and elevation | 5 at 3m; roof 15m |
-| CM (m) | (4.963771,8.326083) |
-| Mass | 164.666794 t/floor; 823.333970 t total |
-| Polar inertia | 7421.669632t m2/floor; exact legacy 6416.764916 |
-| Material | E=30e6 kN/m2, Poisson ratio 0.2; both E and G multiplied by 0.5 |
-| Frames | elasticBeamColumn, inherited sections, no physical rigid offsets |
-| Walls | One continuous ElasticTimoshenkoBeam segment per wall per storey; Av=5A/6 |
-| Section axes | Local x vertical; local y along wall length; Iz strong, Iy weak |
-| Intrinsic torsion | Positive rectangular Saint-Venant J; explicitly added to legacy zero-J convention |
-| Wall connections | Four stiff elastic arms per wall/floor; nominal stiffness factor 100 |
-| Floors and supports | Explicit rigidDiaphragm and Transformation; fixed ground bases |
-| Mass assignment | One ops.mass call per CM master; translations ux,uy and rotational inertia rz |
-| Size | 424 nodes, 475 elements; 1065 FE equations |
-| Dynamic coordinates | 15 inertial coordinates; 1050additional massless equations |
+| Height and supports | Five storeys of 3 m; 15 m total; fixed base |
+| Frames and walls | 9 columns and 12 walls per storey; 25 inherited beam labels, 26 segments after splitting D03 at C1 |
+| Mass convention | 8.75 kN/m2 divided by 9.81; 164.666794 t/floor; no additional member inertial mass |
+| Cracking | E = 30 GPa, Poisson ratio 0.2; E and G both multiplied by 0.5 |
+| Floors and constraints | One rigidDiaphragm per CM master; Transformation; mass assigned once |
+| Model size | 424 nodes; 475 elements; 15 inertial coordinates and 1050 massless equations |
+| Earthquake | x only; assumed EC8-shaped spectrum; q = 3, damping 5%, lambda = 1 |
 
-The massless structural vertical displacements and rocking rotations remain free. Removing them merely to obtain 15 total FE equations would suppress frame bending and column axial overturning. Floor masters alone have uz,rx,ry fixed. There are no rigidLink chains: every structural floor node is slave to only its diaphragm, never retained by a second MP constraint. Mass entries are assembled once; the actual master vectors and element counts are retained in results.json.
-
-![Actual Plan3 spatial model](HW4/outputs/figures/Plan3_3D_Model.png)
-
-The [builder](HW4/scripts/model_3d.py), [input preparation](HW4/scripts/prepare_inputs.py) and [source-byte receipts](HW4/records/Step_01_Inherited_Source_Hashes.json) show the briefing-to-code mapping. [Paired EOL hashes](HW4/records/Step_01_Inherited_Source_Hashes_R2.json) distinguish Git line-ending conversion from source edits.
-
-## 2. Hand expectations before the solve
-
-The pre-solve proposal was committed before the first assigned-building solve. It is agent-authored, not claimed as handwritten or signed student work. For equal floor masses at 3,6,9,12,15m, Fi=V[1,2,3,4,5]/15 and storey shears=V[15,14,12,9,5]/15. The resultant height is 11m, so M/(VH)=11/15. Equal forces at five discrete floors give 0.6, whereas continuous uniform loading gives 0.5. A roof-only load gives 1.
-
-Period screening uses CtH^0.75 with Ct=0.05 and 0.075. The coupled Rayleigh quotient is TR=2pi sqrt(q^T Mq/(f^T q)); q includes ux,uy and rotation and f includes torque work. A scalar x-only numerator that omits rotation is not this check. An x-load quotient is compared with the participating x mode, not automatically a y-dominated global first mode.
-
-| Building | Empirical walls/frame screens(s) | Global T1(s) | Dominant x-mode T(s) | Coupled Rayleigh(s) | Rayleigh / Tx -1 | M/(VH), hand / FE |
-|---|---:|---:|---:|---:|---:|---:|
-| Plan 3 | 0.3811/0.5716 | 0.3844 | 0.3844 | 0.3704 | -3.66% | 0.733333/0.733333 |
-| Eccentric_Core_Demonstrator | 0.5422/0.8132 | 0.8682 | 0.6891 | 0.6886 | -0.07% | 0.708333/0.708333 |
-| NIST_Conditional | 0.3811/0.5716 | 0.5760 | 0.5729 | 0.5727 | -0.03% | 0.733333/0.733333 |
-
-The eight-storey demonstrator has a y-dominated first mode; its x-Rayleigh estimate differs from global T1 by 20.7%, but agrees with its dominant x mode within 0.1%. Calling that a failed 10% x-period check would compare different mechanisms. Its global first period and the NIST period fall outside the empirical screens; those empirical formulas are not rigorous bounds. Their departures remain a review item, supported by direct FE/condensed eigen agreement and matched directional energy checks, not by tuning members to a target.
-
-A stronger retained-hand check restores the original one-storey wall-only assumptions: predicted K=0.5K_HW3 plus sum(GJ/H) in the rotational diagonal. [Actual matched benchmark](HW4/outputs/Plan3/Step_07_Compatibility_Diagnostic.json) agrees within 1.17e-10 relative. Thus source geometry and local-axis stiffness are checked against the previous independent hand record, while the new multi-storey frame is kept distinct.
-
-## 3. Earthquake definition and response methods
-
-Only x ground excitation is applied. L10 and guidance Appendix A were not supplied. The present illustrative EC8-shaped type-1 B spectrum assumes ag=0.07g, S=1.2, TB=0.15s, TC=0.5s, TD=2s, beta=0.2 and 5% damping. Primary reduced design demand uses q=3; its plateau is 0.07g. This is an explicit educational assumption, not an authenticated Hong Kong site spectrum. A true elastic-q=1 sensitivity retains the same assumed hazard; its short-period branch is evaluated separately rather than multiplying every modal ordinate by 3.
-
-Static V=Sd(Tx)Mtotal lambda with lambda=1, and Fi proportional to mi zi. Tx is the dominant x-effective-mass mode, addressing the brief's x-only requirement; the global first mode may instead be y dominated. This convention is explicit rather than hiding the brief's ambiguous T1 wording. Static cases use accidental y offsets 0,+0.05By,-0.05By and additional torque Tz=-ea Fx. Inherent eccentricity is already present; it is never applied a second time at CM.
-
-The 15(24 for the eight-storey case) inertial modes come from actual FE unit-load flexibility and condensation of massless freedoms. Six direct OpenSees eigenmodes independently match. Each mode has signed equivalent force f_r=M phi_r Gamma_r Sd(Tr); its actual FE response is recovered before combination. Independent actual OpenSees responseSpectrumAnalysis commands corroborate the first six modal displacements.
-
-For scalar response R, CQC gives sqrt(sum_i sum_j rho_ij Ri Rj), with equal 5% damping; SRSS uses the identity correlation matrix. A y/torsional-dominant mode with nonzero x participation remains included. Raw unscaled mode shapes are not an extra physical response. No time-history analysis is performed.
-
-## 4. Modes and effective x mass
-
-![Effective mass completeness](HW4/outputs/figures/Three_Building_Mass_Convergence.png)
-
-### Plan 3
-
-Modes required to reach 90% x mass: **6**. All 15 inertial modes are retained. Full cumulative x mass=1.000000000.
-
-| Mode | T(s) | Effective x mass | Cumulative x | Effective y mass | Kinetic dominant coordinate |
-|---|---:|---:|---:|---:|---|
-| 1 | 0.38445 | 50.323% | 50.323% | 1.982% | x |
-| 2 | 0.36168 | 4.496% | 54.820% | 71.060% | y |
-| 3 | 0.31810 | 20.161% | 74.980% | 3.179% | torsion |
-| 4 | 0.10463 | 6.901% | 81.882% | 2.237% | x |
-| 5 | 0.09869 | 2.622% | 84.503% | 12.884% | y |
-| 6 | 0.08468 | 6.715% | 91.218% | 0.482% | torsion |
-| 7 | 0.04947 | 1.529% | 92.748% | 2.143% | y |
-| 8 | 0.04705 | 1.668% | 94.415% | 3.217% | y |
-| 9 | 0.03957 | 2.640% | 97.055% | 0.088% | torsion |
-| 10 | 0.03136 | 0.240% | 97.296% | 1.602% | y |
-| 11 | 0.02985 | 1.073% | 98.368% | 0.557% | x |
-| 12 | 0.02503 | 1.049% | 99.417% | 0.025% | torsion |
-| 13 | 0.02440 | 0.022% | 99.439% | 0.466% | y |
-| 14 | 0.02305 | 0.308% | 99.747% | 0.074% | x |
-| 15 | 0.01939 | 0.253% | 100.000% | 0.003% | torsion |
-
-![Plan3 first three roof modes](HW4/outputs/figures/Plan3_Roof_Modes.png)
-
-### Eccentric_Core_Demonstrator
-
-Modes required to reach 90% x mass: **9**. All 24 inertial modes are retained. Full cumulative x mass=1.000000000.
-
-| Mode | T(s) | Effective x mass | Cumulative x | Effective y mass | Kinetic dominant coordinate |
-|---|---:|---:|---:|---:|---|
-| 1 | 0.86819 | 0.071% | 0.071% | 44.455% | y |
-| 2 | 0.68909 | 70.080% | 70.150% | 0.082% | x |
-| 3 | 0.58439 | 0.702% | 70.853% | 27.248% | torsion |
-| 4 | 0.25838 | 0.001% | 70.854% | 7.294% | torsion |
-| 5 | 0.16877 | 18.037% | 88.891% | 0.013% | x |
-| 6 | 0.13926 | 0.020% | 88.911% | 6.835% | y |
-| 7 | 0.13381 | 0.000% | 88.912% | 5.620% | torsion |
-| 8 | 0.08665 | 0.000% | 88.912% | 0.985% | torsion |
-| 9 | 0.07711 | 6.296% | 95.207% | 0.001% | x |
-| 10 | 0.06330 | 0.000% | 95.207% | 1.738% | torsion |
-| 11 | 0.06251 | 0.001% | 95.209% | 2.525% | y |
-| 12 | 0.05008 | 0.000% | 95.209% | 0.332% | torsion |
-| 13 | 0.04851 | 2.693% | 97.902% | 0.000% | x |
-| 14 | 0.04238 | 0.000% | 97.902% | 0.165% | torsion |
-| 15 | 0.03928 | 0.000% | 97.902% | 1.534% | y |
-| 16 | 0.03826 | 0.000% | 97.902% | 0.025% | torsion |
-| 17 | 0.03583 | 1.232% | 99.133% | 0.000% | x |
-| 18 | 0.02921 | 0.571% | 99.705% | 0.001% | x |
-| 19 | 0.02903 | 0.001% | 99.705% | 0.683% | y |
-| 20 | 0.02550 | 0.236% | 99.941% | 0.000% | x |
-| 21 | 0.02371 | 0.000% | 99.941% | 0.309% | y |
-| 22 | 0.02356 | 0.059% | 100.000% | 0.000% | x |
-| 23 | 0.02075 | 0.000% | 100.000% | 0.123% | y |
-| 24 | 0.01921 | 0.000% | 100.000% | 0.030% | y |
-
-![Eccentric_Core_Demonstrator first three roof modes](HW4/outputs/figures/Eccentric_Core_Demonstrator_Roof_Modes.png)
-
-### NIST_Conditional
-
-Modes required to reach 90% x mass: **5**. All 15 inertial modes are retained. Full cumulative x mass=1.000000000.
-
-| Mode | T(s) | Effective x mass | Cumulative x | Effective y mass | Kinetic dominant coordinate |
-|---|---:|---:|---:|---:|---|
-| 1 | 0.57602 | 0.084% | 0.084% | 73.556% | y |
-| 2 | 0.57287 | 73.575% | 73.659% | 0.084% | x |
-| 3 | 0.35728 | 0.000% | 73.659% | 0.000% | torsion |
-| 4 | 0.14343 | 0.004% | 73.663% | 20.006% | y |
-| 5 | 0.14279 | 20.007% | 93.670% | 0.004% | x |
-| 6 | 0.08646 | 0.000% | 93.670% | 0.000% | torsion |
-| 7 | 0.07145 | 0.000% | 93.670% | 4.594% | y |
-| 8 | 0.07119 | 4.580% | 98.251% | 0.000% | x |
-| 9 | 0.05022 | 0.000% | 98.251% | 1.425% | y |
-| 10 | 0.05007 | 1.420% | 99.670% | 0.000% | x |
-| 11 | 0.04298 | 0.000% | 99.670% | 0.000% | torsion |
-| 12 | 0.04154 | 0.000% | 99.670% | 0.331% | y |
-| 13 | 0.04144 | 0.330% | 100.000% | 0.000% | x |
-| 14 | 0.03048 | 0.000% | 100.000% | 0.000% | torsion |
-| 15 | 0.02548 | 0.000% | 100.000% | 0.000% | torsion |
-
-![NIST_Conditional first three roof modes](HW4/outputs/figures/NIST_Conditional_Roof_Modes.png)
-
-## 5. Two responses, read identically
-
-Displacements below are raw elastic FE responses to q=3 reduced design forces. They are not unreduced elastic hazard response or a nonlinear displacement prediction. q-scaled displacement estimates and damage-reduction nu=0.5 are labelled separately in the JSON; no capacity acceptance is inferred. Torsion ratio uses nonnegative edge drift envelopes at the same storey, eta=2Dmax/(Dedge 1+Dedge 2). For spectrum cases this is an envelope diagnostic, not a simultaneous deformed shape.
-
-### Plan 3 response comparison
-
-| Analysis | V(kN) | Roof CM x(mm) | Maximum corner drift(%) | Governing storey | Maximum eta |
-|---|---:|---:|---:|---:|---:|
-| Static 0 | 565.383 | 3.9896 | 0.03945 | 3 | 1.2865 |
-| Static +5% | 565.383 | 3.8995 | 0.03250 | 3 | 1.0564 |
-| Static -5% | 565.383 | 4.0796 | 0.04639 | 3 | 1.5129 |
-| Spectrum CQC | 355.787 | 2.6752 | 0.03674 | 3 | 1.3165 |
-| Spectrum SRSS | 312.515 | 2.4047 | 0.03763 | 3 | 1.3219 |
-
-![Plan3 response profiles](HW4/outputs/figures/Plan3_Response_Profiles.png)
-
-| Difference relative to comparator | V | Roof CM x | Maximum drift | Maximum eta |
-|---|---:|---:|---:|---:|
-| CQC / static 0 -1 | **-37.07%** | **-32.95%** | -6.86% | 2.33% |
-| CQC / SRSS -1 | **13.85%** | **11.25%** | -2.36% | -0.41% |
-| Static+5% / static 0 -1 | -0.00% | -2.26% | **-17.61%** | **-17.89%** |
-| Static-5% / static 0 -1 | 0.00% | 2.26% | **17.61%** | **17.60%** |
-
-Bold differences exceed 10%. Static versus spectrum differences arise from a single height-force shape versus signed multi-mode responses with distinct modal ordinates; the building is unchanged. Accidental-offset differences arise from the added torque, with the same total shear. CQC versus SRSS differences reflect correlation, which can increase or reduce individual scalar combinations because signed modal components differ. They are not a material or geometry change.
-
-### Eccentric_Core_Demonstrator response comparison
-
-| Analysis | V(kN) | Roof CM x(mm) | Maximum corner drift(%) | Governing storey | Maximum eta |
-|---|---:|---:|---:|---:|---:|
-| Static 0 | 1535.946 | 11.1522 | 0.05694 | 5 | 1.0131 |
-| Static +5% | 1535.946 | 11.1414 | 0.06172 | 5 | 1.1644 |
-| Static -5% | 1535.946 | 11.1630 | 0.06293 | 5 | 1.1734 |
-| Spectrum CQC | 1155.612 | 8.3985 | 0.04582 | 5 | 1.0973 |
-| Spectrum SRSS | 1149.807 | 8.3797 | 0.04660 | 5 | 1.1259 |
-
-![Eccentric_Core_Demonstrator response profiles](HW4/outputs/figures/Eccentric_Core_Demonstrator_Response_Profiles.png)
-
-| Difference relative to comparator | V | Roof CM x | Maximum drift | Maximum eta |
-|---|---:|---:|---:|---:|
-| CQC / static 0 -1 | **-24.76%** | **-24.69%** | **-19.53%** | 8.31% |
-| CQC / SRSS -1 | 0.50% | 0.22% | -1.68% | -2.54% |
-| Static+5% / static 0 -1 | 0.00% | -0.10% | 8.39% | **14.93%** |
-| Static-5% / static 0 -1 | 0.00% | 0.10% | **10.51%** | **15.82%** |
-
-Bold differences exceed 10%. Static versus spectrum differences arise from a single height-force shape versus signed multi-mode responses with distinct modal ordinates; the building is unchanged. Accidental-offset differences arise from the added torque, with the same total shear. CQC versus SRSS differences reflect correlation, which can increase or reduce individual scalar combinations because signed modal components differ. They are not a material or geometry change.
-
-### NIST_Conditional response comparison
-
-| Analysis | V(kN) | Roof CM x(mm) | Maximum corner drift(%) | Governing storey | Maximum eta |
-|---|---:|---:|---:|---:|---:|
-| Static 0 | 3575.848 | 8.7258 | 0.07050 | 4 | 1.0001 |
-| Static +5% | 3575.848 | 8.7257 | 0.07467 | 4 | 1.0607 |
-| Static -5% | 3575.848 | 8.7259 | 0.07468 | 4 | 1.0609 |
-| Spectrum CQC | 2766.057 | 6.8371 | 0.05607 | 4 | 1.0001 |
-| Spectrum SRSS | 2758.943 | 6.8299 | 0.05603 | 4 | 1.0002 |
-
-![NIST_Conditional response profiles](HW4/outputs/figures/NIST_Conditional_Response_Profiles.png)
-
-| Difference relative to comparator | V | Roof CM x | Maximum drift | Maximum eta |
-|---|---:|---:|---:|---:|
-| CQC / static 0 -1 | **-22.65%** | **-21.65%** | **-20.47%** | 0.00% |
-| CQC / SRSS -1 | 0.26% | 0.10% | 0.08% | -0.00% |
-| Static+5% / static 0 -1 | -0.00% | -0.00% | 5.92% | 6.05% |
-| Static-5% / static 0 -1 | -0.00% | 0.00% | 5.93% | 6.07% |
-
-Bold differences exceed 10%. Static versus spectrum differences arise from a single height-force shape versus signed multi-mode responses with distinct modal ordinates; the building is unchanged. Accidental-offset differences arise from the added torque, with the same total shear. CQC versus SRSS differences reflect correlation, which can increase or reduce individual scalar combinations because signed modal components differ. They are not a material or geometry change.
-
-### The force-first shortcut and eight quantities
-
-| Building | Correct CQC V(kN) | Wrong force-first V(kN) | Actual overestimate |
-|---|---:|---:|---:|
-| Plan 3 | 355.787 | 417.385 | 17.31% |
-| Eccentric_Core_Demonstrator | 1155.612 | 1616.064 | 39.84% |
-| NIST_Conditional | 2766.057 | 3511.780 | 26.96% |
-
-The lecture's29% is its own ten-storey result. The shortcut loses cancellation when higher-mode floor forces reverse sign. Correct storey shear and overturning are calculated signed per mode before combination. The same rule applies to corner drift, not a subtraction of separately combined floor-displacement envelopes.
-
-| Critical quantity | Static readout | Spectrum readout |
+### Predicted mechanism, observed result, judgement
+| Prediction / independent check | Observed result | Judgement |
 |---|---|---|
-| 1 Periods/modes | Full building modal setup, table above | Same modes and per-mode spectrum ordinates |
-| 2 Effective mass | Modal table and total mass | 90% x criterion; all inertial modes retained |
-| 3 Base shear/overturning | Reaction sum including axial lever arms; full case JSON | Signed per-mode reaction quantities then CQC/SRSS |
-| 4 Storey shear/split | Each storey cut, wall/column end-force sums | Same per-mode cuts; group peaks not additive |
-| 5 Interstorey drift | Actual outer-plan corners, difference before envelope | Signed corner differences per mode then combination |
-| 6 Torsion ratio | Two transverse edge drift envelopes, same storey/case | Ratio formed after scalar CQC/SRSS, not combined modal ratios |
-| 7 Floor acceleration | Excluded by no-time-history assignment scope | No actual floor-acceleration history claimed |
-| 8 Member forces | Global wall-base actions and perimeter-column axial | Individual component peaks, nonconcurrent; linked schedules |
+| 15 m period screen: 0.381-0.572 s | T1 = 0.3844 s; coupled Rayleigh = 0.3704 s | Consistent order; Rayleigh differs by 3.66% |
+| Five-floor height loading: M/(VH) = 11/15 | 0.733333 | Signed load path and reactions agree |
+| Omitting 0.5 stiffness gives T / sqrt(2), displacement / 2 | All period ratios agree within 8.4e-15; drift ratio = 0.5 | Fault identified without changing mass or geometry |
+| Retained HW3 wall stiffness, matched to new material/J convention | Relative matrix difference = 1.17e-10 | Source/local-axis benchmark passed |
 
-[Explicit representative wall-base moment, C5/perimeter-column axial and qualified stability readout](HW4/Step_07_Member_Forces_and_Stability.md) supplements the full JSON schedules. Gravity is a separate actual linear nodal-load case. Its global reactions close; this does not turn the first-order lateral model into a P-Delta analysis.
+### Open decisions - not completed approvals
 
-## 6. Wall/frame sharing and independent mechanical judgement
+- **Course spectrum:** L10 and Appendix A have not been supplied. The present parameters are illustrative assumptions, not an authenticated Hong Kong hazard.
+- **Connections:** review the explicit 0.45 m beam-end association and the D03/C1 split against the drawing; original source coordinates remain recorded.
+- **Student judgement:** the briefing proposal and original pre-solve numbers were agent-authored. The student's own acceptance or revision remains pending; it is not backdated.
+- **Third building:** NIST sections and column count remain uncertain. It is a conditional comparison, not a reconstruction of the source design.
 
-| Building | Isolated roof-compliance wall estimate | Connected static wall share | CQC wall peak / total peak | Gravity relative error |
-|---|---:|---:|---:|---:|
-| Plan 3 | 66.867% | 93.171% | 93.200% | 1.28e-12 |
-| Eccentric_Core_Demonstrator | 48.288% | 83.032% | 83.279% | 4.49e-14 |
-| NIST_Conditional | 77.410% | 85.813% | 85.897% | 7.46e-16 |
+<!-- PAGEBREAK -->
+## 2. Continuous 3D assembly and analysis definition
 
-The scalar estimate (1/delta_wall)/[(1/delta_wall)+(1/delta_frame)] is reported as an explicit nonmatch, not a passed full-building prediction. Isolated CM roof compliance includes torsion and a different height force pattern; connected beams also share massless rocking/vertical freedoms with walls and columns. Condensation and addition of subsystem stiffness do not generally commute.
+### Inherited geometry and actual load path
 
-A controlled no-beam experiment provides a matched mechanical check: independently condensed wall and column matrices add to the compatible full model within 2.92e-12. Predicted and actual wall share both equal 98.0176%; adding the real connecting beams changes the primary static wall share to 93.1711%. The [retained calculation](HW4/outputs/Plan3/Step_07_Compatibility_Diagnostic.json) distinguishes this compatibility result from the unmatched 66.8672% isolated scalar estimate. No stiffness was tuned to repair the mismatch.
+The floor mass domain is 184.615 m2 including the separately treated S1 zone, with 179.25 m2 ordinary slab. Coordinates are image-derived. The retained mass centre is (4.963771, 8.326083) m. The old single-floor wall-only CR and stiffness remain a benchmark, not an asserted load-independent CR for the connected five-storey frame.
 
-CQC group maxima need not sum to total CQC shear. Equilibrium is checked on signed individual modes; percentages of separately combined group peaks are not a force-balanced pie chart.
+Columns and beams use elasticBeamColumn. Each rectangular wall uses one ElasticTimoshenkoBeam per storey, continuous through intermediate floors. Its local x axis is vertical, local y follows the wall length, and Iz is the strong-axis second moment. Positive rectangular Saint-Venant torsion is included; this is an explicit change from the old zero-J diagnostic model.
 
-## 7. Deliberately broken model and repair
+Each wall centroid connects to four section corners by stiff elastic arms. There is no chained rigidLink constraint. Floor nodes are slaves only to their floor diaphragm. Masters have uz, rx and ry fixed; physical frame nodes retain massless vertical and rocking freedoms. These are essential for beam bending and column axial overturning.
 
-The deliberate fault omits the 0.5 cracking factor, doubling E and G everywhere, including artificial arms, with mass/geometry/load fixed. This predicts every period divided bysqrt(2), every fixed-load displacement halved, and unchanged normalised mechanical load split. The actual broken model is retained separately from the correct baseline.
+The assigned floor polar inertia is m(Bx2 + By2)/12 = 7421.669632 t m2. The exact inherited irregular-domain value, 6416.764916 t m2, is separately tested. Gravity G+Q is applied as a separate floor-level nodal load case. Member gravity is not silently added to the prescribed uniform seismic mass; the two accounting conventions are documented separately.
 
-| Hypothesis | Cheap test | Actual finding | Verdict |
+### Spectrum and accidental eccentricity
+
+The assumed design spectrum has ag = 0.07g, S = 1.2, TB = 0.15 s, TC = 0.5 s, TD = 2 s, beta = 0.2 and q = 3. Its plateau is 0.07g. The FE model is elastic; q does not demonstrate ductility. A true q = 1 elastic-spectrum sensitivity uses the same assumed hazard and a separately evaluated short-period branch.
+
+Static base shear is Sd(Tx) times total mass times lambda, with lambda = 1. Tx is the dominant x-effective-mass period. This directional convention is stated because the global first mode can be y dominated. Floor forces are proportional to mass times elevation. At the CM, accidental offset ea adds Tz = -ea Fx for ea = 0, +0.05By and -0.05By. Inherent torsion already exists and is not applied a second time.
+
+### One response-reading function
+
+The production quantities() function receives signed floor motions, floor forces and member results. For each corner it calculates signed interstorey displacement before taking an envelope. With x excitation:
+
+```text
+corner ux = floor ux - (corner y - CM y) * floor rotation
+corner drift = [corner ux(i) - corner ux(i-1)] / storey height
+TR = 2*pi*sqrt[(q^T M q)/(f^T q)]
+R_CQC = sqrt[sum_i sum_j rho(i,j) * R(i) * R(j)]
+```
+
+For the spectrum, each mode has its own signed FE solve and response quantities, then CQC/SRSS combines each scalar. Combining floor-force envelopes before summing them, subtracting displacement envelopes, or combining modal torsion ratios is not used. Figures read results.json, not a separate set of solver variables.
+
+<!-- PAGEBREAK -->
+## 3. Modes and directional participation
+
+The first three Plan 3 modes are coupled x, y and torsion-dominant motions. A visual y or torsion label is not a reason to discard a mode with nonzero x participation. Static condensation removes massless freedoms without deleting their stiffness contribution; direct OpenSees eigenpairs independently corroborate the retained modes.
+
+| Mode | Period (s) | Effective x mass | Cumulative x mass | Effective y mass |
+|---|---|---|---|---|
+| 1 | 0.38445 | 50.32% | 50.32% | 1.98% |
+| 2 | 0.36168 | 4.50% | 54.82% | 71.06% |
+| 3 | 0.31810 | 20.16% | 74.98% | 3.18% |
+| 4 | 0.10463 | 6.90% | 81.88% | 2.24% |
+| 5 | 0.09869 | 2.62% | 84.50% | 12.88% |
+| 6 | 0.08468 | 6.72% | 91.22% | 0.48% |
+| 7 | 0.04947 | 1.53% | 92.75% | 2.14% |
+| 8 | 0.04705 | 1.67% | 94.42% | 3.22% |
+| 9 | 0.03957 | 2.64% | 97.06% | 0.09% |
+| 10 | 0.03136 | 0.24% | 97.30% | 1.60% |
+| 11 | 0.02985 | 1.07% | 98.37% | 0.56% |
+| 12 | 0.02503 | 1.05% | 99.42% | 0.02% |
+| 13 | 0.02440 | 0.02% | 99.44% | 0.47% |
+| 14 | 0.02305 | 0.31% | 99.75% | 0.07% |
+| 15 | 0.01939 | 0.25% | 100.00% | 0.00% |
+
+![First three roof modes: amplitudes enlarged arbitrarily](HW4/outputs/figures/Plan3_Roof_Modes.png)
+
+The first six modes cross 90% x mass. All 15 are used in the reported spectrum response, so the 90% criterion is not treated as proof that local drift has already converged. Full versus truncated results remain in results.json.
+
+<!-- PAGEBREAK -->
+## 4. Explain the response differences
+
+![Plan 3: storey shear, corner drift and torsion by case](HW4/outputs/figures/Plan3_Response_Profiles.png)
+
+| Difference | Base shear | Roof x | Max drift | Max eta |
+|---|---|---|---|---|
+| CQC versus static 0 | -37.07% | -32.95% | -6.86% | +2.33% |
+| CQC versus SRSS | +13.85% | +11.25% | -2.36% | -0.41% |
+| Static +5% versus 0 | -0.00% | -2.26% | -17.61% | -17.89% |
+| Static -5% versus 0 | +0.00% | +2.26% | +17.61% | +17.60% |
+
+### Why CQC matters here
+
+The x and y-dominant periods are only 0.3844 and 0.3617 s apart. Their correlation coefficient is 0.7281; the first and third modes also correlate. The following signed modal pairs account for most of the increase in **base-shear variance**, not an equivalent percentage of base-shear amplitude:
+
+| Modal pair | rho | Added variance (kN^2) | Share of CQC-SRSS variance |
 |---|---|---|---|
-| Wrong mass units | Compare total master mass before/after | Identical 823.333970t and same inertia | rejected |
-| Wrong geometry/height | Compare fixed input and element topology | Same dimensions and node/element counts | rejected |
-| Nested MP constraint | Inspect one diaphragm per slave, no rigidLink chains | Same valid Transformation topology | rejected |
-| Wrong load resultant | Hand M/(VH)=11/15 and signed reactions | Unchanged correct resultant and equilibrium | rejected |
-| Wrong wall/frame mechanics | Compare wall share under same fixed load | Uniform scaling preserves the repaired baseline share | not this |
-| Missing cracked stiffness factor | Check actual E,G and uniform period/displacement ratios | Both stiffnesses doubled; all T divide bysqrt 2 and displacements halve | found |
+| 1-3 | 0.2164 | 14037.3 | 48.5% |
+| 1-2 | 0.7281 | 10533.0 | 36.4% |
+| 2-3 | 0.3764 | 2181.5 | 7.5% |
 
-Maximum period-ratio error versus 1/sqrt(2)=8.33e-15; fixed-load drift ratio=0.500000; M/(VH)=0.733333; wall share=0.931711. The fix restores the declared material factor rather than changing mass or constraints to manufacture the period.
+CQC increases base shear by 13.85% and roof displacement by more than 10% relative to SRSS. The drift change is smaller and can have the opposite sign because individual corner modal responses differ in sign. A single percentage multiplier cannot replace quantity-by-quantity modal combination.
 
-![Broken model and predicted scaling](HW4/outputs/figures/Plan3_Broken_Model.png)
+### Why static and spectrum disagree
 
-## 8. Sensitivities and what this model cannot settle
+Static height forces approximate one shape and assign the total base demand by a directional period. The spectrum uses all modal participation, changing ordinates and higher-mode sign reversals. For Plan 3, CQC base shear and roof displacement are lower by more than 10%; this is a change in dynamic approximation, not a different building. No automatic code minimum-base-shear rescaling is asserted because the governing course/code spectrum has not been confirmed.
 
-| Building | Arm 100 to 1000 drift change | Arm 10 versus 100 drift change | Direct spectrum maximum displacement error |
-|---|---:|---:|---:|
-| Plan 3 | -0.173% | 1.600% | 5.82e-12 |
-| Eccentric_Core_Demonstrator | -0.000% | 0.000% | 1.81e-11 |
-| NIST_Conditional | -0.000% | 0.000% | 3.21e-09 |
+### Why the accidental-offset cases differ
 
-The 100-to 1000 arm refinement is below 1% for all buildings; the weaker Plan 3 arm 10 changes drift by 1.6%, so arbitrary arm factors are not interchangeable. Exact inherited polar inertia, true elastic-q=1 response, modal truncation and assumed NIST sections remain in each results.json sensitivity block. All inertial modes are used even when 90% is reached earlier.
+Their base shear is unchanged. Positive y offset adds negative torque and reduces the governing nominal twist for this layout; negative offset amplifies it. The approximately 18% changes in maximum drift/torsion therefore follow the added torque. Classification changes from nominal CQC irregularity to an extreme static accidental case; results must name the case.
 
-| Assumption / limitation | What changes | What would settle it |
+
+<!-- PAGEBREAK -->
+## 5. Eight critical quantities and the load-sharing judgement
+
+| Quantity | Current readout / where it is measured |
+|---|---|
+| 1. Periods and modes | Whole building: T1 = 0.38445 s; roof mode plans and directional table above |
+| 2. Effective modal mass | Six modes reach 90% x mass; all 15 retained; complete mass accounting |
+| 3. Base shear / overturning | CQC 355.79 kN and 3986.96 kN m; signed per-mode base reactions including axial lever arms |
+| 4. Storey shear and wall/frame split | Cut each storey; signed member end-force sums; separately combined group maxima are not additive |
+| 5. Interstorey drift | CQC maximum 0.0367%, storey 3, actual corner [9.2, -1.2] m |
+| 6. Torsion ratio | Same-storey transverse edge drifts; CQC max 1.317; adverse static max 1.513 |
+| 7. Floor acceleration | Excluded by the no-time-history assignment scope; no actual floor-acceleration history claimed |
+| 8. Member forces | C5 gravity N = 221.67 kN; CQC earthquake axial magnitude = 92.66 kN; largest individual wall-base My peak = 424.26 kN m (T4) |
+
+Raw drift is the elastic response under reduced q = 3 design forces. q times the maximum CQC drift is 0.1102%; multiplying that estimate by damage-reduction nu = 0.5 gives 0.0551%. These are labelled displacement diagnostics, not a nonlinear simulation or a certified damage-limit check. Poisson ratio 0.2 and damage-reduction nu 0.5 are unrelated.
+
+### Demonstrated wrong shortcut
+
+The correct CQC base shear is 355.79 kN. Combining floor forces first gives 417.39 kN, a 17.31% overestimate. Higher-mode floor-force sign cancellations have been lost. The lecture's 29% belongs to its reference building and is not imposed as a target.
+
+### The simplified split is a nonmatch that needs explanation
+
+Isolated wall and frame roof compliances give a scalar wall-share estimate of 66.87%, but the connected static model gives 93.17%. Those are not matching boundary conditions: isolated CM roof displacement contains torsion; the loading pattern differs; and coupling beams share vertical/rocking freedoms with wall arms and columns. Eliminating these freedoms changes the condensed mechanisms.
+
+A controlled calculation removes the coupling beams. Independently condensed wall and column matrices then add to the compatible complete stiffness within 2.92e-12, and predict/recover the same 98.02% wall share. Restoring the actual beams changes it to 93.17%. The mismatch is diagnosed rather than corrected by tuning stiffness. The retained one-floor HW3 stiffness comparison separately checks local section orientation and constitutive stiffness.
+
+### Equilibrium, gravity and stability
+
+Static reactions and the discrete-height resultant M/(VH) = 11/15 agree with the hand sums. Gravity reaction error is 1.29e-12 relative. Global gravity equilibrium does not require each connected-column axial force to equal the old isolated-support tributary value; beam compatibility redistributes member forces. CQC component maxima are not simultaneous load combinations.
+
+The indicative P*q*corner-drift/V screen reaches 0.02596. It combines separate peak envelopes and is not a code stability coefficient or a P-Delta analysis. A geometric-stiffness rerun and verified load combination would settle the actual second-order contribution.
+
+<!-- PAGEBREAK -->
+## 6. Broken model: eliminate explanations, then repair
+
+The deliberate change omits the 0.5 cracking factor, doubling both E and G, including arms, while mass, geometry and imposed static loads remain fixed. Before accepting a repair, the following hypotheses are tested against mass, topology, reactions and mechanics:
+
+| Hypothesis | Test / finding | Verdict |
 |---|---|---|
-| Uniform 0.5 cracking | Periods, spectrum ordinates and displacement | Section/axial-load-specific cracked stiffness; full uniform-factor test retained |
-| Rigid floors | Translation-torsion coupling and eta | Slab membrane stiffness or shell-floor comparison |
-| Bounding-box inertia | Rotational mass and coupled modes | Exact mass integration; legacy-inertia sensitivity retained |
-| No physical offsets, approximate wall returns | Frame/wall joint stiffness | Verified CAD/joint dimensions and offset sensitivity |
-| Fixed base | Lower flexibility than soil/foundation system | Foundation/soil spring model and source properties |
-| Elastic materials, q=3 design forces | No yielding or demonstrated ductility | Reinforcement/capacity and nonlinear study; true q=1 spectrum sensitivity does not establish capacity |
-| Assumed site spectrum | Absolute demand levels | L10 Appendix A and an authorised hazard/code basis; no certified HK hazard asserted |
-| First-order gravity and lateral solves | No geometric-stiffness feedback | P-Delta run and qualified stability coefficient; envelope screen is illustrative |
-| x-only earthquake | No independent y-direction design demand | Separate y excitation and justified directional combination |
-| No time history | No actual floor-acceleration history or record-specific simultaneous peaks | Selected/scaled records and time-history analysis |
-| NIST assumed sections and 21/25 discrepancy | Periods, sharing, source credibility | Verified source model/sections; current comparative idealisation remains conditional |
+| Wrong mass units | Compare total master mass before/after. Identical823.333970t and same inertia | rejected |
+| Wrong geometry/height | Compare fixed input and element topology. Same dimensions and node/element counts | rejected |
+| Nested MP constraint | Inspect one diaphragm per slave, no rigidLink chains. Same valid Transformation topology | rejected |
+| Wrong load resultant | Hand M/(VH)=11/15 and signed reactions. Unchanged correct resultant and equilibrium | rejected |
+| Wrong wall/frame mechanics | Compare wall share under same fixed load. Uniform scaling preserves the repaired baseline share | not this |
+| Missing cracked stiffness factor | Check actual E,G and uniform period/displacement ratios. Both stiffnesses doubled; all T divide bysqrt2 and displacements halve | found |
 
-## 9. Generalisation across three buildings
+![Missing cracking factor: predicted and observed scaling](HW4/outputs/figures/Plan3_Broken_Model.png)
 
-The second case is an original fully specified 24x18m eight-storey demonstrator with 600 mm square columns,350x650 mm beams and four 6m rectangular wall members at an eccentric core position. It is not presented as an observed building. The NIST case reuses the public [NIST Technical Note2351, Figure2](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2351.pdf), its retained source hashes and HW3 measurements. It is a five-storey course idealisation:21 visible column points, assumed 600 mm columns/350x650 mm beams,250 mm nominal walls, not a reproduction of the original building design.
+Maximum error in the period ratio 1/sqrt(2) is 8.33e-15; fixed-load drift is exactly half the corrected value. The broken model still has M/(VH) = 0.733333 and wall share 93.1711%. Correcting the material factor restores both response size and the declared mechanism, rather than disguising the fault by changing mass or constraints. The correct baseline and broken outputs are retained independently.
 
-![Three-building comparison](HW4/outputs/figures/Three_Building_Comparison.png)
+<!-- PAGEBREAK -->
+## 7. Generalisation: three declared buildings
 
-Plan 3 is the most torsionally irregular for this x-only input: its CQC maximum eta=1.3165 exceeds 1.2. Under adverse accidental eccentricity the static maximum eta reaches 1.5129, exceeding the 1.4 extreme threshold; the classification is case-dependent. The eccentric-core demonstrator is longer-period but its core eccentricity is mainly along x; x excitation creates torsion through a y lever arm, so eccentric distance alone does not rank x torsion. The NIST plan is nominally close to symmetric, but tiny residual torsion is below the precision justified by its schematic geometry. Its column/beam and wall-section sensitivities must be read before transferring that finding to a real building.
+| Building | Storeys | T1 (s) | Modes to 90% x | CQC V (kN) | Drift (%) | Eta |
+|---|---|---|---|---|---|---|
+| Plan3 | 5 | 0.3844 | 6 | 355.8 | 0.0367 | 1.317 |
+| Eccentric Core Demonstrator | 8 | 0.8682 | 9 | 1155.6 | 0.0458 | 1.097 |
+| NIST Conditional | 5 | 0.5760 | 5 | 2766.1 | 0.0561 | 1.000 |
 
-Assembly, mass assignment, signed response recovery and numerical checks generalised unchanged. Source certainty did not: the original demonstrator is specified by definition, whereas NIST missing information remains assumptions. Changes in storey count, plan size, frame/core balance and modal separation explain the different periods, drift and CQC/SRSS behaviour; no per-building solver tuning was performed.
+![Same analysis procedure on three different declared buildings](HW4/outputs/figures/Three_Building_Comparison.png)
 
-## 10. Workflow evidence, reproduction and pending judgement
+The second case is a fully specified original 24 x 18 m, eight-storey demonstrator: 600 mm square columns, 350 x 650 mm beams and four 6 m wall members forming an eccentric-core representation. It is not an observed building. Its first mode is y dominated, so the x-Rayleigh value 0.6886 s is compared with Tx = 0.6891 s, rather than global T1 = 0.8682 s. The global-period empirical screen remains an approximate review check, not a calibration target.
 
-The [independent reviewer](HW4/scripts/independent_checks.py) recomputes modal algebra, spectral ordinates, corner differences and signed equilibrium without importing production quantities or combination functions. [Actual audit](HW4/records/Step_05_Independent_Validation.json):602 Plan 3,833 demonstrator and 602 NIST checks passed. These 2037 numerical checks do not authenticate source geometry or replace student review.
+The third case is a five-storey educational idealisation of [NIST TN 2351 Figure 2](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2351.pdf). It reuses the retained public plan and measured coordinates. The 600 mm columns, 350 x 650 mm beams, nominal 250 mm walls and repeated 3 m storeys are assumptions. The 21-symbol/25-column discrepancy remains unresolved. It is not claimed to reproduce the original research building design.
 
-The actual [.githooks/pre-commit](.githooks/pre-commit) runs English/JSON/syntax checks and independently validates staged HW4 numerical data. [Actual exercise](HW4/records/Step_05_Actual_Hook_Exercise.json) rejected malformed JSON and a valid JSON result with deliberately corrupted staged layer shear while working data stayed correct; restoring the exact index object passed. [Readable Git history](HW4/records/git_evidence/History_English.md) and source patches let a reviewer inspect process without installing Git.
+| CQC versus static 0 | V difference | Roof difference | Drift difference |
+|---|---|---|---|
+| Plan3 | -37.1% | -32.9% | -6.9% |
+| Eccentric Core Demonstrator | -24.8% | -24.7% | -19.5% |
+| NIST Conditional | -22.6% | -21.6% | -20.5% |
 
-Reproduction instructions and dependency versions: [HW4 README](HW4/README.md), [requirements](HW4/requirements.txt), [project verification](HW4/records/Step_08_Project_Verification.json). Run response.py, sensitivities.py, member_readout.py, compatibility_diagnostic.py, make_report.py and verify_project.py from the repository root using the documented Python environment. Every numerical figure above reads only each building results.json. All original reports, failed attempt logs, raw member responses and later revisions remain retained.
+For each building, differences above 10% arise from total-height static force shape versus signed multi-mode demand and different modal ordinates. Periods, participating mass and the same complete mode set explain those differences without per-building solver tuning. Plan 3 has the strongest x-induced torsion. The demonstrator's core eccentricity is mainly along x: x loading couples torsion through a y lever arm, so eccentric distance alone does not rank x torsion. The NIST near-symmetry is only nominal at the precision of its source.
 
-Technical command references: [OpenSees rigid diaphragm](https://opensees.github.io/OpenSeesDocumentation/user/manual/model/mp_constraint/rigidDiaphragm.html), [response-spectrum command](https://opensees.github.io/OpenSeesDocumentation/user/manual/analysis/responseSpectrumAnalysis.html), [Timoshenko beam](https://openseespydoc.readthedocs.io/en/latest/src/ElasticTimoshenkoBeam.html).
+What generalised was the builder, mass assignment, signed quantities(), analyses and numerical verification. Source certainty did not generalise; unresolved data remain explicit rather than being counted as extraction success.
 
-**Pending human verdict:** the student must review the briefing/connection map, provide or confirm the course spectrum basis, read the actual report and explain the numerical differences. No student signature or personal prediction has been invented. An [unrun prospective mass-revision template](HW4/records/Student_Prospective_Revision_Template.md) preserves a genuine opportunity for a student-authored prediction before a later new solve. The current computational draft is not an LMS submission, design certification or blanket rubric-compliance claim.
+<!-- PAGEBREAK -->
+## 8. Sensitivities, limitations and acceptance decisions
+
+| Sensitivity / limit | Observed impact | What would settle it |
+|---|---|---|
+| Arm stiffness 100 to 1000 | Maximum Plan 3 static drift changes -0.173%; weaker factor 10 changes +1.600% | Keep convergence evidence; do not use an arbitrary arm factor |
+| Exact irregular-floor inertia | T1 changes from 0.38445 to 0.37790 s (-1.70%) | Confirm required inertia convention; exact legacy result retained |
+| True elastic q = 1 spectrum | CQC base shear is 2.9805 times reduced-design demand | Confirm hazard and q convention; this is not ductility validation |
+| Uniform 0.5 cracking | Uniform scaling test gives sqrt(2) period change | Section/axial-load-specific stiffness and reinforcement data |
+| Rigid floors, no physical offsets | Changes torsion and joint compatibility | Membrane/shell-floor and verified-offset comparisons |
+| Fixed base and first-order elasticity | No foundation flexibility or nonlinear/geometric feedback | Soil/foundation data, P-Delta and capacity studies |
+| x-only excitation, no time history | No independent y demand or actual acceleration history | Additional directional/record analyses outside current scope |
+| Assumed NIST sections / column discrepancy | Periods, sharing and source credibility depend on unverified data | Verified full model or a better specified public comparator |
+
+### Current judgement
+
+The retained idealisation passes numerical consistency, force equilibrium, the one-floor hand benchmark and the controlled compatibility experiment. It supports a comparative explanation of periods, modal correlation, drift and torsion under the stated educational input. It does not establish site-specific hazard, reinforcement capacity, source geometry certainty or complete code compliance.
+
+The student must still confirm the briefing and source connections, supply or confirm the L10 spectrum basis, and write a personal acceptance/rejection/amendment. The pre-solve proposal is not relabelled as a signed student prediction. The existing unrun mass-revision template remains available for a genuinely prospective student-authored prediction before a later calculation.
+
+<!-- PAGEBREAK -->
+## Appendix A - Eccentric Core Demonstrator details
+
+| Selected mode | Period (s) | Effective x mass | Cumulative x mass |
+|---|---|---|---|
+| 1 | 0.86819 | 0.07% | 0.07% |
+| 2 | 0.68909 | 70.08% | 70.15% |
+| 3 | 0.58439 | 0.70% | 70.85% |
+| 4 | 0.25838 | 0.00% | 70.85% |
+| 5 | 0.16877 | 18.04% | 88.89% |
+| 9 | 0.07711 | 6.30% | 95.21% |
+
+![First three roof modes: arbitrary magnified amplitude](HW4/outputs/figures/Eccentric_Core_Demonstrator_Roof_Modes.png)
+
+| Analysis | V (kN) | Roof (mm) | Drift (%) | Eta |
+|---|---|---|---|---|
+| Static, no accidental offset | 1535.95 | 11.152 | 0.0569 | 1.013 |
+| Static, +5% offset | 1535.95 | 11.141 | 0.0617 | 1.164 |
+| Static, -5% offset | 1535.95 | 11.163 | 0.0629 | 1.173 |
+| Response spectrum, CQC | 1155.61 | 8.398 | 0.0458 | 1.097 |
+| Response spectrum, SRSS | 1149.81 | 8.380 | 0.0466 | 1.126 |
+
+![Same quantities: storey shear, corner drift and torsion](HW4/outputs/figures/Eccentric_Core_Demonstrator_Response_Profiles.png)
+
+<!-- PAGEBREAK -->
+## Appendix A - NIST Conditional details
+
+| Selected mode | Period (s) | Effective x mass | Cumulative x mass |
+|---|---|---|---|
+| 1 | 0.57602 | 0.08% | 0.08% |
+| 2 | 0.57287 | 73.58% | 73.66% |
+| 3 | 0.35728 | 0.00% | 73.66% |
+| 4 | 0.14343 | 0.00% | 73.66% |
+| 5 | 0.14279 | 20.01% | 93.67% |
+| 6 | 0.08646 | 0.00% | 93.67% |
+
+![First three roof modes: arbitrary magnified amplitude](HW4/outputs/figures/NIST_Conditional_Roof_Modes.png)
+
+| Analysis | V (kN) | Roof (mm) | Drift (%) | Eta |
+|---|---|---|---|---|
+| Static, no accidental offset | 3575.85 | 8.726 | 0.0705 | 1.000 |
+| Static, +5% offset | 3575.85 | 8.726 | 0.0747 | 1.061 |
+| Static, -5% offset | 3575.85 | 8.726 | 0.0747 | 1.061 |
+| Response spectrum, CQC | 2766.06 | 6.837 | 0.0561 | 1.000 |
+| Response spectrum, SRSS | 2758.94 | 6.830 | 0.0560 | 1.000 |
+
+![Same quantities: storey shear, corner drift and torsion](HW4/outputs/figures/NIST_Conditional_Response_Profiles.png)
+
+<!-- PAGEBREAK -->
+## Appendix B - Evidence, workflow and reproduction
+
+The original Step 09 review is retained in [the earlier continuous report](HW4_Step_09_Review_Report.md). Historical files remain evidence rather than competing current-status paragraphs in the body. The original student instruction, pre-solve proposal, failed attempts, numerical results and later revisions remain separate.
+
+| Evidence | Location / purpose |
+|---|---|
+| Student instruction / proposal | [Actual instruction](HW4/records/Step_00_Student_Instructions.md); [agent proposal and pre-solve predictions](HW4/records/Step_00_PreSolve_Briefing_Proposal.md) |
+| Connection / source audit | [Plan 3 input mapping](HW4/inputs/Plan3.json); [paired source hashes](HW4/records/Step_01_Inherited_Source_Hashes_R2.json) |
+| Primary result / same pipeline | [Plan 3 results](HW4/outputs/Plan3/results.json); [demonstrator](HW4/outputs/Eccentric_Core_Demonstrator/results.json); [NIST conditional](HW4/outputs/NIST_Conditional/results.json) |
+| Independent numerical review | [2037 independent checks](HW4/records/Step_05_Independent_Validation.json); numerical agreement is not source/human acceptance |
+| Actual hook rejection / repair | [Staged malformed and numerically corrupted fixtures](HW4/records/Step_05_Actual_Hook_Exercise.json); original index object restored |
+| Hand / mechanism benchmark | [Retained HW3 hand comparison and compatibility experiment](HW4/outputs/Plan3/Step_07_Compatibility_Diagnostic.json) |
+| Member demand / stability | [Detailed force and qualified stability readout](HW4/Step_07_Member_Forces_and_Stability.md) |
+| Readable history / iterations | [English Git history and patches](HW4/records/git_evidence/History_English.md); [actual iteration log](HW4/records/Iteration_Log.md) |
+| Human review | [Pending decisions](HW4/records/Student_Review_Pending.md); [unrun prospective revision template](HW4/records/Student_Prospective_Revision_Template.md) |
+
+Use [the reproduction guide](HW4/README.md) and the actual runtime versions in [project verification](HW4/records/Step_08_Project_Verification.json). No API key or Git is needed to inspect retained calculations. Run numerical scripts in a separate copy to preserve original timestamps and evidence. No fresh model reading, student prediction or source survey is fabricated by replaying a script.
+
+The report and figures are generated from the retained results.json files. The reading PDF embeds actual images and rendered tables; it is not a printout of Markdown syntax. Local Markdown links resolve in the repository; PDF evidence links point to the public HW4 branch for portability.
+
+```text
+python HW4/scripts/make_report.py
+python HW4/scripts/render_report.py
+python HW4/scripts/verify_project.py
+```
+
+Rendering requires reportlab and pypdf in addition to the numerical environment. The bundled document runtime was used for the delivered reading edition; the tested numerical environment remains separately recorded. The [original assignment](HW4/sources/HW4_Assignment.md) controls the required deliverables.
+
