@@ -70,6 +70,13 @@ def _rectangle(a, b):
     return a * b, a * b**3 / 12, b * a**3 / 12, j
 
 
+def _source_section(record, default):
+    """Retain explicit effective source properties without changing old inputs."""
+    supplied=record.get('section_properties',{})
+    return tuple(_positive(supplied.get(key,value),key)for key,value in zip(
+        ('A_m2','Iy_m4','Iz_m4','J_m4'),default))
+
+
 def _analysis():
     ops.wipeAnalysis()
     ops.constraints("Transformation")
@@ -194,7 +201,7 @@ def build(config, stiffness_multiplier=1.0, include_frames=True,
     for floor in range(1, n + 1):
         factor = soft_factor if floor == soft_level else 1.0
         for c in columns:
-            section = _rectangle(*c["size_m"])
+            section = _source_section(c,_rectangle(*c["size_m"]))
             bottom, top = node(floor - 1, c["centre_m"]), node(floor, c["centre_m"])
             vertical.append(element("column", bottom, top, section,
                                     [0, 1, 0], factor,
@@ -227,7 +234,7 @@ def build(config, stiffness_multiplier=1.0, include_frames=True,
         for b in beams:
             bottom, top = node(floor, b["start_m"]), node(floor, b["end_m"])
             horizontal.append(element(
-                "beam", bottom, top, _rectangle(b["width_m"], b["depth_m"]),
+                "beam", bottom, top, _source_section(b,_rectangle(b["width_m"], b["depth_m"])),
                 [0, 0, 1], factor,
                 dict(group="beam", id=b["id"], storey=floor,
                      parent_id=b.get("parent_id", b["id"]))))

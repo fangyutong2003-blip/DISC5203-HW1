@@ -1,0 +1,208 @@
+{
+  "id": "OpenSees_Public_Frame",
+  "storeys": 3,
+  "height_m": 3.6576,
+  "E_kN_m2": 30000000.0,
+  "nu": 0.2,
+  "cracked_factor": 0.5,
+  "mass_per_floor_t": 33.14583486238532,
+  "polar_mass_t_m2": 205.28992147023857,
+  "mass_intensity_kN_m2": 8.75,
+  "mass_area_m2": 37.161216,
+  "CM_m": [
+    0.0,
+    0.0
+  ],
+  "bounds_m": [
+    -3.048,
+    -3.048,
+    3.048,
+    3.048
+  ],
+  "Bx_m": 6.096,
+  "By_m": 6.096,
+  "arm_stiffness_factor": 100.0,
+  "columns": [
+    {
+      "id": "C1",
+      "centre_m": [
+        -3.048,
+        -3.048
+      ],
+      "size_m": [
+        0.6095999999999999,
+        0.6095999999999999
+      ],
+      "section_properties": {
+        "A_m2": 0.37161215999999997,
+        "Iy_m4": 0.011654479916799998,
+        "Iz_m4": 0.011654479916799998,
+        "J_m4": 0.0020811571279999996
+      }
+    },
+    {
+      "id": "C2",
+      "centre_m": [
+        3.048,
+        -3.048
+      ],
+      "size_m": [
+        0.6095999999999999,
+        0.6095999999999999
+      ],
+      "section_properties": {
+        "A_m2": 0.37161215999999997,
+        "Iy_m4": 0.011654479916799998,
+        "Iz_m4": 0.011654479916799998,
+        "J_m4": 0.0020811571279999996
+      }
+    },
+    {
+      "id": "C3",
+      "centre_m": [
+        3.048,
+        3.048
+      ],
+      "size_m": [
+        0.6095999999999999,
+        0.6095999999999999
+      ],
+      "section_properties": {
+        "A_m2": 0.37161215999999997,
+        "Iy_m4": 0.011654479916799998,
+        "Iz_m4": 0.011654479916799998,
+        "J_m4": 0.0020811571279999996
+      }
+    },
+    {
+      "id": "C4",
+      "centre_m": [
+        -3.048,
+        3.048
+      ],
+      "size_m": [
+        0.6095999999999999,
+        0.6095999999999999
+      ],
+      "section_properties": {
+        "A_m2": 0.37161215999999997,
+        "Iy_m4": 0.011654479916799998,
+        "Iz_m4": 0.011654479916799998,
+        "J_m4": 0.0020811571279999996
+      }
+    }
+  ],
+  "walls": [],
+  "beams": [
+    {
+      "id": "B001",
+      "start_m": [
+        -3.048,
+        -3.048
+      ],
+      "end_m": [
+        3.048,
+        -3.048
+      ],
+      "width_m": 0.381,
+      "depth_m": 0.4572,
+      "section_properties": {
+        "J_m4": 0.0016649257023999998
+      }
+    },
+    {
+      "id": "B002",
+      "start_m": [
+        -3.048,
+        3.048
+      ],
+      "end_m": [
+        3.048,
+        3.048
+      ],
+      "width_m": 0.381,
+      "depth_m": 0.4572,
+      "section_properties": {
+        "J_m4": 0.0016649257023999998
+      }
+    },
+    {
+      "id": "B003",
+      "start_m": [
+        -3.048,
+        -3.048
+      ],
+      "end_m": [
+        -3.048,
+        3.048
+      ],
+      "width_m": 0.381,
+      "depth_m": 0.4572,
+      "section_properties": {
+        "J_m4": 0.0016649257023999998
+      }
+    },
+    {
+      "id": "B004",
+      "start_m": [
+        3.048,
+        -3.048
+      ],
+      "end_m": [
+        3.048,
+        3.048
+      ],
+      "width_m": 0.381,
+      "depth_m": 0.4572,
+      "section_properties": {
+        "J_m4": 0.0016649257023999998
+      }
+    }
+  ],
+  "spectrum": {
+    "name": "Assumed EC8-shaped type-1 B design demand, not verified HK hazard",
+    "ag_g": 0.07,
+    "soil_S": 1.2,
+    "TB_s": 0.15,
+    "TC_s": 0.5,
+    "TD_s": 2.0,
+    "q": 3.0,
+    "beta": 0.2,
+    "damping_ratio": 0.05,
+    "lambda": 1.0,
+    "g_m_s2": 9.81,
+    "status": "Assumed pending student/course L10 Appendix A review"
+  },
+  "gravity_convention": "Known G+Q nodal floor loads for accounting; no P-Delta in the elastic lateral model",
+  "assumptions": [
+    "No member mass in addition to prescribed floor mass",
+    "Fixed base; no foundation flexibility",
+    "Elastic material with reduced design-demand spectrum; q does not establish ductility",
+    "No physical rigid offsets; artificial wall arms tested separately",
+    "No slab shell or nonlinear capacity",
+    "Convert inch dimensions and effective properties to SI with exactly0.0254m/in",
+    "Use the course common E=30GPa, nu=.2,0.5 cracking and prescribed8.75kN/m2/g mass",
+    "Use elastic gross rectangular beam bending properties; retain explicitly specified beam torsion",
+    "Use x-only static and spectrum analyses instead of original nonlinear time-history excitation",
+    "Source has no walls: wall/core outputs are not applicable",
+    "Column plotted square side is equivalent area-based geometry; source effective I and J override rectangular recomputation",
+    "Empty wall list is a source feature; wall share is0 and core-only compliance is not applicable",
+    "Symmetric x/y eigenvectors may rotate between eigensolvers; compare repeated-frequency subspaces"
+  ],
+  "units": {
+    "force": "kN",
+    "length": "m",
+    "time": "s",
+    "mass": "t",
+    "rotation": "rad"
+  },
+  "status": "Fully specified public OpenSees RC frame geometry/effective sections, course-normalised elastic adaptation",
+  "source_url": "https://opensees.berkeley.edu/OpenSees/manuals/ExamplesManual/HTML/800.htm",
+  "source_parameter_record": "HW4/sources/OpenSees_Public_Frame_Parameters.json",
+  "gravity_loads_per_floor": {
+    "C1": 81.29016,
+    "C2": 81.29016,
+    "C3": 81.29016,
+    "C4": 81.29016
+  }
+}

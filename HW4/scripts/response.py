@@ -170,9 +170,10 @@ def run_building(config):
     gravity=solve_gravity(config)
     imbalance=abs(sum(r['reaction'][2]for r in gravity['base_reactions'])-gravity['applied_downward_load_kN'])/gravity['applied_downward_load_kN']
     roof=np.zeros((n,3));roof[-1,0]=1
-    core=solve(config,roof,include_frames=False);fc=isolated_frame_config(config);frame=solve(fc,roof,include_walls=False)
-    dc=core['master_displacements'][-1][0];df=frame['master_displacements'][-1][0]
-    split=(1/dc)/(1/dc+1/df)
+    core=solve(config,roof,include_frames=False)if config['walls']else None
+    fc=isolated_frame_config(config);frame=solve(fc,roof,include_walls=False)
+    dc=core['master_displacements'][-1][0]if core else None;df=frame['master_displacements'][-1][0]
+    split=(1/dc)/(1/dc+1/df)if dc else 0.
     static_wall=rawstatic['group_storey_shear_x_kN']['wall'][0]/rawstatic['base_shear_x_kN']
     rsa_wall=rsa['CQC']['group_storey_shear_x_kN']['wall'][0]/correct
     checks={'source_status':config['status'],'mass_total_t':config['mass_per_floor_t']*n,

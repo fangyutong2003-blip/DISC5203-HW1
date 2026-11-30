@@ -58,9 +58,16 @@ def run(name):
     direct=verify_response_spectrum(c,periods,[spectrum(T,c['spectrum'])for T in periods],modes=6)
     if direct['status']=='ok':
         errors=[]
+        groups=[]
         for row in direct['cases']:
-            expected=np.array(result['modal_cases'][row['mode']-1]['raw']['master_displacements'])
-            errors.append(float(np.max(np.abs(np.array(row['raw']['master_displacements'])-expected))/max(np.max(np.abs(expected)),1e-14)))
+            if groups and abs(row['period_s']/groups[-1][0]['period_s']-1)<1e-6:groups[-1].append(row)
+            else:groups.append([row])
+        for group in groups:
+            expected=sum((np.array(result['modal_cases'][row['mode']-1]['raw']['master_displacements'])for row in group))
+            actual=sum((np.array(row['raw']['master_displacements'])for row in group))
+            errors.append(float(np.max(np.abs(actual-expected))/max(np.max(np.abs(expected)),1e-14)))
+        direct['comparison_mode_groups']=[[row['mode']for row in group]for group in groups]
+        direct['comparison_scope']='Summed signed response within repeated-frequency groups; eigenvector basis need not match in symmetric subspaces'
         direct['max_relative_displacement_error_vs_equivalent_mode_loads']=max(errors)
     sens['actual_OpenSees_responseSpectrumAnalysis']=direct
     if name=='Plan3':
