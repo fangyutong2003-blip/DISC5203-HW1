@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 import numpy as np
+from shapely.geometry import box
+from shapely.ops import unary_union
 
 ROOT=Path(__file__).resolve().parents[2]
 HW=ROOT/'HW4'
@@ -88,6 +90,9 @@ def main():
     c['legacy_exact_polar_mass_t_m2']=legacy['mass']['polar_mass_moment_about_CM_t_m2']
     c['legacy_HW3_CR_m']=legacy['cases'][legacy['adopted_case']]['CR_m']
     c['legacy_HW3_K_about_CM']=legacy['cases'][legacy['adopted_case']]['K_about_CM']
+    floor=read('HW3/outputs/Plan3/task1/Floor_Dimension_Record.json')
+    shape=unary_union([box(x,y,x+w,y+h)for x,y,w,h in floor['rectangles_m']])
+    c['outline_corners_m']=[list(p)for p in shape.exterior.coords[:-1]]
     c['status']='Inherited provisional image-derived geometry, original unmodified walls; new continuous full-frame HW4 model'
     for e in geom['elements']:
         if e['class']=='column': c['columns'].append({'id':e['labels'][0],'centre_m':e['centre_m'],'size_m':[s/1000 for s in e['size_mm']]})
