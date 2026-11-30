@@ -4,6 +4,20 @@
 
 This repository supports DISC 5203 HW1, HW2 and HW3. HW3 extends the retained image-derived geometry to audited extraction, two VLM readers and rigid-diaphragm lateral analysis.
 
+HW4 extends the retained original building into five continuous 3D storeys. Keep all old files and source hashes unchanged. New files belong under HW4, with a continuous report at the repository root.
+
+## HW4 model and workflow
+
+- Preserve actual student instructions separately from agent-authored proposals. Human briefing approval, predictions and final verdict remain pending until actually supplied.
+- Freeze the input mapping, units, mass, spectrum, geometry decisions and hand predictions in Git before the first HW4 solve. Retain unresolved source assumptions.
+- Use full elastic frames and continuous Timoshenko walls with stiff elastic arms; no nested MP chains. Use one rigidDiaphragm and Transformation per floor, with mass assigned once.
+- Distinguish 15 inertial coordinates from additional massless FE degrees of freedom. Uniform cracking scales both E and G exactly once.
+- Recover signed per-mode corner drifts, shears, overturning and member forces before CQC/SRSS. One quantities function and results.json control every figure.
+- Keep accidental eccentricity separate from inherent geometry. Test zero, positive and negative accidental offsets.
+- Verify mass, coupled Rayleigh energy, periods, effective mass, equilibrium, modal convergence, arm sensitivity and load split independently. Deliberately break and repair one model without tuning to a target answer.
+- Replicate the same builder on two additional declared buildings. Missing sections or spectrum parameters remain assumptions and receive sensitivities.
+- Keep actual solver logs, readable English history, hooks and meaningful commits. Do not claim code compliance, student signoff or completed tasks from tidy tables alone.
+
 ## Project rules
 
 - Keep all reports, code comments, filenames, tables, and Git commit messages in English.

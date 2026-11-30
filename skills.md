@@ -1,5 +1,16 @@
 # Reusable Project Procedures
 
+## HW4 continuous 3D building and earthquake response
+
+1. Freeze a natural-language briefing proposal, actual student instruction, geometry/connection provenance, spectrum and numerical predictions before solving. Do not claim a proposal is signed student work.
+2. Stack continuous frames and walls at actual floor elevations. Declare rigid floors with Transformation; avoid chained MP constraints and repeated mass assignments. Distinguish inertial coordinates from massless FE equations.
+3. Scale both E and G for uniform cracking. Verify local axes and section torsion, and converge artificial elastic arms.
+4. Condense massless DOFs by actual unit-load flexibility; compare eigenvalues with the direct OpenSees model and coupled Rayleigh energy.
+5. Apply x-only static height loads with zero and both signs of accidental eccentricity. Derive M/(VH) for the actual discrete storeys.
+6. For each x-participating mode recover signed floor/member/corner quantities with one function. Combine each scalar by CQC/SRSS before taking envelopes or ratios. Show the force-first shortcut error without forcing the lecture's example percentage.
+7. Preserve a deliberately broken model, six hypothesis tests, repaired results and mechanical checks. Report code/source/elastic-model limitations and pending human verdicts.
+8. Repeat unchanged assembly/analysis/post-processing on two additional declared inputs. Save results.json, actual logs, independent validations and figures. Preserve all intermediate stages and Git history.
+
 ## HW3 image extraction and two-reader comparison
 
 1. Hash sources; threshold at 225; preserve morphology parameters, binary images and connected components.
