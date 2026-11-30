@@ -55,18 +55,25 @@ def run(name):
                                   'CQC':elastic,'base_shear_ratio_to_design':elastic['base_shear_x_kN']/result['spectrum']['CQC']['base_shear_x_kN']}
     # Actual OpenSees spectrum command, independent of the manual equivalent-modal load route.
     periods=sorted(set([0.,.15,.5,2.,4.,*result['modal']['periods_s']]))
-    direct=verify_response_spectrum(c,periods,[spectrum(T,c['spectrum'])for T in periods],modes=6)
+    direct=verify_response_spectrum(c,periods,[spectrum(T,c['spectrum'])for T in periods],modes=c.get('direct_spectrum_modes',6))
     if direct['status']=='ok':
         errors=[]
         groups=[]
         for row in direct['cases']:
             if groups and abs(row['period_s']/groups[-1][0]['period_s']-1)<1e-6:groups[-1].append(row)
             else:groups.append([row])
+        group_checks=[]
+        global_scale=max(float(np.max(np.abs(case['raw']['master_displacements'])))for case in result['modal_cases'][:len(direct['cases'])])
         for group in groups:
             expected=sum((np.array(result['modal_cases'][row['mode']-1]['raw']['master_displacements'])for row in group))
             actual=sum((np.array(row['raw']['master_displacements'])for row in group))
-            errors.append(float(np.max(np.abs(actual-expected))/max(np.max(np.abs(expected)),1e-14)))
+            difference=float(np.max(np.abs(actual-expected)));peak=float(np.max(np.abs(expected)))
+            errors.append(difference/max(global_scale,1e-14))
+            group_checks.append({'modes':[row['mode']for row in group],'expected_peak_m_rad':peak,
+                'max_absolute_error_m_rad':difference,'mixed_tolerance_pass':difference<=1e-10+1e-6*peak})
         direct['comparison_mode_groups']=[[row['mode']for row in group]for group in groups]
+        direct['group_comparison_checks']=group_checks
+        direct['error_normalization']='Maximum group absolute error divided by overall modal peak; zero-participation groups also checked with1e-10 absolute plus1e-6 relative tolerance'
         direct['comparison_scope']='Summed signed response within repeated-frequency groups; eigenvector basis need not match in symmetric subspaces'
         direct['max_relative_displacement_error_vs_equivalent_mode_loads']=max(errors)
     sens['actual_OpenSees_responseSpectrumAnalysis']=direct
@@ -114,4 +121,7 @@ def run(name):
 
 
 if __name__=='__main__':
-    for name in('Plan3','Eccentric_Core_Demonstrator','NIST_Conditional'):run(name)
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--building',default='all');args=parser.parse_args()
+    names=['Plan3','Eccentric_Core_Demonstrator','OpenSees_Public_Frame']if args.building=='all'else[args.building]
+    for name in names:run(name)

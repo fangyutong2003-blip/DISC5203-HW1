@@ -1,0 +1,10 @@
+ArpackSolver::Error with _saupd info = -9999
+Could not build an Arnoldi factorization.
+IPARAM(5) - the size of the current Arnoldi factorization is 9.
+The user is advised to check that enough workspace and array storage have been allocated.
+WARNING StaticAnalysis::eigen() - EigenSOE failed in solve()
+WANRING failed to do eigen analysis
+WARNING - the 'fullGenLapack' eigen solver is VERY SLOW. Consider using the default eigen solver.Using DomainModalProperties - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+Using ResponseSpectrumAnalysis - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+OpenSees_Public_Frame arms1000driftDelta 0.0 directSpectrum ok 0.0016644245512550265
+Plan3_Mass_1t_R3 arms1000driftDelta -0.001733148827793296 directSpectrum ok 7.018467056953496e-12

@@ -128,7 +128,16 @@ def combine_scalar(signed_modal_values, correlation):
         raise ValueError("Correlation is not symmetric")
     if np.linalg.eigvalsh(rho).min() < -ALGEBRA_TOL:
         raise ValueError("Correlation is not positive semidefinite")
-    square = float(v @ rho @ v)
+    # Independently coalesce identical correlation rows before forming a scalar
+    # quadratic: repeated-mode cancellation is exact, not numerical noise.
+    groups=[]
+    for i in range(len(v)):
+        found=next((g for g in groups if np.max(np.abs(rho[i]-rho[g[0]]))<1e-13),None)
+        if found is None:groups.append([i])
+        else:found.append(i)
+    summed=np.array([math.fsum(float(v[i])for i in group)for group in groups])
+    reduced=rho[np.ix_([g[0]for g in groups],[g[0]for g in groups])]
+    square = float(summed @ reduced @ summed)
     # Only roundoff-scale negative quadratic forms may be clipped.
     if square < -ALGEBRA_TOL * max(float(v @ v), 1.0):
         raise ValueError("Negative CQC quadratic form")
@@ -410,7 +419,7 @@ def _member_checks(r, prefix, raw, loads, config, reported):
                     for floor in range(1, n + 1)
                     for group, key in (("wall", "walls"), ("column", "columns"))
                     for row in config[key]}
-    keys, cuts, groups, member_bottom = [], np.zeros((n, 6)), {}, {}
+    keys, cuts, groups, member_bottom = [], np.zeros((n, 6)), {'wall':np.zeros(n),'column':np.zeros(n)}, {}
     end_errors = []
     for entry in entries:
         floor = int(entry["storey"])

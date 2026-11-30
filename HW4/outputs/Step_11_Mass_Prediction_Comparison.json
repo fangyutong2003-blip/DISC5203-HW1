@@ -1,0 +1,28 @@
+{
+  "scope": "New prospective agent-authored mass-definition experiment; not a retroactive student prediction",
+  "prediction_freeze_commit": "d1a37b1",
+  "input_freeze_commit": "8976e29",
+  "expected_mass_ratio": 1.1211428571428572,
+  "expected_period_ratio": 1.0588403360010692,
+  "minimum_MAC": 0.9999999999999997,
+  "checks": {
+    "mass_ratio": true,
+    "all_periods_scale": true,
+    "mode_shapes_preserved": true,
+    "participation_fractions_preserved": true,
+    "static_shear_scale": true,
+    "static_roof_scale": true,
+    "static_torsion_preserved": true
+  },
+  "old_T1_s": 0.38444923978213913,
+  "new_T1_s": 0.4070703622262768,
+  "old_mass_per_floor_t": 164.66679408766564,
+  "new_mass_per_floor_t": 184.61499999999998,
+  "old_static_V_kN": 565.3834375001771,
+  "new_static_V_kN": 633.8756025001999,
+  "old_static_roof_mm": 3.989550465325129,
+  "new_static_roof_mm": 4.472856007415011,
+  "old_CQC_V_kN": 355.7866155717734,
+  "new_CQC_V_kN": 399.0091586535271,
+  "passed": true
+}

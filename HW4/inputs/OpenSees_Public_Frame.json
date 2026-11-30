@@ -197,6 +197,7 @@
     "rotation": "rad"
   },
   "status": "Fully specified public OpenSees RC frame geometry/effective sections, course-normalised elastic adaptation",
+  "direct_spectrum_modes": 3,
   "source_url": "https://opensees.berkeley.edu/OpenSees/manuals/ExamplesManual/HTML/800.htm",
   "source_parameter_record": "HW4/sources/OpenSees_Public_Frame_Parameters.json",
   "gravity_loads_per_floor": {

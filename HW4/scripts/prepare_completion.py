@@ -19,6 +19,7 @@ def main():
     source=json.loads((HW/'sources/OpenSees_Public_Frame_Parameters.json').read_text())
     c=default_config('OpenSees_Public_Frame',3,B*B,[0.,0.],[-B/2,-B/2,B/2,B/2])
     c['height_m']=H;c['status']='Fully specified public OpenSees RC frame geometry/effective sections, course-normalised elastic adaptation'
+    c['direct_spectrum_modes']=3
     c['source_url']=source['source_url'];c['source_parameter_record']='HW4/sources/OpenSees_Public_Frame_Parameters.json'
     c['columns']=[{'id':f'C{i+1}','centre_m':xy,'size_m':[24*inch,24*inch],
         'section_properties':{'A_m2':576*inch**2,'Iy_m4':28000*inch**4,'Iz_m4':28000*inch**4,'J_m4':5000*inch**4}}

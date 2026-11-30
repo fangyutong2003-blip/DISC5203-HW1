@@ -1,0 +1,3 @@
+Using DomainModalProperties - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+Using ResponseSpectrumAnalysis - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+OpenSees_Public_Frame arms1000driftDelta 0.0 directSpectrum ok 3.900227864832753e-14

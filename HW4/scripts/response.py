@@ -35,8 +35,13 @@ def correlation(periods,xi):
 
 def combine(array,rho):
     a=np.asarray(array,dtype=float)
-    energy=np.einsum('i...,ij,j...->...',a,rho,a)
-    return np.sqrt(np.maximum(0.,energy))
+    # A covariance square root avoids cancellation for exactly repeated modes.
+    eigenvalues,vectors=np.linalg.eigh((rho+rho.T)/2)
+    threshold=1e-14*max(1.,float(eigenvalues.max()))
+    if eigenvalues.min() < -threshold:raise ValueError('Non-PSD modal correlation')
+    eigenvalues=np.where(eigenvalues>threshold,eigenvalues,0.)
+    transformed=np.sqrt(eigenvalues)[:,None]*(vectors.T@a.reshape(len(a),-1))
+    return np.linalg.norm(transformed,axis=0).reshape(a.shape[1:])
 
 
 def quantities(config,loads,raw):
@@ -209,7 +214,7 @@ def run_building(config):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--building',default='all');args=parser.parse_args()
-    names=['Plan3','Eccentric_Core_Demonstrator','NIST_Conditional']if args.building=='all'else[args.building]
+    names=['Plan3','Eccentric_Core_Demonstrator','OpenSees_Public_Frame']if args.building=='all'else[args.building]
     for name in names:
         config=json.loads((HW/'inputs'/f'{name}.json').read_text(encoding='utf-8'));run_building(config)
 
