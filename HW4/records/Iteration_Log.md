@@ -21,3 +21,11 @@ The Plan3 force-first shortcut overstates base shear by17.3134%, not the lecture
 ## Human review still required
 
 The student has not yet confirmed the proposed briefing, input/spectrum decisions or final engineering verdict. No such signature, earlier prediction, L10 input or human approval is fabricated. Agent-proposed checks and actual computed results must be reviewed on return.
+
+## Steps 05-07 - Independent checks, actual hook and mechanical diagnosis
+
+Independent reviewer code recomputes modal algebra, spectral ordinates, scalar combinations, signed equilibrium and corner differences without importing production post-processing. Actual OpenSees responseSpectrumAnalysis commands independently match the equivalent-modal-load displacement route for the first six modes on all three buildings. Primary arm100->1000 changes maximum static corner drift by-0.1733%; arm10 changes it by+1.6005%, supporting convergence of the selected100 factor rather than claiming every arm choice is equivalent.
+
+The real installed Git hook now checks staged HW4 numerical JSON, not just working files. A staged malformed JSON fixture was rejected; a syntactically valid but deliberately corrupted Plan3 storey shear was independently rejected; restoring the original exact index object passed all three staged result audits. Retain the actual stdout/stderr and repaired fixture.
+
+An additional mechanical check matches the preserved one-storey HW3 hand matrix after0.5 cracking and the explicitly added intrinsicGJ/H wall torsion. A controlled model without coupling beams confirms Kwall+Kcolumns equals the full compatible condensed stiffness within2.92e-12. It predicts and recovers the same wall share. This diagnoses why a scalar isolated-roof-compliance split is not the connected multi-storey prediction; the discrepancy is preserved rather than tuned away.

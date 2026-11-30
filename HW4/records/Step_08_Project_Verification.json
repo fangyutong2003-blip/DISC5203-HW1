@@ -1,0 +1,204 @@
+{
+  "prepared_utc": "2026-11-30T11:00:53.994267+00:00",
+  "passed": true,
+  "scope": "Retained numerical consistency, source bytes/EOL, English authored text and local-link audit; not student signoff, fresh dependency install or verified hazard",
+  "source_checks": [
+    {
+      "file": "HW4/sources/HW4_Assignment.md",
+      "exact_original_bytes": true,
+      "passed": true
+    },
+    {
+      "file": "HW4/sources/HW4_Assignment.pdf",
+      "exact_original_bytes": true,
+      "passed": true
+    },
+    {
+      "file": "HW3/params_mechanics.json",
+      "exact_original_bytes": true,
+      "passed": true
+    },
+    {
+      "file": "HW3/outputs/Plan3/task1/Elements_After_Reader_A.json",
+      "exact_original_bytes": true,
+      "passed": true
+    },
+    {
+      "file": "HW3/outputs/Plan3/task1/Floor_Dimension_Record.json",
+      "exact_original_bytes": true,
+      "passed": true
+    },
+    {
+      "file": "HW3/outputs/Plan3/task3/Analytical_Result.json",
+      "exact_original_bytes": true,
+      "passed": true
+    },
+    {
+      "file": "Step_04_Beam_Census.csv",
+      "exact_original_bytes": true,
+      "passed": true
+    },
+    {
+      "file": "Step_02_Element_Load_Summary.csv",
+      "exact_original_bytes": true,
+      "passed": true
+    },
+    {
+      "file": "HW3/outputs/NIST/geometry_recovery_r1/Elements_Conditional.json",
+      "exact_original_bytes": true,
+      "passed": true
+    },
+    {
+      "file": "HW3/sources/third_plan_candidates/NIST_Source_Manifest.json",
+      "exact_original_bytes": true,
+      "passed": true
+    }
+  ],
+  "numerical_reports": [
+    {
+      "file": "HW4/outputs/Eccentric_Core_Demonstrator/results.json",
+      "sha256": "51c97f3a532cc64a580184c948705af05aeae40046d12c8203b4ed77ee8a8041",
+      "summary": {
+        "id": "Eccentric_Core_Demonstrator",
+        "status": "pass",
+        "numerical_status": "pass",
+        "counts": {
+          "pass": 833,
+          "fail": 0,
+          "pending": 0
+        },
+        "human_review_status": "Not recorded by this numerical audit",
+        "reviewer": "Agent-authored independent numerical audit; no student signoff",
+        "scope": "Numerical consistency only; source geometry/hazard/engineering acceptance not certified",
+        "spectrum_basis": {
+          "name": "Assumed EC8-shaped type-1 B design demand, not verified HK hazard",
+          "ag_g": 0.07,
+          "soil_S": 1.2,
+          "TB_s": 0.15,
+          "TC_s": 0.5,
+          "TD_s": 2.0,
+          "q": 3.0,
+          "beta": 0.2,
+          "damping_ratio": 0.05,
+          "lambda": 1.0,
+          "g_m_s2": 9.81,
+          "status": "Assumed pending student/course L10 Appendix A review"
+        },
+        "tolerances": {
+          "scaled_symmetry": 1e-06,
+          "relative": 1e-06,
+          "absolute": 1e-09,
+          "analytic_algebra": 1e-10
+        }
+      }
+    },
+    {
+      "file": "HW4/outputs/NIST_Conditional/results.json",
+      "sha256": "b8d51afc1460fbce493fef316400a7f7fbdf405ecb143d11124a04417aad523d",
+      "summary": {
+        "id": "NIST_Conditional",
+        "status": "pass",
+        "numerical_status": "pass",
+        "counts": {
+          "pass": 602,
+          "fail": 0,
+          "pending": 0
+        },
+        "human_review_status": "Not recorded by this numerical audit",
+        "reviewer": "Agent-authored independent numerical audit; no student signoff",
+        "scope": "Numerical consistency only; source geometry/hazard/engineering acceptance not certified",
+        "spectrum_basis": {
+          "name": "Assumed EC8-shaped type-1 B design demand, not verified HK hazard",
+          "ag_g": 0.07,
+          "soil_S": 1.2,
+          "TB_s": 0.15,
+          "TC_s": 0.5,
+          "TD_s": 2.0,
+          "q": 3.0,
+          "beta": 0.2,
+          "damping_ratio": 0.05,
+          "lambda": 1.0,
+          "g_m_s2": 9.81,
+          "status": "Assumed pending student/course L10 Appendix A review"
+        },
+        "tolerances": {
+          "scaled_symmetry": 1e-06,
+          "relative": 1e-06,
+          "absolute": 1e-09,
+          "analytic_algebra": 1e-10
+        }
+      }
+    },
+    {
+      "file": "HW4/outputs/Plan3/results.json",
+      "sha256": "7aa19a7a4e79dda98dfd0ad090271716981b347c032249a481b3e94cf90bb8d4",
+      "summary": {
+        "id": "Plan3",
+        "status": "pass",
+        "numerical_status": "pass",
+        "counts": {
+          "pass": 602,
+          "fail": 0,
+          "pending": 0
+        },
+        "human_review_status": "Not recorded by this numerical audit",
+        "reviewer": "Agent-authored independent numerical audit; no student signoff",
+        "scope": "Numerical consistency only; source geometry/hazard/engineering acceptance not certified",
+        "spectrum_basis": {
+          "name": "Assumed EC8-shaped type-1 B design demand, not verified HK hazard",
+          "ag_g": 0.07,
+          "soil_S": 1.2,
+          "TB_s": 0.15,
+          "TC_s": 0.5,
+          "TD_s": 2.0,
+          "q": 3.0,
+          "beta": 0.2,
+          "damping_ratio": 0.05,
+          "lambda": 1.0,
+          "g_m_s2": 9.81,
+          "status": "Assumed pending student/course L10 Appendix A review"
+        },
+        "tolerances": {
+          "scaled_symmetry": 1e-06,
+          "relative": 1e-06,
+          "absolute": 1e-09,
+          "analytic_algebra": 1e-10
+        }
+      }
+    }
+  ],
+  "independent_numerical_checks": 2037,
+  "text_files_checked": 52,
+  "local_links_checked": 0,
+  "errors": [],
+  "actual_hook_exercise_passed": true,
+  "retained_HW3_hand_and_compatibility_check_passed": true,
+  "sensitivity_checks": [
+    {
+      "building": "Eccentric_Core_Demonstrator",
+      "direct_spectrum_passed": true,
+      "arm_100_to_1000_below_one_percent": true
+    },
+    {
+      "building": "NIST_Conditional",
+      "direct_spectrum_passed": true,
+      "arm_100_to_1000_below_one_percent": true
+    },
+    {
+      "building": "Plan3",
+      "direct_spectrum_passed": true,
+      "arm_100_to_1000_below_one_percent": true
+    }
+  ],
+  "runtime": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "win32",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "openseespy": "3.8.0.0",
+      "matplotlib": "3.11.2",
+      "shapely": "2.2.0"
+    }
+  }
+}

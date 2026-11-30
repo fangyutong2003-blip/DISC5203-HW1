@@ -1,0 +1,48 @@
+{
+  "scope": "Independent retained-hand-matrix check and a controlled compatibility experiment; full physical beam topology unchanged",
+  "single_storey_hand_prediction": "0.5 times retained HW3 wall-only K plus sum(GJ/H) in rotational diagonal, no frame columns",
+  "one_storey_hand_K": [
+    [
+      1906051.2616863993,
+      0.0,
+      -2607540.963813664
+    ],
+    [
+      0.0,
+      1522732.7783175872,
+      912892.3129314667
+    ],
+    [
+      -2607540.963813664,
+      912892.3129314667,
+      85980668.90588908
+    ]
+  ],
+  "one_storey_actual_K": [
+    [
+      1906051.2616876126,
+      -3.795911828752117e-08,
+      -2607540.9665849027
+    ],
+    [
+      -3.795911828752117e-08,
+      1522732.7783180112,
+      912892.3148736674
+    ],
+    [
+      -2607540.9665849027,
+      912892.3148736674,
+      85980668.89585036
+    ]
+  ],
+  "intrinsic_torsion_added_kN_m": 265950.89133525715,
+  "single_storey_relative_K_error": 1.1675553015512843e-10,
+  "no_beam_additive_matrix_relative_error": 2.9177696765189344e-12,
+  "no_beam_compatible_wall_share_prediction": 0.9801763473727013,
+  "no_beam_actual_wall_share": 0.9801763473740586,
+  "no_beam_predicted_displacement_relative_error": 1.347103625835127e-12,
+  "full_model_wall_share": 0.9317107872445579,
+  "isolated_scalar_roof_compliance_share": 0.6686723278702992,
+  "interpretation": "Without coupling beams, independently condensed wall and column stiffness matrices add and predict the observed share. In the real model beams share massless vertical/rocking DOFs with wall arms and columns; eliminating those DOFs changes both mechanisms. Condensation does not commute with subsystem addition. Isolated scalar roof compliances are not a matched prediction of that connected model.",
+  "passed": true
+}

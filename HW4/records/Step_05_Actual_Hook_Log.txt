@@ -1,0 +1,33 @@
+{
+  "prepared_utc": "2026-11-30T10:56:44.800722+00:00",
+  "hook": ".githooks/pre-commit",
+  "passed": true,
+  "restored_index_object": "1466eeb5c66fb0f6a75a31c857221fa01d219b6c",
+  "working_result_modified": false,
+  "attempts": [
+    {
+      "case": "Malformed actual staged JSON",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "FAIL: staged-content gate\nHW4/records/Hook_Fixture.json: Expecting property name enclosed in double quotes: line 2 column 1 (char 2)\n"
+      }
+    },
+    {
+      "case": "Valid JSON with deliberately wrong staged base-storey shear; working data unchanged",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "PASS: staged-content gate (5 text files)\nPASS: staged HW4 numerical gate HW4/outputs/Eccentric_Core_Demonstrator/results.json 833 independent checks\nPASS: staged HW4 numerical gate HW4/outputs/NIST_Conditional/results.json 602 independent checks\nFAIL: staged HW4 numerical gate HW4/outputs/Plan3/results.json static.zero.quantities.storey_shear_x_kN:fail\n"
+      }
+    },
+    {
+      "case": "Both fixtures repaired; original exact result index object restored",
+      "result": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "PASS: staged-content gate (4 text files)\nPASS: staged HW4 numerical gate HW4/outputs/Eccentric_Core_Demonstrator/results.json 833 independent checks\nPASS: staged HW4 numerical gate HW4/outputs/NIST_Conditional/results.json 602 independent checks\nPASS: staged HW4 numerical gate HW4/outputs/Plan3/results.json 602 independent checks\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "scope": "Supplementary paired EOL hashes for portability; original Step01 raw-byte receipt retained unchanged",
+  "files": [
+    {
+      "file": "HW4/sources/HW4_Assignment.md",
+      "sha256": "6869792f06dbf67c8efb10908ea3f626f8aa1f315abc60ba1565cf3cb169d12a",
+      "canonical_lf_sha256": "6869792f06dbf67c8efb10908ea3f626f8aa1f315abc60ba1565cf3cb169d12a"
+    },
+    {
+      "file": "HW4/sources/HW4_Assignment.pdf",
+      "sha256": "79352a0f42c34619b0abdc6fa5f19f924063572099db985e0000c3a4d327d0bb",
+      "canonical_lf_sha256": null
+    },
+    {
+      "file": "HW3/params_mechanics.json",
+      "sha256": "ebef71f8e4829a9824a2353867a4cedad30fcebbaf68d088b59ebd2decd3b7c3",
+      "canonical_lf_sha256": "ebef71f8e4829a9824a2353867a4cedad30fcebbaf68d088b59ebd2decd3b7c3"
+    },
+    {
+      "file": "HW3/outputs/Plan3/task1/Elements_After_Reader_A.json",
+      "sha256": "7f7ffe3ecd6326fe1d45c9212760645593d37653e47f00980de5bcf3ef6862f3",
+      "canonical_lf_sha256": "58467c5a776da3abe688123d43a75b8c6739d655e0f67b1adbb890e043afd460"
+    },
+    {
+      "file": "HW3/outputs/Plan3/task1/Floor_Dimension_Record.json",
+      "sha256": "6329e967702250595b7ce90bca56db909af0ad92d671512c1e8da39b050482ff",
+      "canonical_lf_sha256": "a4ded2fc73f8a6dfdaddea9beae24f39017537bc9cb7625e73517e3e127379db"
+    },
+    {
+      "file": "HW3/outputs/Plan3/task3/Analytical_Result.json",
+      "sha256": "2bb5efc76ce52d0186c44f6217f68b128593281be5e7fb4a53b81b264a7faafb",
+      "canonical_lf_sha256": "c2de0ae0df1adb7c3aca4748a467d41ae3a82e54776bdfc33159e28f7f6f9469"
+    },
+    {
+      "file": "Step_04_Beam_Census.csv",
+      "sha256": "d7a7c950050e4afb76106ee0c6a21c11fa52a4faede6471368e61d6984e8ca14",
+      "canonical_lf_sha256": "d7a7c950050e4afb76106ee0c6a21c11fa52a4faede6471368e61d6984e8ca14"
+    },
+    {
+      "file": "Step_02_Element_Load_Summary.csv",
+      "sha256": "3c3a9e24ec85d06044cfaac4de194238849644b1f77bfe76001504247001bb2e",
+      "canonical_lf_sha256": "fe2fc56876280756d42911bcc04689a4cb5f862a92a0f5a5d06771ce97772426"
+    },
+    {
+      "file": "HW3/outputs/NIST/geometry_recovery_r1/Elements_Conditional.json",
+      "sha256": "2aed708c779ec3292177390cba3d2b1676f1fe5b1649fc550cd9034111ec8d26",
+      "canonical_lf_sha256": "2aed708c779ec3292177390cba3d2b1676f1fe5b1649fc550cd9034111ec8d26"
+    },
+    {
+      "file": "HW3/sources/third_plan_candidates/NIST_Source_Manifest.json",
+      "sha256": "e9e2b2942141460f83e616a0452bc6f17d94c1e4b9e733479a8b58617bf072ce",
+      "canonical_lf_sha256": "04076f1e51f0e2594be8fb62de33bfa4d24d7c9a7ecf8035bf79183fc2ed813b"
+    }
+  ]
+}

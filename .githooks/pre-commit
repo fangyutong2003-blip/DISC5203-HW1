@@ -1,5 +1,8 @@
 #!/bin/sh
-if [ -n "$HW3_PYTHON" ]; then
-    exec "$HW3_PYTHON" HW3/scripts/check_stage.py
+if [ -n "$HW4_PYTHON" ]; then
+    exec "$HW4_PYTHON" HW4/scripts/check_stage.py
 fi
-exec python HW3/scripts/check_stage.py
+if [ -n "$HW3_PYTHON" ]; then
+    exec "$HW3_PYTHON" HW4/scripts/check_stage.py
+fi
+exec python HW4/scripts/check_stage.py

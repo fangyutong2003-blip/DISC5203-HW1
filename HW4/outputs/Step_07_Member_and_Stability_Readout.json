@@ -1,0 +1,68 @@
+[
+  {
+    "building": "Plan3",
+    "perimeter_column": "C5",
+    "gravity_N_kN": 221.66568760088114,
+    "CQC_N_kN": 92.66110151646942,
+    "unfactored_gravity_plus_minus_earthquake_N_kN": [
+      129.00458608441173,
+      314.3267891173506
+    ],
+    "largest_individual_wall_base_My_peak_kN_m": 424.25810247222,
+    "wall_id": "T4",
+    "stability_theta_screen_by_storey": [
+      0.016025608282086722,
+      0.025963512745883766,
+      0.024848039278873375,
+      0.019819287204555454,
+      0.014235983733584425
+    ],
+    "theta_scope": "Indicative P*q*max_corner_drift_ratio/V from separate CQC envelopes; not simultaneous code theta or a P-Delta analysis",
+    "force_scope": "Per-component CQC magnitudes, not concurrent wall demand or capacity"
+  },
+  {
+    "building": "Eccentric_Core_Demonstrator",
+    "perimeter_column": "C01",
+    "gravity_N_kN": 1663.416141435923,
+    "CQC_N_kN": 81.92651201692242,
+    "unfactored_gravity_plus_minus_earthquake_N_kN": [
+      1581.4896294190005,
+      1745.3426534528455
+    ],
+    "largest_individual_wall_base_My_peak_kN_m": 5197.116434207835,
+    "wall_id": "W3",
+    "stability_theta_screen_by_storey": [
+      0.011621804897271026,
+      0.020730150885219192,
+      0.024711489037419668,
+      0.02563377406197515,
+      0.024362382445935363,
+      0.021618002089387706,
+      0.018160131432198263,
+      0.014440320049331915
+    ],
+    "theta_scope": "Indicative P*q*max_corner_drift_ratio/V from separate CQC envelopes; not simultaneous code theta or a P-Delta analysis",
+    "force_scope": "Per-component CQC magnitudes, not concurrent wall demand or capacity"
+  },
+  {
+    "building": "NIST_Conditional",
+    "perimeter_column": "NC01",
+    "gravity_N_kN": 2790.029303539797,
+    "CQC_N_kN": 34.64898307721515,
+    "unfactored_gravity_plus_minus_earthquake_N_kN": [
+      2755.380320462582,
+      2824.6782866170124
+    ],
+    "largest_individual_wall_base_My_peak_kN_m": 11618.596289180543,
+    "wall_id": "NW02",
+    "stability_theta_screen_by_storey": [
+      0.015290983898189623,
+      0.023250162877305563,
+      0.02460243093177414,
+      0.022203466855251607,
+      0.01752255938513311
+    ],
+    "theta_scope": "Indicative P*q*max_corner_drift_ratio/V from separate CQC envelopes; not simultaneous code theta or a P-Delta analysis",
+    "force_scope": "Per-component CQC magnitudes, not concurrent wall demand or capacity"
+  }
+]
