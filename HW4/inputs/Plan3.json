@@ -1,0 +1,1018 @@
+{
+  "id": "Plan3",
+  "storeys": 5,
+  "height_m": 3.0,
+  "E_kN_m2": 30000000.0,
+  "nu": 0.2,
+  "cracked_factor": 0.5,
+  "mass_per_floor_t": 164.66679408766564,
+  "polar_mass_t_m2": 7421.669631859495,
+  "mass_intensity_kN_m2": 8.75,
+  "mass_area_m2": 184.61499999999998,
+  "CM_m": [
+    4.9637705495219775,
+    8.326082658505538
+  ],
+  "bounds_m": [
+    0.0,
+    -1.2,
+    10.2,
+    19.7
+  ],
+  "Bx_m": 10.2,
+  "By_m": 20.9,
+  "arm_stiffness_factor": 100.0,
+  "columns": [
+    {
+      "id": "C1",
+      "centre_m": [
+        7.542039355992843,
+        15.924849254205013
+      ],
+      "size_m": [
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "id": "C2",
+      "centre_m": [
+        0.21288014311270123,
+        15.04436686766106
+      ],
+      "size_m": [
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "id": "C3",
+      "centre_m": [
+        0.21288014311270123,
+        11.939828625833067
+      ],
+      "size_m": [
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "id": "C4",
+      "centre_m": [
+        3.6067978533094807,
+        11.921548714693747
+      ],
+      "size_m": [
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "id": "C5",
+      "centre_m": [
+        9.965831842576026,
+        11.921548714693747
+      ],
+      "size_m": [
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "id": "C6",
+      "centre_m": [
+        0.21288014311270123,
+        6.096350364963503
+      ],
+      "size_m": [
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "id": "C7",
+      "centre_m": [
+        3.6189624329159207,
+        6.065883846397969
+      ],
+      "size_m": [
+        0.45,
+        0.45
+      ]
+    },
+    {
+      "id": "C8",
+      "centre_m": [
+        6.581037567084078,
+        6.10244366867661
+      ],
+      "size_m": [
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "id": "C9",
+      "centre_m": [
+        9.984078711985687,
+        6.09330371310695
+      ],
+      "size_m": [
+        0.4,
+        0.4
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "id": "T1",
+      "centre_m": [
+        6.730053667262968,
+        19.062900666455093
+      ],
+      "length_m": 2.0,
+      "thickness_m": 0.25,
+      "angle_deg": 0.0
+    },
+    {
+      "id": "T10",
+      "centre_m": [
+        3.47298747763864,
+        0.14319263725801332
+      ],
+      "length_m": 2.0,
+      "thickness_m": 0.25,
+      "angle_deg": 0.0
+    },
+    {
+      "id": "T11",
+      "centre_m": [
+        6.733094812164579,
+        0.14319263725801332
+      ],
+      "length_m": 2.0,
+      "thickness_m": 0.25,
+      "angle_deg": 0.0
+    },
+    {
+      "id": "T12",
+      "centre_m": [
+        10.060107334525938,
+        1.0053951126626468
+      ],
+      "length_m": 2.0,
+      "thickness_m": 0.25,
+      "angle_deg": 90.0
+    },
+    {
+      "id": "T2",
+      "centre_m": [
+        2.609302325581395,
+        18.194604887337352
+      ],
+      "length_m": 2.0,
+      "thickness_m": 0.25,
+      "angle_deg": 90.0
+    },
+    {
+      "id": "T3",
+      "centre_m": [
+        2.6853309481216456,
+        15.108346556648682
+      ],
+      "length_m": 2.0,
+      "thickness_m": 0.25,
+      "angle_deg": 0.0
+    },
+    {
+      "id": "T4",
+      "centre_m": [
+        6.210017889087656,
+        11.994668359251031
+      ],
+      "length_m": 3.05,
+      "thickness_m": 0.25,
+      "angle_deg": 0.0
+    },
+    {
+      "id": "T5",
+      "centre_m": [
+        5.866368515205724,
+        11.254331958108537
+      ],
+      "length_m": 1.75,
+      "thickness_m": 0.25,
+      "angle_deg": 90.0
+    },
+    {
+      "id": "T6",
+      "centre_m": [
+        5.741681574239713,
+        10.501808949539829
+      ],
+      "length_m": 2.1,
+      "thickness_m": 0.25,
+      "angle_deg": 0.0
+    },
+    {
+      "id": "T7",
+      "centre_m": [
+        6.657066189624328,
+        8.932783243414788
+      ],
+      "length_m": 3.4,
+      "thickness_m": 0.25,
+      "angle_deg": 90.0
+    },
+    {
+      "id": "T8",
+      "centre_m": [
+        5.741681574239713,
+        7.403364011424944
+      ],
+      "length_m": 2.1,
+      "thickness_m": 0.25,
+      "angle_deg": 0.0
+    },
+    {
+      "id": "T9",
+      "centre_m": [
+        0.14597495527728083,
+        1.0053951126626468
+      ],
+      "length_m": 2.0,
+      "thickness_m": 0.25,
+      "angle_deg": 90.0
+    }
+  ],
+  "beams": [
+    {
+      "id": "D01",
+      "start_m": [
+        2.484302325581395,
+        19.194604887337352
+      ],
+      "end_m": [
+        5.730053667262968,
+        19.187900666455093
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.7,
+      "parent_id": "D01"
+    },
+    {
+      "id": "D02",
+      "start_m": [
+        2.6853309481216456,
+        15.108346556648682
+      ],
+      "end_m": [
+        2.484302325581395,
+        17.194604887337352
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.7,
+      "parent_id": "D02"
+    },
+    {
+      "id": "D03_part1",
+      "start_m": [
+        7.75,
+        15.2
+      ],
+      "end_m": [
+        7.542039355992843,
+        15.924849254205013
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.7,
+      "parent_id": "D03"
+    },
+    {
+      "id": "D03_part2",
+      "start_m": [
+        7.542039355992843,
+        15.924849254205013
+      ],
+      "end_m": [
+        7.730053667262968,
+        19.187900666455093
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.7,
+      "parent_id": "D03"
+    },
+    {
+      "id": "D04",
+      "start_m": [
+        0.21288014311270123,
+        15.04436686766106
+      ],
+      "end_m": [
+        2.6853309481216456,
+        15.108346556648682
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.7,
+      "parent_id": "D04"
+    },
+    {
+      "id": "D05",
+      "start_m": [
+        0.21288014311270123,
+        11.939828625833067
+      ],
+      "end_m": [
+        0.21288014311270123,
+        15.04436686766106
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.7,
+      "parent_id": "D05"
+    },
+    {
+      "id": "D06",
+      "start_m": [
+        3.6067978533094807,
+        11.921548714693747
+      ],
+      "end_m": [
+        3.6853309481216456,
+        15.233346556648682
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.6,
+      "parent_id": "D06"
+    },
+    {
+      "id": "D07",
+      "start_m": [
+        7.735017889087656,
+        12.119668359251031
+      ],
+      "end_m": [
+        7.75,
+        15.2
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.6,
+      "parent_id": "D07"
+    },
+    {
+      "id": "D08",
+      "start_m": [
+        0.21288014311270123,
+        11.939828625833067
+      ],
+      "end_m": [
+        3.6067978533094807,
+        11.921548714693747
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.6,
+      "parent_id": "D08"
+    },
+    {
+      "id": "D09",
+      "start_m": [
+        3.6067978533094807,
+        11.921548714693747
+      ],
+      "end_m": [
+        4.685017889087655,
+        12.119668359251031
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.6,
+      "parent_id": "D09"
+    },
+    {
+      "id": "D10",
+      "start_m": [
+        7.735017889087656,
+        12.119668359251031
+      ],
+      "end_m": [
+        9.965831842576026,
+        11.921548714693747
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.7,
+      "parent_id": "D10"
+    },
+    {
+      "id": "D11",
+      "start_m": [
+        0.21288014311270123,
+        6.096350364963503
+      ],
+      "end_m": [
+        0.21288014311270123,
+        11.939828625833067
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.7,
+      "parent_id": "D11"
+    },
+    {
+      "id": "D12",
+      "start_m": [
+        3.6189624329159207,
+        6.065883846397969
+      ],
+      "end_m": [
+        3.6067978533094807,
+        11.921548714693747
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.6,
+      "parent_id": "D12"
+    },
+    {
+      "id": "D13",
+      "start_m": [
+        6.532066189624328,
+        10.632783243414787
+      ],
+      "end_m": [
+        6.210017889087656,
+        11.994668359251031
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.6,
+      "parent_id": "D13"
+    },
+    {
+      "id": "D14",
+      "start_m": [
+        6.581037567084078,
+        6.10244366867661
+      ],
+      "end_m": [
+        6.532066189624328,
+        7.232783243414787
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.6,
+      "parent_id": "D14"
+    },
+    {
+      "id": "D15",
+      "start_m": [
+        9.984078711985687,
+        6.09330371310695
+      ],
+      "end_m": [
+        9.965831842576026,
+        11.921548714693747
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.7,
+      "parent_id": "D15"
+    },
+    {
+      "id": "D16",
+      "start_m": [
+        0.21288014311270123,
+        6.096350364963503
+      ],
+      "end_m": [
+        3.6189624329159207,
+        6.065883846397969
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.6,
+      "parent_id": "D16"
+    },
+    {
+      "id": "D17",
+      "start_m": [
+        3.6189624329159207,
+        6.065883846397969
+      ],
+      "end_m": [
+        6.581037567084078,
+        6.10244366867661
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.6,
+      "parent_id": "D17"
+    },
+    {
+      "id": "D18",
+      "start_m": [
+        6.581037567084078,
+        6.10244366867661
+      ],
+      "end_m": [
+        9.984078711985687,
+        6.09330371310695
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.6,
+      "parent_id": "D18"
+    },
+    {
+      "id": "D19",
+      "start_m": [
+        0.02097495527728077,
+        0.005395112662646814
+      ],
+      "end_m": [
+        0.21288014311270123,
+        6.096350364963503
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.7,
+      "parent_id": "D19"
+    },
+    {
+      "id": "D20",
+      "start_m": [
+        3.47298747763864,
+        0.14319263725801332
+      ],
+      "end_m": [
+        3.6189624329159207,
+        6.065883846397969
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.6,
+      "parent_id": "D20"
+    },
+    {
+      "id": "D21",
+      "start_m": [
+        6.733094812164579,
+        0.14319263725801332
+      ],
+      "end_m": [
+        6.581037567084078,
+        6.10244366867661
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.6,
+      "parent_id": "D21"
+    },
+    {
+      "id": "D22",
+      "start_m": [
+        10.185107334525938,
+        0.005395112662646798
+      ],
+      "end_m": [
+        9.984078711985687,
+        6.09330371310695
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.7,
+      "parent_id": "D22"
+    },
+    {
+      "id": "D23",
+      "start_m": [
+        0.02097495527728077,
+        0.005395112662646814
+      ],
+      "end_m": [
+        3.47298747763864,
+        0.14319263725801332
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.7,
+      "parent_id": "D23"
+    },
+    {
+      "id": "D24",
+      "start_m": [
+        3.47298747763864,
+        0.14319263725801332
+      ],
+      "end_m": [
+        6.733094812164579,
+        0.14319263725801332
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.7,
+      "parent_id": "D24"
+    },
+    {
+      "id": "D25",
+      "start_m": [
+        6.733094812164579,
+        0.14319263725801332
+      ],
+      "end_m": [
+        10.185107334525938,
+        0.005395112662646798
+      ],
+      "width_m": 0.25,
+      "depth_m": 0.7,
+      "parent_id": "D25"
+    }
+  ],
+  "spectrum": {
+    "name": "Assumed EC8-shaped type-1 B design demand, not verified HK hazard",
+    "ag_g": 0.07,
+    "soil_S": 1.2,
+    "TB_s": 0.15,
+    "TC_s": 0.5,
+    "TD_s": 2.0,
+    "q": 3.0,
+    "beta": 0.2,
+    "damping_ratio": 0.05,
+    "lambda": 1.0,
+    "g_m_s2": 9.81,
+    "status": "Assumed pending student/course L10 Appendix A review"
+  },
+  "gravity_convention": "Known G+Q nodal floor loads for accounting; no P-Delta in the elastic lateral model",
+  "assumptions": [
+    "No member mass in addition to prescribed floor mass",
+    "Fixed base; no foundation flexibility",
+    "Elastic material with reduced design-demand spectrum; q does not establish ductility",
+    "No physical rigid offsets; artificial wall arms tested separately",
+    "No slab shell or nonlinear capacity",
+    "HW1 known G+Q includes slab/stair and vertical-member weights; old beam weights excluded in this gravity cross-check",
+    "S1 is a separately retained horizontal mass zone; O1/O2 remain empty",
+    "Bounding-box polar inertia is the assignment approximation; exact HW3 inertia retained for sensitivity"
+  ],
+  "units": {
+    "force": "kN",
+    "length": "m",
+    "time": "s",
+    "mass": "t",
+    "rotation": "rad"
+  },
+  "legacy_exact_polar_mass_t_m2": 6416.764915935323,
+  "legacy_HW3_CR_m": [
+    5.5632797516159185,
+    9.6941156260484
+  ],
+  "legacy_HW3_K_about_CM": [
+    [
+      3812102.5233727987,
+      0.0,
+      -5215081.927627328
+    ],
+    [
+      0.0,
+      3045465.5566351744,
+      1825784.6258629335
+    ],
+    [
+      -5215081.927627328,
+      1825784.6258629335,
+      171429436.02910763
+    ]
+  ],
+  "status": "Inherited provisional image-derived geometry, original unmodified walls; new continuous full-frame HW4 model",
+  "connection_audit": {
+    "matching_tolerance_m": 0.45,
+    "column_split_tolerance_m": 0.35,
+    "endpoints": [
+      {
+        "source_xy_m": [
+          0.0,
+          0.0
+        ],
+        "nearest_support": "T9_corner2",
+        "distance_m": 0.02165770046719135,
+        "adopted_xy_m": [
+          0.02097495527728077,
+          0.005395112662646814
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          0.0,
+          6.05
+        ],
+        "nearest_support": "C6",
+        "distance_m": 0.2178676471253456,
+        "adopted_xy_m": [
+          0.21288014311270123,
+          6.096350364963503
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          0.0,
+          12.1
+        ],
+        "nearest_support": "C3",
+        "distance_m": 0.26640725296847223,
+        "adopted_xy_m": [
+          0.21288014311270123,
+          11.939828625833067
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          0.0,
+          15.2
+        ],
+        "nearest_support": "C2",
+        "distance_m": 0.26370367311304954,
+        "adopted_xy_m": [
+          0.21288014311270123,
+          15.04436686766106
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          2.45,
+          15.2
+        ],
+        "nearest_support": "T3_centroid",
+        "distance_m": 0.25254902261142437,
+        "adopted_xy_m": [
+          2.6853309481216456,
+          15.108346556648682
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          2.45,
+          17.2
+        ],
+        "nearest_support": "T2_corner2",
+        "distance_m": 0.03472400871061236,
+        "adopted_xy_m": [
+          2.484302325581395,
+          17.194604887337352
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          2.45,
+          19.2
+        ],
+        "nearest_support": "T2_corner4",
+        "distance_m": 0.03472400871061236,
+        "adopted_xy_m": [
+          2.484302325581395,
+          19.194604887337352
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          3.6,
+          0.0
+        ],
+        "nearest_support": "T10_centroid",
+        "distance_m": 0.1914061446283791,
+        "adopted_xy_m": [
+          3.47298747763864,
+          0.14319263725801332
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          3.6,
+          6.05
+        ],
+        "nearest_support": "C7",
+        "distance_m": 0.024736015008183225,
+        "adopted_xy_m": [
+          3.6189624329159207,
+          6.065883846397969
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          3.6,
+          12.1
+        ],
+        "nearest_support": "C4",
+        "distance_m": 0.17858071574800757,
+        "adopted_xy_m": [
+          3.6067978533094807,
+          11.921548714693747
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          3.6,
+          15.2
+        ],
+        "nearest_support": "T3_corner4",
+        "distance_m": 0.09161530192965998,
+        "adopted_xy_m": [
+          3.6853309481216456,
+          15.233346556648682
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          4.7,
+          12.1
+        ],
+        "nearest_support": "T4_corner2",
+        "distance_m": 0.024724643637825276,
+        "adopted_xy_m": [
+          4.685017889087655,
+          12.119668359251031
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          5.75,
+          19.2
+        ],
+        "nearest_support": "T1_corner2",
+        "distance_m": 0.023329167620969288,
+        "adopted_xy_m": [
+          5.730053667262968,
+          19.187900666455093
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          6.6,
+          0.0
+        ],
+        "nearest_support": "T11_centroid",
+        "distance_m": 0.1954951671781928,
+        "adopted_xy_m": [
+          6.733094812164579,
+          0.14319263725801332
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          6.6,
+          6.05
+        ],
+        "nearest_support": "C8",
+        "distance_m": 0.05576658718581331,
+        "adopted_xy_m": [
+          6.581037567084078,
+          6.10244366867661
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          6.6,
+          7.2
+        ],
+        "nearest_support": "T7_corner2",
+        "distance_m": 0.07543038937292369,
+        "adopted_xy_m": [
+          6.532066189624328,
+          7.232783243414787
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          6.6,
+          10.6
+        ],
+        "nearest_support": "T7_corner4",
+        "distance_m": 0.07543038937292369,
+        "adopted_xy_m": [
+          6.532066189624328,
+          10.632783243414787
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          6.6,
+          12.1
+        ],
+        "nearest_support": "T4_centroid",
+        "distance_m": 0.40395643499580186,
+        "adopted_xy_m": [
+          6.210017889087656,
+          11.994668359251031
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          7.75,
+          12.1
+        ],
+        "nearest_support": "T4_corner4",
+        "distance_m": 0.02472464363782474,
+        "adopted_xy_m": [
+          7.735017889087656,
+          12.119668359251031
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          7.75,
+          15.2
+        ],
+        "nearest_support": "C1",
+        "distance_m": 0.754091553312617,
+        "adopted_xy_m": [
+          7.75,
+          15.2
+        ],
+        "decision": "retain shared beam joint; no new vertical support"
+      },
+      {
+        "source_xy_m": [
+          7.75,
+          19.2
+        ],
+        "nearest_support": "T1_corner4",
+        "distance_m": 0.023329167620969288,
+        "adopted_xy_m": [
+          7.730053667262968,
+          19.187900666455093
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          10.2,
+          0.0
+        ],
+        "nearest_support": "T12_corner1",
+        "distance_m": 0.015839783002457763,
+        "adopted_xy_m": [
+          10.185107334525938,
+          0.005395112662646798
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          10.2,
+          6.05
+        ],
+        "nearest_support": "C9",
+        "distance_m": 0.22022083050113314,
+        "adopted_xy_m": [
+          9.984078711985687,
+          6.09330371310695
+        ],
+        "decision": "connect to inherited support point"
+      },
+      {
+        "source_xy_m": [
+          10.2,
+          12.1
+        ],
+        "nearest_support": "C5",
+        "distance_m": 0.29441397245849593,
+        "adopted_xy_m": [
+          9.965831842576026,
+          11.921548714693747
+        ],
+        "decision": "connect to inherited support point"
+      }
+    ],
+    "interior_column_splits": [
+      {
+        "beam": "D03",
+        "column": "C1",
+        "distance_from_source_axis_m": 0.20433260051763744
+      }
+    ],
+    "interpretation": "Audited centreline reconciliation of inherited beam and image-derived support coordinates; not a new CAD survey or a physical rigid offset."
+  },
+  "gravity_loads_per_floor": {
+    "C1": 75.8514,
+    "C2": 35.0064,
+    "C3": 80.6858,
+    "C4": 59.9194,
+    "C5": 50.3793,
+    "C6": 93.3452,
+    "C7": 106.457,
+    "C8": 90.995,
+    "C9": 76.6328,
+    "T1": 110.6762,
+    "T2": 92.7834,
+    "T3": 161.0299,
+    "T4": 163.0861,
+    "T5": 41.6789,
+    "T6": 115.1293,
+    "T7": 161.2218,
+    "T8": 143.6692,
+    "T9": 111.5845,
+    "T10": 169.9129,
+    "T11": 169.94,
+    "T12": 111.5845
+  }
+}

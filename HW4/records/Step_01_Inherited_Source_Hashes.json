@@ -1,0 +1,45 @@
+{
+  "scope": "Original input bytes retained; code does not modify HW1-HW3",
+  "files": [
+    {
+      "file": "HW4/sources/HW4_Assignment.md",
+      "sha256": "6869792f06dbf67c8efb10908ea3f626f8aa1f315abc60ba1565cf3cb169d12a"
+    },
+    {
+      "file": "HW4/sources/HW4_Assignment.pdf",
+      "sha256": "79352a0f42c34619b0abdc6fa5f19f924063572099db985e0000c3a4d327d0bb"
+    },
+    {
+      "file": "HW3/params_mechanics.json",
+      "sha256": "ebef71f8e4829a9824a2353867a4cedad30fcebbaf68d088b59ebd2decd3b7c3"
+    },
+    {
+      "file": "HW3/outputs/Plan3/task1/Elements_After_Reader_A.json",
+      "sha256": "7f7ffe3ecd6326fe1d45c9212760645593d37653e47f00980de5bcf3ef6862f3"
+    },
+    {
+      "file": "HW3/outputs/Plan3/task1/Floor_Dimension_Record.json",
+      "sha256": "6329e967702250595b7ce90bca56db909af0ad92d671512c1e8da39b050482ff"
+    },
+    {
+      "file": "HW3/outputs/Plan3/task3/Analytical_Result.json",
+      "sha256": "2bb5efc76ce52d0186c44f6217f68b128593281be5e7fb4a53b81b264a7faafb"
+    },
+    {
+      "file": "Step_04_Beam_Census.csv",
+      "sha256": "d7a7c950050e4afb76106ee0c6a21c11fa52a4faede6471368e61d6984e8ca14"
+    },
+    {
+      "file": "Step_02_Element_Load_Summary.csv",
+      "sha256": "3c3a9e24ec85d06044cfaac4de194238849644b1f77bfe76001504247001bb2e"
+    },
+    {
+      "file": "HW3/outputs/NIST/geometry_recovery_r1/Elements_Conditional.json",
+      "sha256": "2aed708c779ec3292177390cba3d2b1676f1fe5b1649fc550cd9034111ec8d26"
+    },
+    {
+      "file": "HW3/sources/third_plan_candidates/NIST_Source_Manifest.json",
+      "sha256": "e9e2b2942141460f83e616a0452bc6f17d94c1e4b9e733479a8b58617bf072ce"
+    }
+  ]
+}
