@@ -1,5 +1,5 @@
 {
-  "prepared_utc": "2026-11-30T11:00:53.994267+00:00",
+  "prepared_utc": "2026-11-30T11:10:22.507283+00:00",
   "passed": true,
   "scope": "Retained numerical consistency, source bytes/EOL, English authored text and local-link audit; not student signoff, fresh dependency install or verified hazard",
   "source_checks": [
@@ -168,8 +168,8 @@
     }
   ],
   "independent_numerical_checks": 2037,
-  "text_files_checked": 52,
-  "local_links_checked": 0,
+  "text_files_checked": 66,
+  "local_links_checked": 47,
   "errors": [],
   "actual_hook_exercise_passed": true,
   "retained_HW3_hand_and_compatibility_check_passed": true,

@@ -1,0 +1,141 @@
+commit 73dfe38a93fb97f45aeaf2d0c14d9f406efe34eb
+Author:     Fangyutong <yfangbu@connect.ust.hk>
+AuthorDate: Mon Nov 30 18:43:57 2026 +0800
+Commit:     Fangyutong <yfangbu@connect.ust.hk>
+CommitDate: Mon Nov 30 18:43:57 2026 +0800
+
+    Freeze HW4 structural briefing, predictions and interpretation controls before solving
+
+M	AGENTS.md
+A	HW4/records/Step_00_PreSolve_Briefing_Proposal.md
+A	HW4/records/Step_00_Requirements_and_Ambiguities.md
+A	HW4/records/Step_00_Student_Instructions.md
+A	HW4/sources/HW4_Assignment.md
+A	HW4/sources/HW4_Assignment.pdf
+M	skills.md
+
+SOURCE AND DOCUMENTATION PATCH
+diff --git a/AGENTS.md b/AGENTS.md
+index 5a65a90..2fd4a54 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -4,6 +4,20 @@
+ 
+ This repository supports DISC 5203 HW1, HW2 and HW3. HW3 extends the retained image-derived geometry to audited extraction, two VLM readers and rigid-diaphragm lateral analysis.
+ 
++HW4 extends the retained original building into five continuous 3D storeys. Keep all old files and source hashes unchanged. New files belong under HW4, with a continuous report at the repository root.
++
++## HW4 model and workflow
++
++- Preserve actual student instructions separately from agent-authored proposals. Human briefing approval, predictions and final verdict remain pending until actually supplied.
++- Freeze the input mapping, units, mass, spectrum, geometry decisions and hand predictions in Git before the first HW4 solve. Retain unresolved source assumptions.
++- Use full elastic frames and continuous Timoshenko walls with stiff elastic arms; no nested MP chains. Use one rigidDiaphragm and Transformation per floor, with mass assigned once.
++- Distinguish 15 inertial coordinates from additional massless FE degrees of freedom. Uniform cracking scales both E and G exactly once.
++- Recover signed per-mode corner drifts, shears, overturning and member forces before CQC/SRSS. One quantities function and results.json control every figure.
++- Keep accidental eccentricity separate from inherent geometry. Test zero, positive and negative accidental offsets.
++- Verify mass, coupled Rayleigh energy, periods, effective mass, equilibrium, modal convergence, arm sensitivity and load split independently. Deliberately break and repair one model without tuning to a target answer.
++- Replicate the same builder on two additional declared buildings. Missing sections or spectrum parameters remain assumptions and receive sensitivities.
++- Keep actual solver logs, readable English history, hooks and meaningful commits. Do not claim code compliance, student signoff or completed tasks from tidy tables alone.
++
+ ## Project rules
+ 
+ - Keep all reports, code comments, filenames, tables, and Git commit messages in English.
+diff --git a/HW4/records/Step_00_PreSolve_Briefing_Proposal.md b/HW4/records/Step_00_PreSolve_Briefing_Proposal.md
+new file mode 100644
+index 0000000..f0cdf2d
+--- /dev/null
++++ b/HW4/records/Step_00_PreSolve_Briefing_Proposal.md
+@@ -0,0 +1,25 @@
++# Agent-authored structural briefing proposal, before solving
++
++Date: 2026-11-30. Status: executable agent proposal; not a student-signed briefing or prediction.
++
++Build the original, unmodified Plan 3 from the retained HW3 element record, repeated at 3, 6, 9, 12 and 15 m above a fixed base. Retain the nine columns and twelve labelled rectangular walls, their image-derived coordinates and sections. Connect the retained HW2 beam census to the inherited structural axes using an explicit endpoint reconciliation record; split a beam where an actual column lies along it. Keep original source coordinates in the audit. The short unlabeled wall returns remain excluded. Do not replace the separate rectangular walls with an invented closed box core.
++
++Use kN, m, s and tonnes. Concrete uncracked E=30e6 kN/m2, Poisson ratio 0.2; scale both E and G by 0.5 for every real member. Use elasticBeamColumn for frames and one ElasticTimoshenkoBeam per wall per storey. Keep actual vertical continuity and free massless joint rocking/vertical freedoms. Give every wall stiff elastic arms from its centroid to its four section corners. Avoid rigidLink chains. Apply an explicit rigidDiaphragm with Transformation constraints on each floor. Place each floor master at the retained HW3 CM and assign its mass exactly once.
++
++Retain the inherited 8.75 kN/m2 uniform equivalent floor weight as the single primary mass definition: 164.666794 t per floor. O1/O2 are voids; S1 remains a separate equivalent-horizontal zone. Retain the HW3 exact polar inertia for comparison, but use the HW4 bounding-rectangle inertia formula for the primary model and run an exact-inertia sensitivity. Do not add a second copy of vertical-element mass to this prescribed floor mass. Gravity accounting and lateral inertial mass are distinct stated conventions.
++
++Apply seismic demand only in x. Run modal analysis, equivalent static height-proportional loading with accidental eccentricity 0 and +/-0.05 By, and response-spectrum analysis with signed per-mode response recovery followed by CQC and SRSS. Inherent eccentricity already exists in the model; do not add it again at a CM master. Adopt a clearly labelled illustrative Eurocode-8-shaped 5%-damped design spectrum with ag=0.07g, S=1.2, TB=0.15s, TC=0.5s, TD=2s, beta=0.2, q=3. Its plateau is 0.07g. These assumed site parameters are not a verified Hong Kong hazard spectrum or the unavailable L10 Appendix A. Keep reduced-demand displacements separate from q-scaled displacement estimates and an elastic-q=1 sensitivity. No nonlinear capacity is established.
++
++Save every response through one quantities() function and results.json. Compare individual signed modal quantities before statistical envelopes. Check mass, periods, effective mass, loads/reactions, corner drift, torsion and member forces. Preserve a deliberately broken no-cracking run and diagnose it by hypothesis elimination. Repeat the same builder on a fully specified eccentric-core demonstrator and a source-backed conditional public-plan model; never invent missing source sections as observed facts.
++
++## Predictions frozen before the first HW4 solve
++
++- Five masses total 823.333970 t; 15 inertial coordinates are expected. The full FE model also has massless vertical and rotational DOFs and more than 15 equations.
++- For equal floors, height-proportional forces are V times [1,2,3,4,5]/15; storey shears are V times [15,14,12,9,5]/15.
++- Static M/(VH) is 11/15=0.733333 for five equal-height floors. Five equal floor forces give 0.6, not the continuous-height approximation 0.5. A roof force gives 1.
++- Empirical 15 m period screens are approximately 0.381 s (walls) and 0.572 s (RC frames). They are screens, not calibration targets. The model must explain deviations rather than tune itself to these values.
++- Removing the uniform 0.5 stiffness factor should divide periods by sqrt(2), preserve eigenvectors, and halve fixed-load displacements if arms scale consistently.
++- The first x-participating mode need not be mode 1; include all nonzero x-participating coupled modes until at least 90%, and retain all 15 where feasible.
++- Gravity and force equilibrium should close within 1e-6 relative; matched independent matrix/eigen checks within 1e-5. Arm-factor sensitivity and modal truncation aim at less than 1% for key responses; failures remain visible.
++- A CQC core peak plus a CQC frame peak need not equal total CQC shear. Signed per-mode shares must satisfy equilibrium. The example shortcut error of 29% is not a target for this building.
++- The full-frame multi-storey CR response can differ from the preserved HW3 single-floor wall-only CR. Do not replace or silently reinterpret the old benchmark.
+diff --git a/HW4/records/Step_00_Requirements_and_Ambiguities.md b/HW4/records/Step_00_Requirements_and_Ambiguities.md
+new file mode 100644
+index 0000000..e7cdc42
+--- /dev/null
++++ b/HW4/records/Step_00_Requirements_and_Ambiguities.md
+@@ -0,0 +1,24 @@
++# HW4 requirement and interpretation register
++
++Source: ../sources/HW4_Assignment.md. Main building: original Plan 3, five storeys, H=3 m. Final due date: 2026-12-03. Checkpoint date: 2026-11-26, already past at intake.
++
++1. Reuse HW1-HW3 geometry, sizes, CM, CR and original matrix. Do not repeat image extraction. A continuous full FE frame is new; repeating isolated cantilever springs is not an equivalent substitute.
++2. Keep the 15 inertial-coordinate description separate from total FE equation count. Preserve massless frame DOFs needed for bending/axial overturning.
++3. The main scope consistently specifies modal setup plus two responses, static and spectrum. Section 3c inconsistently describes raw modal envelopes as a third response. Mode shapes have arbitrary amplitude; they will be plotted and participation reported, not assigned invented physical displacement amplitudes.
++4. The brief mixes q approximately 3 and an elastic q=1 assumptions table. Primary results use the explicitly assumed q=3 design-demand spectrum in an elastic FE model; an elastic-q=1 sensitivity is separate. This does not model ductile capacity. Poisson ratio and damage-reduction nu are unrelated.
++5. Missing L10 and Appendix A: site spectrum parameters are assumptions pending review, not claimed course-provided input. Beam and wall connectivity needs an auditable reconciliation of inherited records.
++6. Accidental eccentricity means only an extra offset. The baseline model already contains source-plan inherent torsion. Positive y offset of positive Fx adds negative master Tz.
++7. Compute a signed scalar per corner/storey/member per mode, then CQC/SRSS. Never combine response ingredients first; do not combine modal torsion ratios or subtract peak displacement envelopes.
++8. The 90% rule is x-directional, but a y/torsional-dominant coupled mode can have nonzero x participation and must not be discarded by its visual label.
++9. Use a coupled Rayleigh quotient with translations and rotations. Compare with the materially participating modes; an x-force Rayleigh estimate is not guaranteed to approximate a y-dominated first eigenmode.
++10. The default m(Bx^2+By^2)/12 inertia is approximate for Plan 3's irregular domain. Preserve exact HW3 inertia in a named sensitivity. Keep S1 separate and O1/O2 void.
++11. Record floor acceleration as excluded by assignment scope. Do not make the broader claim that all spectrum-based acceleration estimates are impossible.
++12. The five-floor static resultant height is 11 m, giving M/(VH)=11/15. The brief's 0.70 and 29% examples belong to its ten-floor reference, not this model.
++13. A second fully specified building may be an original eccentric-core demonstrator. The public NIST plan already retained in HW3 has uncertain columns and wall dimensions; any new 3D sections must remain assumptions with sensitivities, never source facts.
++
++## Official technical references checked at intake
++
++- OpenSees response-spectrum command and per-mode combination: https://opensees.github.io/OpenSeesDocumentation/user/manual/analysis/responseSpectrumAnalysis.html
++- OpenSees rigid diaphragm: https://opensees.github.io/OpenSeesDocumentation/user/manual/model/mp_constraint/rigidDiaphragm.html
++- OpenSeesPy Timoshenko beam arguments: https://openseespydoc.readthedocs.io/en/latest/src/ElasticTimoshenkoBeam.html
++- European Commission JRC worked examples, spectrum shape/background (not a Hong Kong site certification): https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/Bridge_Design-Eurocodes-Worked_examples.pdf
+diff --git a/HW4/records/Step_00_Student_Instructions.md b/HW4/records/Step_00_Student_Instructions.md
+new file mode 100644
+index 0000000..6f9b5ef
+--- /dev/null
++++ b/HW4/records/Step_00_Student_Instructions.md
+@@ -0,0 +1,11 @@
++# Actual student instructions
++
++Date received: 2026-11-30, Asia/Singapore.
++
++The student supplied HW4.pdf and HW4.md, requested an explanation of the requirements, and then instructed the agent to start autonomously while the student was away for approximately half an hour.
++
++Earlier standing instructions: retain prior steps and Git history; coursework deliverables and commit messages must be English; preserve all intermediate workflow evidence. The agent may develop and check the model. This authorisation is not a student-signed structural briefing, a student-authored numerical prediction, or approval of modelling assumptions.
++
++The original Chinese instruction is retained in the actual chat. This file is its faithful English record, not an invented quotation or backdated review.
++
++Pending student actions: review the proposed structural briefing and mapping, review pre-solve predictions and results, state a personal engineering verdict, and provide L10/guidance Appendix A if available.
+diff --git a/skills.md b/skills.md
+index 47e6f00..4d96563 100644
+--- a/skills.md
++++ b/skills.md
+@@ -1,5 +1,16 @@
+ # Reusable Project Procedures
+ 
++## HW4 continuous 3D building and earthquake response
++
++1. Freeze a natural-language briefing proposal, actual student instruction, geometry/connection provenance, spectrum and numerical predictions before solving. Do not claim a proposal is signed student work.
++2. Stack continuous frames and walls at actual floor elevations. Declare rigid floors with Transformation; avoid chained MP constraints and repeated mass assignments. Distinguish inertial coordinates from massless FE equations.
++3. Scale both E and G for uniform cracking. Verify local axes and section torsion, and converge artificial elastic arms.
++4. Condense massless DOFs by actual unit-load flexibility; compare eigenvalues with the direct OpenSees model and coupled Rayleigh energy.
++5. Apply x-only static height loads with zero and both signs of accidental eccentricity. Derive M/(VH) for the actual discrete storeys.
++6. For each x-participating mode recover signed floor/member/corner quantities with one function. Combine each scalar by CQC/SRSS before taking envelopes or ratios. Show the force-first shortcut error without forcing the lecture's example percentage.
++7. Preserve a deliberately broken model, six hypothesis tests, repaired results and mechanical checks. Report code/source/elastic-model limitations and pending human verdicts.
++8. Repeat unchanged assembly/analysis/post-processing on two additional declared inputs. Save results.json, actual logs, independent validations and figures. Preserve all intermediate stages and Git history.
++
+ ## HW3 image extraction and two-reader comparison
+ 
+ 1. Hash sources; threshold at 225; preserve morphology parameters, binary images and connected components.

@@ -8,6 +8,8 @@ This repository contains the retained Homework 1/2 submissions and the Homework 
 
 ## Start here
 
+For HW4, start with the [3D building workflow and review record](HW4/README.md). Development continues on `codex/hw4-3d-building` from the retained HW3 state. Actual three-building spatial analyses and independent numerical checks are retained; the student briefing/spectrum review and personal verdict remain pending.
+
 For HW3 submission, start with the [continuous final English report](HW3_Final_Report.md), [requirement-to-evidence audit](HW3/records/Submission_Requirements_Audit.md), and [reproduction / Git-free inspection guide](HW3/records/Submission_Reproduction.md). All original step files remain available. The [task status](HW3/records/Task_Status.md) and [iteration log](HW3/records/Iteration_Log.md) distinguish completed conditional calculations from open experimental/source limitations.
 
 The [final isolated Plan 3 reader comparison](HW3/outputs/Plan3/reader_A_isolated_final/Report.md) supplements the retained original contextual reader. Both actual readers tie on the five questions and their applied mechanical geometries match the retained analysis baseline. Different interfaces and unverified Grok backend identity remain disclosed. The two consolidated reader JSON files and their raw-source hashes are linked from the continuous report.

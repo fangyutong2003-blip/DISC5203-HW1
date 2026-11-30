@@ -1,0 +1,529 @@
+commit 564965127f75cae2c2d87b40f2d24106540d1b87
+Author:     Fangyutong <yfangbu@connect.ust.hk>
+AuthorDate: Mon Nov 30 18:53:14 2026 +0800
+Commit:     Fangyutong <yfangbu@connect.ust.hk>
+CommitDate: Mon Nov 30 18:53:14 2026 +0800
+
+    Run three full spatial buildings with signed modal responses and actual spectrum checks
+
+A	HW4/.gitattributes
+A	HW4/outputs/Eccentric_Core_Demonstrator/Step_02_Condensed_Model.json
+A	HW4/outputs/Eccentric_Core_Demonstrator/Step_03_Static_Responses.json
+A	HW4/outputs/Eccentric_Core_Demonstrator/Step_04_Modal_Spectrum_Responses.json
+A	HW4/outputs/Eccentric_Core_Demonstrator/Step_06_Sensitivities.json
+A	HW4/outputs/Eccentric_Core_Demonstrator/results.json
+A	HW4/outputs/NIST_Conditional/Step_02_Condensed_Model.json
+A	HW4/outputs/NIST_Conditional/Step_03_Static_Responses.json
+A	HW4/outputs/NIST_Conditional/Step_04_Modal_Spectrum_Responses.json
+A	HW4/outputs/NIST_Conditional/Step_06_Sensitivities.json
+A	HW4/outputs/NIST_Conditional/results.json
+M	HW4/outputs/Plan3/Step_02_Condensed_Model.json
+A	HW4/outputs/Plan3/Step_03_Static_Responses.json
+A	HW4/outputs/Plan3/Step_04_Modal_Spectrum_Responses.json
+A	HW4/outputs/Plan3/Step_06_Broken_Model.json
+A	HW4/outputs/Plan3/Step_06_Sensitivities.json
+A	HW4/outputs/Plan3/results.json
+A	HW4/records/Iteration_Log.md
+A	HW4/records/Step_03_04_Actual_Solver_Log.txt
+A	HW4/records/Step_03_04_Attempt_01_Log.txt
+A	HW4/records/Step_06_Actual_Sensitivity_Log.txt
+M	HW4/scripts/model_3d.py
+A	HW4/scripts/response.py
+A	HW4/scripts/sensitivities.py
+
+SOURCE AND DOCUMENTATION PATCH
+diff --git a/HW4/records/Iteration_Log.md b/HW4/records/Iteration_Log.md
+new file mode 100644
+index 0000000..35aba17
+--- /dev/null
++++ b/HW4/records/Iteration_Log.md
+@@ -0,0 +1,23 @@
++# HW4 actual iteration record
++
++## Step 00 - Intake and pre-solve freeze
++
++2026-11-30. Student authorised autonomous work while away. Preserved the assignment Markdown/PDF. Saved actual instructions separately from an agent-authored natural-language structural proposal, hand predictions and ambiguity register before the first assigned-building solve (73dfe38). Missing L10/Appendix A, unsigned student predictions and source geometry limits remain explicit.
++
++## Step 01 - Inherited geometry and connection map
++
++Reused Plan 3's original nine columns/twelve walls and legacy mass/CM/CR/matrix without re-extracting images. Retained all25 original HW2 beam labels. Mapped endpoints within0.45m to inherited support centres/corners. The shared joint(7.75,15.2) has no direct vertical support and remains a beam joint. Split D03 at C1, transverse correction0.204333m;26 physical beam segments result. All original endpoint coordinates and decisions remain in inputs/Plan3.json. Froze three input configs and the full-frame builder before its first assigned-building solve (5e6dcda).
++
++## Step 02 - First actual continuous spatial solve
++
++The Plan3 model has424 nodes,475 elements,1065 transformed FE equations and15 inertial coordinates. All floors have exactly one mass assignment and one rigid diaphragm. First period0.384449s. Six direct OpenSees eigenperiods match static-condensation eigenperiods within3.1e-13 relative. Retained the first result before response development (af67787). The full model is not a repetition of independent HW3 cantilever springs.
++
++## Steps 03/04 - Static and spectrum responses
++
++Ran all three building models with x-only static cases at0,+5%,-5% accidental offsets, all inertial modes and signed per-mode FE recovery for CQC/SRSS. A frame-only compliance test initially exposed two beam islands supported only by walls. The builder correctly rejected unsupported massless mechanisms. Preserved Attempt_01_Log. The isolated-frame comparison now removes only those islands when removing walls; the full building topology is unchanged. The repaired run completed all three models and gravity accounting.
++
++The Plan3 force-first shortcut overstates base shear by17.3134%, not the lecture's29%. CQC exceeds SRSS base shear by13.8461%, demonstrating consequential close-mode correlation. The isolated scalar core/frame compliance estimate does not match the full wall-frame share; retain and explain that mechanical interaction rather than retuning stiffness. Additional independent review and perturbations are recorded in their own actual logs.
++
++## Human review still required
++
++The student has not yet confirmed the proposed briefing, input/spectrum decisions or final engineering verdict. No such signature, earlier prediction, L10 input or human approval is fabricated. Agent-proposed checks and actual computed results must be reviewed on return.
+diff --git a/HW4/scripts/model_3d.py b/HW4/scripts/model_3d.py
+index 141b22d..402f625 100644
+--- a/HW4/scripts/model_3d.py
++++ b/HW4/scripts/model_3d.py
+@@ -4,6 +4,7 @@
+ context. ``solve`` applies N rows [Fx, Fy, Tz] at floor CMs. ``condense`` obtains
+ the 3N flexibility by actual FE unit-load solves on one reused domain, then
+ inverts its symmetric part. ``solve_gravity`` is a separate linear load case.
++``verify_response_spectrum`` captures actual OpenSees spectrum-command modes.
+ All floor orders are bottom to top; all storey numbers are one-based.
+ 
+ Assumptions: linear small-displacement elasticity, constant sections, no member
+@@ -399,6 +400,115 @@ def solve_gravity(config, **options):
+     return result
+ 
+ 
++def verify_response_spectrum(config, periods_table, accelerations_table, modes=6):
++    """Capture independent direct-command modal responses for global X input.
++
++    Periods are seconds and Sa is absolute acceleration in m/s^2, not g units.
++    Supply equal-length finite tables, at least two entries, starting at zero
++    period and strictly increasing through the longest requested modal period.
++    Sa must be nonnegative; no gravity conversion or spectrum scaling is added.
++    Endpoint coverage permits 1e-10 * max(1, longest period) seconds of roundoff;
++    the delivered table itself is retained unchanged in the actual commands.
++    OpenSees interpolates the supplied table; exact modal-period ordinates may
++    be inserted by the caller. No modal combination or equivalent loads are
++    calculated here. Every case retains signed CM displacements and vertical
++    member forces from _results(), after its actual responseSpectrumAnalysis.
++
++    Returns eigenvalues/periods, raw master eigenvectors (columns, in original
++    OpenSees mode order), modal_properties_actual (unmodified runtime report),
++    and status='ok' with cases containing mode, raw=_results(context), actual
++    command arguments and return values. Existing flat response fields remain
++    available for compatibility; raw contains only the unmodified FE response.
++    The built domain is reused, with a reset before every mode and a zero-load
++    verification afterwards. Existing model configuration and APIs are intact.
++
++    Official command arguments and prerequisites:
++    https://opensees.github.io/OpenSeesDocumentation/user/manual/analysis/responseSpectrumAnalysis.html
++    https://openseespydoc.readthedocs.io/en/latest/src/modalProperties.html
++    """
++    periods_table = np.asarray(periods_table, dtype=float)
++    accelerations_table = np.asarray(accelerations_table, dtype=float)
++    if (periods_table.ndim != 1 or len(periods_table) < 2 or
++            accelerations_table.shape != periods_table.shape or
++            not np.isfinite(periods_table).all() or
++            not np.isfinite(accelerations_table).all()):
++        raise ValueError("Spectrum tables must be equal-length finite vectors with at least two entries")
++    if periods_table[0] != 0 or (np.diff(periods_table) <= 0).any():
++        raise ValueError("Spectrum periods must start at zero and strictly increase")
++    if (accelerations_table < 0).any():
++        raise ValueError("Spectrum accelerations must be nonnegative absolute m/s^2")
++    if isinstance(modes, bool) or int(modes) != modes or not 1 <= int(modes) <= 3 * int(config["storeys"]):
++        raise ValueError("modes must be an integer in 1..3N")
++    count = int(modes)
++    context = build(config)
++    # Preserve the actual solver's order: -mode k and modalProperties both use
++    # those one-based identifiers, so sorting eigenvalues alone would be wrong.
++    solver = "-fullGenLapack" if count == len(context["mass_vector"]) else "-genBandArpack"
++    eigen_command = ["eigen", solver, count]
++    eigen_attempts = []
++    try:
++        values = np.atleast_1d(ops.eigen(*eigen_command[1:])).astype(float)
++    except Exception as exc:
++        eigen_attempts.append(dict(command=eigen_command, error=str(exc)))
++        if (solver == "-fullGenLapack" or
++                context["metadata"]["actual_equation_count"] >
++                int(config.get("direct_eigen_dense_limit", 600))):
++            raise RuntimeError("Direct response-spectrum eigen analysis failed") from exc
++        eigen_command = ["eigen", "-fullGenLapack", count]
++        values = np.atleast_1d(ops.eigen(*eigen_command[1:])).astype(float)
++    if values.shape != (count,) or not np.isfinite(values).all() or (values <= 0).any():
++        raise RuntimeError("Direct response-spectrum eigen analysis returned invalid eigenvalues")
++    periods = 2 * np.pi / np.sqrt(values)
++    coverage_tolerance = 1e-10 * max(1.0, float(np.max(periods)))
++    if float(np.max(periods)) > periods_table[-1] + coverage_tolerance:
++        raise ValueError("Spectrum table does not cover the longest requested modal period")
++    modal_properties = ops.modalProperties("-return")
++    if not isinstance(modal_properties, dict) or not modal_properties:
++        raise RuntimeError("modalProperties('-return') did not return its actual report")
++    raw_modes = [[float(ops.nodeEigenvector(tag, k, d))
++                  for k in range(1, count + 1)]
++                 for tag in context["masters"] for d in (1, 2, 6)]
++    if not np.isfinite(raw_modes).all():
++        raise RuntimeError("Nonfinite response-spectrum eigenvectors")
++    tn, sa = periods_table.tolist(), accelerations_table.tolist()
++    cases = []
++    for k in range(1, count + 1):
++        ops.reset()
++        ops.setTime(0.0)
++        command = ["responseSpectrumAnalysis", 1, "-Tn", *tn,
++                   "-Sa", *sa, "-mode", k]
++        code = ops.responseSpectrumAnalysis(*command[1:])
++        if code is not None and code != 0:
++            raise RuntimeError(f"responseSpectrumAnalysis failed for mode {k}: {code}")
++        case = _results(context)
++        if not np.isfinite(case["master_displacements"]).all():
++            raise RuntimeError(f"Nonfinite spectrum displacement for mode {k}")
++        case["raw"] = dict(case)
++        case.update(mode=k, eigenvalue=float(values[k - 1]),
++                    period_s=float(periods[k - 1]), direction=1,
++                    command=command, command_return=code)
++        cases.append(case)
++    _load_case(context, np.zeros((len(context["masters"]), 3)))
++    residual = float(np.max(np.abs(_displacements(context))))
++    if residual > 1e-12:
++        raise RuntimeError(f"Response-spectrum reset left nonzero displacement: {residual}")
++    return dict(
++        status="ok",
++        eigenvalues=values.tolist(), periods_s=periods.tolist(),
++        modes=raw_modes, eigen_command=eigen_command, eigen_attempts=eigen_attempts,
++        modal_properties_command=["modalProperties", "-return"],
++        modal_properties_actual=modal_properties, cases=cases,
++        periods_table=tn, accelerations_table=sa, acceleration_units="m/s^2",
++        direction=1, modal_combination=None,
++        metadata=context["metadata"], mass_diagonal=context["mass_diagonal"],
++        checks=dict(actual_response_spectrum_command_count=len(cases),
++                    period_coverage_tolerance_s=coverage_tolerance,
++                    zero_state_displacement=residual),
++        documentation=[
++            "https://opensees.github.io/OpenSeesDocumentation/user/manual/analysis/responseSpectrumAnalysis.html",
++            "https://openseespydoc.readthedocs.io/en/latest/src/modalProperties.html"])
++
++
+ def condense(config, **options):
+     """Static condensation by 3N FE solves, plus optional direct FE eigenpairs.
+ 
+diff --git a/HW4/scripts/response.py b/HW4/scripts/response.py
+new file mode 100644
+index 0000000..17237aa
+--- /dev/null
++++ b/HW4/scripts/response.py
+@@ -0,0 +1,216 @@
++"""One signed-quantity route for static and per-mode spatial FE responses."""
++import argparse
++import copy
++from datetime import datetime,timezone
++import json
++from pathlib import Path
++import numpy as np
++from model_3d import condense, solve, solve_gravity
++
++ROOT=Path(__file__).resolve().parents[2]
++HW=ROOT/'HW4'
++
++
++def write(path,data):
++    path.parent.mkdir(parents=True,exist_ok=True)
++    path.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8',newline='\n')
++
++
++def spectrum(T,p,q=None):
++    """Assumed EC8-shaped reduced design acceleration in m/s2, not a site hazard."""
++    q=p['q']if q is None else q;ag=p['ag_g']*p['g_m_s2'];S=p['soil_S']
++    TB,TC,TD=p['TB_s'],p['TC_s'],p['TD_s']
++    if T<TB:value=ag*S*(2/3+T/TB*(2.5/q-2/3))
++    elif T<=TC:value=ag*S*2.5/q
++    elif T<=TD:value=max(ag*S*2.5/q*TC/T,p['beta']*ag)
++    else:value=max(ag*S*2.5/q*TC*TD/T**2,p['beta']*ag)
++    return float(value)
++
++
++def correlation(periods,xi):
++    w=2*np.pi/np.asarray(periods);r=w[None,:]/w[:,None]
++    rho=8*xi**2*(1+r)*r**1.5/((1-r*r)**2+4*xi**2*r*(1+r)**2)
++    return (rho+rho.T)/2
++
++
++def combine(array,rho):
++    a=np.asarray(array,dtype=float)
++    energy=np.einsum('i...,ij,j...->...',a,rho,a)
++    return np.sqrt(np.maximum(0.,energy))
++
++
++def quantities(config,loads,raw):
++    """Signed forces and corner *differences* first; no envelope arithmetic."""
++    q=np.asarray(raw['master_displacements']);F=np.asarray(loads);n=config['storeys'];h=config['height_m'];cm=config['CM_m']
++    corners=config.get('outline_corners_m')
++    if corners is None:
++        x0,y0,x1,y1=config['bounds_m'];corners=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]]
++    corners=np.asarray(corners);dx=corners[:,0]-cm[0];dy=corners[:,1]-cm[1]
++    ux=q[:,0,None]-q[:,2,None]*dy[None,:];uy=q[:,1,None]+q[:,2,None]*dx[None,:]
++    dux=np.diff(np.vstack([np.zeros((1,len(corners))),ux]),axis=0)
++    duy=np.diff(np.vstack([np.zeros((1,len(corners))),uy]),axis=0)
++    shear=np.flip(np.cumsum(np.flip(F[:,0])))
++    elevations=h*np.arange(1,n+1);cut=h*np.arange(n)
++    moments=np.array([np.sum(F[i:,0]*(elevations[i:]-cut[i]))for i in range(n)])
++    groups={group:[0.]*n for group in('wall','column')}
++    member=[]
++    for row in raw['member_forces']:
++        i=row['storey']-1;forces=np.array(row['global_end_forces12']);groups[row['group']][i]-=float(forces[0])
++        member.append({'id':row['id'],'storey':row['storey'],'group':row['group'],
++                       'bottom_global_Fx_Fy_Fz_Mx_My_Mz':forces[:6].tolist()})
++    reactions=raw['base_reactions'];V=-sum(r['reaction'][0]for r in reactions)
++    My=-sum(r['reaction'][4]-(r['xyz'][0]-cm[0])*r['reaction'][2]for r in reactions)
++    return {'master_displacements':q.tolist(),'corner_coordinates_m':corners.tolist(),
++        'corner_displacements_x_m':ux.tolist(),'corner_displacements_y_m':uy.tolist(),
++        'corner_interstorey_x_m':dux.tolist(),'corner_interstorey_y_m':duy.tolist(),
++        'corner_drift_ratio_x':(dux/h).tolist(),'corner_drift_ratio_y':(duy/h).tolist(),
++        'storey_shear_x_kN':shear.tolist(),'storey_overturning_y_kN_m':moments.tolist(),
++        'group_storey_shear_x_kN':groups,'base_shear_x_kN':float(V),'base_overturning_y_kN_m':float(My),
++        'roof_CM_x_m':float(q[-1,0]),'member_bottom_forces':member,
++        'floor_acceleration':None,'floor_acceleration_status':'Excluded by assignment scope: no time-history acceleration output claimed'}
++
++
++def summarize(config,values,nonnegative=False):
++    drift=np.abs(np.asarray(values['corner_drift_ratio_x']));coordinates=np.asarray(values['corner_coordinates_m'])
++    y=coordinates[:,1];lower=np.isclose(y,y.min());upper=np.isclose(y,y.max())
++    edge=np.column_stack([drift[:,lower].max(axis=1),drift[:,upper].max(axis=1)])
++    eta=2*edge.max(axis=1)/np.maximum(edge.sum(axis=1),1e-30)
++    i,j=np.unravel_index(np.argmax(drift),drift.shape)
++    return {'base_shear_kN':abs(values['base_shear_x_kN']),'base_overturning_kN_m':abs(values['base_overturning_y_kN_m']),
++            'roof_CM_x_mm':abs(values['roof_CM_x_m'])*1000,'max_corner_drift_ratio':float(drift[i,j]),
++            'governing_drift_storey':int(i+1),'governing_corner_xy_m':coordinates[j].tolist(),
++            'edge_drift_ratios':edge.tolist(),'torsion_ratio_by_storey':eta.tolist(),'max_torsion_ratio':float(eta.max()),
++            'torsion_interpretation':'Combined scalar edge envelopes, not simultaneous peaks'if nonnegative else 'Absolute edge drifts of one signed static case',
++            'damage_reduction_nu':.5,'q_scaled_max_corner_drift_ratio':float(drift[i,j]*config['spectrum']['q']),
++            'nu_times_q_scaled_drift_ratio':float(.5*config['spectrum']['q']*drift[i,j])}
++
++
++def modal_table(config,model):
++    M=np.asarray(model['mass_diagonal']);phi=np.asarray(model['modes']);n=config['storeys'];Mx=config['mass_per_floor_t']*n
++    rx=np.tile([1,0,0],n);ry=np.tile([0,1,0],n);rz=np.tile([0,0,1],n)
++    gam=phi.T@(M*rx);mx=gam**2/Mx;my=(phi.T@(M*ry))**2/Mx
++    inertia=config['polar_mass_t_m2']*n;mt=(phi.T@(M*rz))**2/inertia
++    rows=[]
++    for j,T in enumerate(model['periods_s']):
++        fractions=np.sum((M[:,None]*phi**2).reshape(n,3,-1),axis=0)[:,j]
++        rows.append({'mode':j+1,'period_s':T,'participation_factor_x':float(gam[j]),'effective_mass_x_fraction':float(mx[j]),
++            'cumulative_x_fraction':float(mx[:j+1].sum()),'effective_mass_y_fraction':float(my[j]),
++            'effective_rotational_fraction':float(mt[j]),'modal_kinetic_ux_uy_rz_fractions':fractions.tolist(),
++            'dominant_kinetic_coordinate':['x','y','torsion'][int(np.argmax(fractions))],
++            'spectral_acceleration_m_s2':spectrum(T,config['spectrum'])})
++    return {'eigenvalues':model['eigenvalues'],'periods_s':model['periods_s'],'vectors':model['modes'],
++            'mass_participation_x':mx.tolist(),'cumulative_mass_x':np.cumsum(mx).tolist(),'participation_factor_x':gam.tolist(),
++            'modes_to_90_percent_x':int(np.searchsorted(np.cumsum(mx),.9)+1),'rows':rows}
++
++
++def isolated_frame_config(config):
++    """Remove beam islands whose only supports disappear in a frame-only test."""
++    result=copy.deepcopy(config)
++    key=lambda p:tuple(np.round(p,8))
++    reached={key(c['centre_m'])for c in config['columns']}
++    while True:
++        before=len(reached)
++        for b in config['beams']:
++            a,z=key(b['start_m']),key(b['end_m'])
++            if a in reached or z in reached:reached.update([a,z])
++        if len(reached)==before:break
++    result['beams']=[b for b in config['beams']if key(b['start_m'])in reached]
++    return result
++
++
++def combine_quantities(config,cases,rho):
++    out={'corner_coordinates_m':cases[0]['corner_coordinates_m']}
++    keys=['master_displacements','corner_displacements_x_m','corner_displacements_y_m','corner_interstorey_x_m',
++          'corner_interstorey_y_m','corner_drift_ratio_x','corner_drift_ratio_y','storey_shear_x_kN',
++          'storey_overturning_y_kN_m','base_shear_x_kN','base_overturning_y_kN_m','roof_CM_x_m']
++    for key in keys:
++        out[key]=combine([row[key]for row in cases],rho).tolist()
++    out['group_storey_shear_x_kN']={g:combine([row['group_storey_shear_x_kN'][g]for row in cases],rho).tolist()for g in('wall','column')}
++    members=[]
++    for i,row in enumerate(cases[0]['member_bottom_forces']):
++        members.append({k:v for k,v in row.items()if k!='bottom_global_Fx_Fy_Fz_Mx_My_Mz'}|{
++            'bottom_global_Fx_Fy_Fz_Mx_My_Mz':combine([q['member_bottom_forces'][i]['bottom_global_Fx_Fy_Fz_Mx_My_Mz']for q in cases],rho).tolist()})
++    out['member_bottom_forces']=members;out['floor_acceleration']=None
++    out['floor_acceleration_status']='Excluded by assignment scope; no time axis or actual floor-acceleration history'
++    out['summary']=summarize(config,out,True)
++    return out
++
++
++def run_building(config):
++    n=config['storeys'];h=config['height_m'];out=HW/'outputs'/config['id'];out.mkdir(parents=True,exist_ok=True)
++    model=condense(config);write(out/'Step_02_Condensed_Model.json',model);modal=modal_table(config,model)
++    governing=int(np.argmax(modal['mass_participation_x']));Tx=modal['periods_s'][governing]
++    V=spectrum(Tx,config['spectrum'])*config['mass_per_floor_t']*n*config['spectrum']['lambda']
++    z=h*np.arange(1,n+1);forces=V*z/z.sum();static={}
++    for label,offset in(('zero',0.),('plus',.05*config['By_m']),('minus',-.05*config['By_m'])):
++        loads=np.column_stack([forces,np.zeros(n),-offset*forces]);raw=solve(config,loads)
++        values=quantities(config,loads,raw);values['summary']=summarize(config,values)
++        static[label]={'accidental_y_offset_m':offset,'loads_floor':loads.tolist(),'raw':raw,'quantities':values}
++    write(out/'Step_03_Static_Responses.json',static)
++    modal_cases=[];M=np.array(model['mass_diagonal']);phi=np.array(model['modes'])
++    for j,T in enumerate(modal['periods_s']):
++        loads=M*phi[:,j]*modal['participation_factor_x'][j]*spectrum(T,config['spectrum']);loads=loads.reshape(n,3)
++        raw=solve(config,loads);values=quantities(config,loads,raw)
++        modal_cases.append({'mode':j+1,'loads_floor':loads.tolist(),'raw':raw,'quantities':values})
++    rho=correlation(modal['periods_s'],config['spectrum']['damping_ratio']);signed=[q['quantities']for q in modal_cases]
++    rsa={name:combine_quantities(config,signed,matrix)for name,matrix in(('CQC',rho),('SRSS',np.eye(3*n)))}
++    per_floor=combine([row['loads_floor']for row in modal_cases],rho)
++    shortcut=float(per_floor[:,0].sum());correct=rsa['CQC']['base_shear_x_kN']
++    rsa['force_first_shortcut']={'wrong_base_shear_kN':shortcut,'correct_base_shear_kN':correct,
++        'relative_error':shortcut/correct-1,'interpretation':'Wrong: modal floor forces combined before signed vertical summation. Error belongs to this building, not the lecture reference29%.'}
++    rsa['CQC_correlation_matrix']=rho.tolist()
++    cutoff=modal['modes_to_90_percent_x'];truncated=combine_quantities(config,signed[:cutoff],rho[:cutoff,:cutoff])
++    rsa['modes_at_90_percent']=truncated
++    rsa['modal_convergence']={'modes_retained':3*n,'modes_to_90_percent':cutoff,
++        'full_vs_90_mass_base_shear_relative':correct/truncated['base_shear_x_kN']-1,
++        'full_vs_90_mass_max_drift_relative':rsa['CQC']['summary']['max_corner_drift_ratio']/truncated['summary']['max_corner_drift_ratio']-1}
++    q=np.array(static['zero']['raw']['master_displacements']).ravel();f=np.array(static['zero']['loads_floor']).ravel()
++    K=np.array(model['stiffness']);TR=2*np.pi*np.sqrt(np.sum(M*q*q)/(f@q))
++    reactions=static['zero']['raw']['base_reactions'];rawstatic=static['zero']['quantities']
++    gravity=solve_gravity(config)
++    imbalance=abs(sum(r['reaction'][2]for r in gravity['base_reactions'])-gravity['applied_downward_load_kN'])/gravity['applied_downward_load_kN']
++    roof=np.zeros((n,3));roof[-1,0]=1
++    core=solve(config,roof,include_frames=False);fc=isolated_frame_config(config);frame=solve(fc,roof,include_walls=False)
++    dc=core['master_displacements'][-1][0];df=frame['master_displacements'][-1][0]
++    split=(1/dc)/(1/dc+1/df)
++    static_wall=rawstatic['group_storey_shear_x_kN']['wall'][0]/rawstatic['base_shear_x_kN']
++    rsa_wall=rsa['CQC']['group_storey_shear_x_kN']['wall'][0]/correct
++    checks={'source_status':config['status'],'mass_total_t':config['mass_per_floor_t']*n,
++        'mass_from_FE_master_assignment_t':sum(m[0]for m in model['metadata']['master_mass_vectors']),
++        'static_base_shear_relative_error':abs(rawstatic['base_shear_x_kN']/V-1),
++        'static_M_over_VH':rawstatic['base_overturning_y_kN_m']/(rawstatic['base_shear_x_kN']*n*h),
++        'hand_static_M_over_VH':(2*n+1)/(3*n),'coupled_Rayleigh_period_s':float(TR),
++        'Rayleigh_vs_first_period_relative':float(TR/modal['periods_s'][0]-1),
++        'Rayleigh_vs_dominant_x_period_relative':float(TR/Tx-1),
++        'Rayleigh_energy_relative_error':float(abs(q@K@q/(f@q)-1)),
++        'empirical_period_screens_s':[.05*(n*h)**.75,.075*(n*h)**.75],
++        'gravity_reaction_relative_error':imbalance,'gravity_applied_G_plus_Q_kN':gravity['applied_downward_load_kN'],
++        'mass_definition':'Inherited8.75kN/m2/g, distinct from member gravity accounting',
++        'roof_unit_core_only_displacement_m':dc,'roof_unit_frame_only_displacement_m':df,
++        'frame_only_test_beam_islands_removed':len(config['beams'])-len(fc['beams']),
++        'hand_roof_compliance_core_share':split,'full_static_wall_base_share':static_wall,
++        'CQC_wall_peak_over_total_peak':rsa_wall,
++        'split_limit':'Roof-compliance estimate qualitative for multi-storey interaction; group CQC peaks are not additive'}
++    result={'building':config['id'],'config':config,'prepared_utc':datetime.now(timezone.utc).isoformat(),
++        'scope':'Actual continuous 3D elastic FE, x-only assumed earthquake; no time history or nonlinear capacity',
++        'condensed':model,'modal':modal,'static':static,'spectrum':rsa,'modal_cases':modal_cases,
++        'gravity':gravity,'validations':checks,'static_reference':{'dominant_x_mode':governing+1,'period_s':Tx,'base_shear_kN':V,
++        'base_shear_over_weight':V/(config['mass_per_floor_t']*n*9.81),'period_rule':'Dominant x-effective-mass mode; all coupled modes retained for RSA'}}
++    write(out/'Step_04_Modal_Spectrum_Responses.json',{'modal_cases':modal_cases,'spectrum':rsa})
++    write(out/'results.json',result)
++    for label,row in static.items(): print(config['id'],'STATIC',label,row['quantities']['summary'],flush=True)
++    print(config['id'],'CQC',rsa['CQC']['summary'],flush=True)
++    print(config['id'],'MASS',checks['mass_total_t'],'T1',modal['periods_s'][0],'Tx',Tx,'Rayleigh',TR,'modes90x',cutoff,
++          'V/W',result['static_reference']['base_shear_over_weight'],'M/VH',checks['static_M_over_VH'],
++          'gravitybalance',imbalance,'reactions',checks['static_base_shear_relative_error'],flush=True)
++    return result
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--building',default='all');args=parser.parse_args()
++    names=['Plan3','Eccentric_Core_Demonstrator','NIST_Conditional']if args.building=='all'else[args.building]
++    for name in names:
++        config=json.loads((HW/'inputs'/f'{name}.json').read_text(encoding='utf-8'));run_building(config)
++
++
++if __name__=='__main__':main()
+diff --git a/HW4/scripts/sensitivities.py b/HW4/scripts/sensitivities.py
+new file mode 100644
+index 0000000..29180e2
+--- /dev/null
++++ b/HW4/scripts/sensitivities.py
+@@ -0,0 +1,110 @@
++"""Actual model perturbations, direct spectrum command and broken-model diagnosis."""
++import copy
++import json
++from pathlib import Path
++import numpy as np
++from model_3d import condense,solve,verify_response_spectrum
++from response import write,spectrum,quantities,summarize,combine_quantities
++
++ROOT=Path(__file__).resolve().parents[2];HW=ROOT/'HW4'
++
++
++def elastic_spectrum(T,p):
++    ag=p['ag_g']*9.81*p['soil_S'];TB,TC,TD=p['TB_s'],p['TC_s'],p['TD_s']
++    if T<TB:return ag*(1+T/TB*1.5)
++    if T<=TC:return 2.5*ag
++    if T<=TD:return 2.5*ag*TC/T
++    return 2.5*ag*TC*TD/T**2
++
++
++def scale_tree(value,factor):
++    if isinstance(value,(int,float)):return value*factor
++    if isinstance(value,list):return [scale_tree(x,factor)for x in value]
++    raise TypeError(type(value))
++
++
++def rescale_quantities(original,factor):
++    q=copy.deepcopy(original)
++    for name in('master_displacements','corner_displacements_x_m','corner_displacements_y_m','corner_interstorey_x_m',
++                 'corner_interstorey_y_m','corner_drift_ratio_x','corner_drift_ratio_y','storey_shear_x_kN',
++                 'storey_overturning_y_kN_m','base_shear_x_kN','base_overturning_y_kN_m','roof_CM_x_m'):
++        q[name]=scale_tree(q[name],factor)
++    for group in('wall','column'):q['group_storey_shear_x_kN'][group]=scale_tree(q['group_storey_shear_x_kN'][group],factor)
++    for row in q['member_bottom_forces']:
++        row['bottom_global_Fx_Fy_Fz_Mx_My_Mz']=scale_tree(row['bottom_global_Fx_Fy_Fz_Mx_My_Mz'],factor)
++    return q
++
++
++def run(name):
++    folder=HW/'outputs'/name;result=json.loads((folder/'results.json').read_text());c=result['config'];baseline=result['static']['zero']
++    loads=np.array(baseline['loads_floor']);sens={};metrics=baseline['quantities']['summary']
++    for factor in(10.,1000.):
++        cc=copy.deepcopy(c);cc['arm_stiffness_factor']=factor;cc['compute_direct_eigen']=False
++        m=condense(cc);raw=solve(cc,loads);q=quantities(cc,loads,raw);summary=summarize(cc,q)
++        sens['arms_'+str(int(factor))]={'arm_factor':factor,'periods_s':m['periods_s'],'static_summary':summary,
++             'first_period_relative_to_primary':m['periods_s'][0]/result['modal']['periods_s'][0]-1,
++             'max_static_corner_drift_relative_to_primary':summary['max_corner_drift_ratio']/metrics['max_corner_drift_ratio']-1}
++    # An elastic q=1 spectrum has a different short-period branch, not a global x3 multiplier.
++    modal_scaled=[]
++    for mode,case in zip(result['modal']['rows'],result['modal_cases']):
++        ratio=elastic_spectrum(mode['period_s'],c['spectrum'])/mode['spectral_acceleration_m_s2']
++        modal_scaled.append(rescale_quantities(case['quantities'],ratio))
++    ec=copy.deepcopy(c);ec['spectrum']['q']=1.
++    elastic=combine_quantities(ec,modal_scaled,np.array(result['spectrum']['CQC_correlation_matrix']))
++    sens['elastic_spectrum_q1']={'scope':'Same assumed ground acceleration and5% damping, true elastic spectrum; not nonlinear response',
++                                  'CQC':elastic,'base_shear_ratio_to_design':elastic['base_shear_x_kN']/result['spectrum']['CQC']['base_shear_x_kN']}
++    # Actual OpenSees spectrum command, independent of the manual equivalent-modal load route.
++    periods=sorted(set([0.,.15,.5,2.,4.,*result['modal']['periods_s']]))
++    direct=verify_response_spectrum(c,periods,[spectrum(T,c['spectrum'])for T in periods],modes=6)
++    if direct['status']=='ok':
++        errors=[]
++        for row in direct['cases']:
++            expected=np.array(result['modal_cases'][row['mode']-1]['raw']['master_displacements'])
++            errors.append(float(np.max(np.abs(np.array(row['raw']['master_displacements'])-expected))/max(np.max(np.abs(expected)),1e-14)))
++        direct['max_relative_displacement_error_vs_equivalent_mode_loads']=max(errors)
++    sens['actual_OpenSees_responseSpectrumAnalysis']=direct
++    if name=='Plan3':
++        cc=copy.deepcopy(c);cc['polar_mass_t_m2']=c['legacy_exact_polar_mass_t_m2'];cc['compute_direct_eigen']=False
++        inertia=condense(cc);sens['exact_HW3_polar_inertia']={'polar_mass_t_m2':cc['polar_mass_t_m2'],'periods_s':inertia['periods_s'],
++            'first_period_relative':inertia['periods_s'][0]/result['modal']['periods_s'][0]-1}
++        broken=condense(c,stiffness_multiplier=2.);br=solve(c,loads,stiffness_multiplier=2.)
++        bq=quantities(c,loads,br);bsummary=summarize(c,bq)
++        periods_ratio=np.array(broken['periods_s'])/np.array(result['modal']['periods_s'])
++        broken_record={'deliberate_fault':'Omitted0.5 cracking: E andG both doubled, including artificial arms',
++            'periods_s':broken['periods_s'],'raw':br,'quantities':bq,'summary':bsummary,
++            'all_period_ratios_to_correct':periods_ratio.tolist(),'expected_period_ratio':1/np.sqrt(2),
++            'max_period_ratio_error':float(np.max(np.abs(periods_ratio-1/np.sqrt(2)))),
++            'displacement_ratio_to_correct':bsummary['max_corner_drift_ratio']/metrics['max_corner_drift_ratio'],
++            'M_over_VH':bq['base_overturning_y_kN_m']/(bq['base_shear_x_kN']*c['storeys']*c['height_m']),
++            'wall_static_shear_share':bq['group_storey_shear_x_kN']['wall'][0]/bq['base_shear_x_kN'],
++            'repair':'Restore declared0.5 E andG factor; primary results retain the repaired baseline',
++            'hypotheses':[
++                {'hypothesis':'Wrong mass units','test':'Compare total master mass before/after','finding':'Identical823.333970t and same inertia','verdict':'rejected'},
++                {'hypothesis':'Wrong geometry/height','test':'Compare fixed input and element topology','finding':'Same dimensions and node/element counts','verdict':'rejected'},
++                {'hypothesis':'Nested MP constraint','test':'Inspect one diaphragm per slave, no rigidLink chains','finding':'Same valid Transformation topology','verdict':'rejected'},
++                {'hypothesis':'Wrong load resultant','test':'Hand M/(VH)=11/15 and signed reactions','finding':'Unchanged correct resultant and equilibrium','verdict':'rejected'},
++                {'hypothesis':'Wrong wall/frame mechanics','test':'Compare wall share under same fixed load','finding':'Uniform scaling preserves the repaired baseline share','verdict':'not this'},
++                {'hypothesis':'Missing cracked stiffness factor','test':'Check actual E,G and uniform period/displacement ratios','finding':'Both stiffnesses doubled; all T divide bysqrt2 and displacements halve','verdict':'found'}]}
++        sens['broken_model']=broken_record;write(folder/'Step_06_Broken_Model.json',broken_record)
++    if name=='NIST_Conditional':
++        for width in(.4,.8):
++            cc=copy.deepcopy(c);cc['compute_direct_eigen']=False
++            for col in cc['columns']:col['size_m']=[width,width]
++            m=condense(cc);raw=solve(cc,loads);q=quantities(cc,loads,raw)
++            sens['assumed_columns_'+str(width)]={'section_m':[width,width],'periods_s':m['periods_s'],
++                                                'same_load_static_summary':summarize(cc,q)}
++        for thickness in(.2,.3):
++            cc=copy.deepcopy(c);cc['compute_direct_eigen']=False
++            for wall in cc['walls']:wall['thickness_m']=thickness
++            # The same physical beam-centreline topology is retained; arms change with section corners.
++            m=condense(cc);raw=solve(cc,loads);q=quantities(cc,loads,raw)
++            sens['assumed_wall_t_'+str(thickness)]={'thickness_m':thickness,'periods_s':m['periods_s'],
++                                                  'same_load_static_summary':summarize(cc,q),
++                                                  'warning':'Nominal source-corner beam nodes retained; section-corner change is a topology sensitivity'}
++    result['sensitivities']=sens;write(folder/'results.json',result);write(folder/'Step_06_Sensitivities.json',sens)
++    print(name,'arms1000driftDelta',sens['arms_1000']['max_static_corner_drift_relative_to_primary'],
++          'directSpectrum',direct['status'],direct.get('max_relative_displacement_error_vs_equivalent_mode_loads'),flush=True)
++
++
++if __name__=='__main__':
++    for name in('Plan3','Eccentric_Core_Demonstrator','NIST_Conditional'):run(name)

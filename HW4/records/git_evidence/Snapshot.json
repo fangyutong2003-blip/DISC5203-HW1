@@ -1,0 +1,12 @@
+{
+  "source_commit": "e2c8dc1e9ff1e9eb112cde8ee36f56377d25dfaa",
+  "history_commits": 64,
+  "HW4_stage_commits": [
+    "73dfe38a93fb97f45aeaf2d0c14d9f406efe34eb",
+    "5e6dcda795c03e71226f9970a89a060737dcc7cb",
+    "af677875ef1d2e33a5034f1d3469f5c0dd19181c",
+    "564965127f75cae2c2d87b40f2d24106540d1b87",
+    "e2c8dc1e9ff1e9eb112cde8ee36f56377d25dfaa"
+  ],
+  "scope": "Readable export, not rewritten Git objects; later export/receipt commits remain in the live repository"
+}
