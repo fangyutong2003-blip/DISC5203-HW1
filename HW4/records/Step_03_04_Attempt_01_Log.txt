@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\099fyt\Documents\computer method\HW4\scripts\response.py", line 200, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\099fyt\Documents\computer method\HW4\scripts\response.py", line 197, in main
+    config=json.loads((HW/'inputs'/f'{name}.json').read_text(encoding='utf-8'));run_building(config)
+                                                                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\099fyt\Documents\computer method\HW4\scripts\response.py", line 158, in run_building
+    core=solve(config,roof,include_frames=False);frame=solve(config,roof,include_walls=False)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\099fyt\Documents\computer method\HW4\scripts\model_3d.py", line 359, in solve
+    context = build(config, **options)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\099fyt\Documents\computer method\HW4\scripts\model_3d.py", line 245, in build
+    raise ValueError(f"Structural nodes lack an elastic path to base: {missing}")
+ValueError: Structural nodes lack an elastic path to base: [19, 20, 28, 29, 44, 45, 53, 54, 69, 70, 78, 79, 94, 95, 103, 104, 119, 120, 128, 129]

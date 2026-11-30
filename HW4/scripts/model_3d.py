@@ -4,6 +4,7 @@
 context. ``solve`` applies N rows [Fx, Fy, Tz] at floor CMs. ``condense`` obtains
 the 3N flexibility by actual FE unit-load solves on one reused domain, then
 inverts its symmetric part. ``solve_gravity`` is a separate linear load case.
+``verify_response_spectrum`` captures actual OpenSees spectrum-command modes.
 All floor orders are bottom to top; all storey numbers are one-based.
 
 Assumptions: linear small-displacement elasticity, constant sections, no member
@@ -397,6 +398,115 @@ def solve_gravity(config, **options):
         str(tag): [float(v) for v in ops.nodeDisp(tag)]
         for tags in context["floor_nodes"] for tag in tags}
     return result
+
+
+def verify_response_spectrum(config, periods_table, accelerations_table, modes=6):
+    """Capture independent direct-command modal responses for global X input.
+
+    Periods are seconds and Sa is absolute acceleration in m/s^2, not g units.
+    Supply equal-length finite tables, at least two entries, starting at zero
+    period and strictly increasing through the longest requested modal period.
+    Sa must be nonnegative; no gravity conversion or spectrum scaling is added.
+    Endpoint coverage permits 1e-10 * max(1, longest period) seconds of roundoff;
+    the delivered table itself is retained unchanged in the actual commands.
+    OpenSees interpolates the supplied table; exact modal-period ordinates may
+    be inserted by the caller. No modal combination or equivalent loads are
+    calculated here. Every case retains signed CM displacements and vertical
+    member forces from _results(), after its actual responseSpectrumAnalysis.
+
+    Returns eigenvalues/periods, raw master eigenvectors (columns, in original
+    OpenSees mode order), modal_properties_actual (unmodified runtime report),
+    and status='ok' with cases containing mode, raw=_results(context), actual
+    command arguments and return values. Existing flat response fields remain
+    available for compatibility; raw contains only the unmodified FE response.
+    The built domain is reused, with a reset before every mode and a zero-load
+    verification afterwards. Existing model configuration and APIs are intact.
+
+    Official command arguments and prerequisites:
+    https://opensees.github.io/OpenSeesDocumentation/user/manual/analysis/responseSpectrumAnalysis.html
+    https://openseespydoc.readthedocs.io/en/latest/src/modalProperties.html
+    """
+    periods_table = np.asarray(periods_table, dtype=float)
+    accelerations_table = np.asarray(accelerations_table, dtype=float)
+    if (periods_table.ndim != 1 or len(periods_table) < 2 or
+            accelerations_table.shape != periods_table.shape or
+            not np.isfinite(periods_table).all() or
+            not np.isfinite(accelerations_table).all()):
+        raise ValueError("Spectrum tables must be equal-length finite vectors with at least two entries")
+    if periods_table[0] != 0 or (np.diff(periods_table) <= 0).any():
+        raise ValueError("Spectrum periods must start at zero and strictly increase")
+    if (accelerations_table < 0).any():
+        raise ValueError("Spectrum accelerations must be nonnegative absolute m/s^2")
+    if isinstance(modes, bool) or int(modes) != modes or not 1 <= int(modes) <= 3 * int(config["storeys"]):
+        raise ValueError("modes must be an integer in 1..3N")
+    count = int(modes)
+    context = build(config)
+    # Preserve the actual solver's order: -mode k and modalProperties both use
+    # those one-based identifiers, so sorting eigenvalues alone would be wrong.
+    solver = "-fullGenLapack" if count == len(context["mass_vector"]) else "-genBandArpack"
+    eigen_command = ["eigen", solver, count]
+    eigen_attempts = []
+    try:
+        values = np.atleast_1d(ops.eigen(*eigen_command[1:])).astype(float)
+    except Exception as exc:
+        eigen_attempts.append(dict(command=eigen_command, error=str(exc)))
+        if (solver == "-fullGenLapack" or
+                context["metadata"]["actual_equation_count"] >
+                int(config.get("direct_eigen_dense_limit", 600))):
+            raise RuntimeError("Direct response-spectrum eigen analysis failed") from exc
+        eigen_command = ["eigen", "-fullGenLapack", count]
+        values = np.atleast_1d(ops.eigen(*eigen_command[1:])).astype(float)
+    if values.shape != (count,) or not np.isfinite(values).all() or (values <= 0).any():
+        raise RuntimeError("Direct response-spectrum eigen analysis returned invalid eigenvalues")
+    periods = 2 * np.pi / np.sqrt(values)
+    coverage_tolerance = 1e-10 * max(1.0, float(np.max(periods)))
+    if float(np.max(periods)) > periods_table[-1] + coverage_tolerance:
+        raise ValueError("Spectrum table does not cover the longest requested modal period")
+    modal_properties = ops.modalProperties("-return")
+    if not isinstance(modal_properties, dict) or not modal_properties:
+        raise RuntimeError("modalProperties('-return') did not return its actual report")
+    raw_modes = [[float(ops.nodeEigenvector(tag, k, d))
+                  for k in range(1, count + 1)]
+                 for tag in context["masters"] for d in (1, 2, 6)]
+    if not np.isfinite(raw_modes).all():
+        raise RuntimeError("Nonfinite response-spectrum eigenvectors")
+    tn, sa = periods_table.tolist(), accelerations_table.tolist()
+    cases = []
+    for k in range(1, count + 1):
+        ops.reset()
+        ops.setTime(0.0)
+        command = ["responseSpectrumAnalysis", 1, "-Tn", *tn,
+                   "-Sa", *sa, "-mode", k]
+        code = ops.responseSpectrumAnalysis(*command[1:])
+        if code is not None and code != 0:
+            raise RuntimeError(f"responseSpectrumAnalysis failed for mode {k}: {code}")
+        case = _results(context)
+        if not np.isfinite(case["master_displacements"]).all():
+            raise RuntimeError(f"Nonfinite spectrum displacement for mode {k}")
+        case["raw"] = dict(case)
+        case.update(mode=k, eigenvalue=float(values[k - 1]),
+                    period_s=float(periods[k - 1]), direction=1,
+                    command=command, command_return=code)
+        cases.append(case)
+    _load_case(context, np.zeros((len(context["masters"]), 3)))
+    residual = float(np.max(np.abs(_displacements(context))))
+    if residual > 1e-12:
+        raise RuntimeError(f"Response-spectrum reset left nonzero displacement: {residual}")
+    return dict(
+        status="ok",
+        eigenvalues=values.tolist(), periods_s=periods.tolist(),
+        modes=raw_modes, eigen_command=eigen_command, eigen_attempts=eigen_attempts,
+        modal_properties_command=["modalProperties", "-return"],
+        modal_properties_actual=modal_properties, cases=cases,
+        periods_table=tn, accelerations_table=sa, acceleration_units="m/s^2",
+        direction=1, modal_combination=None,
+        metadata=context["metadata"], mass_diagonal=context["mass_diagonal"],
+        checks=dict(actual_response_spectrum_command_count=len(cases),
+                    period_coverage_tolerance_s=coverage_tolerance,
+                    zero_state_displacement=residual),
+        documentation=[
+            "https://opensees.github.io/OpenSeesDocumentation/user/manual/analysis/responseSpectrumAnalysis.html",
+            "https://openseespydoc.readthedocs.io/en/latest/src/modalProperties.html"])
 
 
 def condense(config, **options):

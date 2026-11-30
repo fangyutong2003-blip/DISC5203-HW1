@@ -1,0 +1,23 @@
+# HW4 actual iteration record
+
+## Step 00 - Intake and pre-solve freeze
+
+2026-11-30. Student authorised autonomous work while away. Preserved the assignment Markdown/PDF. Saved actual instructions separately from an agent-authored natural-language structural proposal, hand predictions and ambiguity register before the first assigned-building solve (73dfe38). Missing L10/Appendix A, unsigned student predictions and source geometry limits remain explicit.
+
+## Step 01 - Inherited geometry and connection map
+
+Reused Plan 3's original nine columns/twelve walls and legacy mass/CM/CR/matrix without re-extracting images. Retained all25 original HW2 beam labels. Mapped endpoints within0.45m to inherited support centres/corners. The shared joint(7.75,15.2) has no direct vertical support and remains a beam joint. Split D03 at C1, transverse correction0.204333m;26 physical beam segments result. All original endpoint coordinates and decisions remain in inputs/Plan3.json. Froze three input configs and the full-frame builder before its first assigned-building solve (5e6dcda).
+
+## Step 02 - First actual continuous spatial solve
+
+The Plan3 model has424 nodes,475 elements,1065 transformed FE equations and15 inertial coordinates. All floors have exactly one mass assignment and one rigid diaphragm. First period0.384449s. Six direct OpenSees eigenperiods match static-condensation eigenperiods within3.1e-13 relative. Retained the first result before response development (af67787). The full model is not a repetition of independent HW3 cantilever springs.
+
+## Steps 03/04 - Static and spectrum responses
+
+Ran all three building models with x-only static cases at0,+5%,-5% accidental offsets, all inertial modes and signed per-mode FE recovery for CQC/SRSS. A frame-only compliance test initially exposed two beam islands supported only by walls. The builder correctly rejected unsupported massless mechanisms. Preserved Attempt_01_Log. The isolated-frame comparison now removes only those islands when removing walls; the full building topology is unchanged. The repaired run completed all three models and gravity accounting.
+
+The Plan3 force-first shortcut overstates base shear by17.3134%, not the lecture's29%. CQC exceeds SRSS base shear by13.8461%, demonstrating consequential close-mode correlation. The isolated scalar core/frame compliance estimate does not match the full wall-frame share; retain and explain that mechanical interaction rather than retuning stiffness. Additional independent review and perturbations are recorded in their own actual logs.
+
+## Human review still required
+
+The student has not yet confirmed the proposed briefing, input/spectrum decisions or final engineering verdict. No such signature, earlier prediction, L10 input or human approval is fabricated. Agent-proposed checks and actual computed results must be reviewed on return.

@@ -1,0 +1,5 @@
+Using DomainModalProperties - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+Using ResponseSpectrumAnalysis - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+Plan3 arms1000driftDelta -0.0017331488302801956 directSpectrum ok 5.819357614630913e-12
+Eccentric_Core_Demonstrator arms1000driftDelta -6.157430121334073e-11 directSpectrum ok 1.8062086360533322e-11
+NIST_Conditional arms1000driftDelta -3.897659972551537e-12 directSpectrum ok 3.2064251916111703e-09
