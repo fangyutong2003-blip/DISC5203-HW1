@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-01T07:26:54.450397+00:00",
+  "client_delivery_date": "2026-12-01",
+  "source_commit": "009ee7ea790c628ccbf2f2358185cc2d5a1fbdbe",
+  "directory": "C:\\Users\\099fyt\\Desktop\\DISC5203_HW4_Review_Fangyutong_21353319_2026-12-01_R3",
+  "archive": "C:\\Users\\099fyt\\Desktop\\DISC5203_HW4_Review_Fangyutong_21353319_2026-12-01_R3.zip",
+  "archive_bytes": 143955007,
+  "sha256": "178c608d2b34f3e8653d477326f60345c53919e13e59855d4fae155553339b75",
+  "files": 796,
+  "extracted_numerical_and_links_passed": true,
+  "archive_all_file_hashes_passed": true,
+  "status": "Complete AI-assisted submission draft; independent student signoff pending; spectrum assumptions disclosed"
+}
