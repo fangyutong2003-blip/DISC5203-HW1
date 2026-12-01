@@ -1,5 +1,7 @@
 # Student-authored prospective revision - not yet run
 
+Historical Step09 template. Step11 subsequently completed an agent-authored prospective mass variation after the student's delegation. Its actual briefing, pre-solve commits and results are retained separately. The fields below are historical evidence, not missing fields in the current report or a claim of unaided student authorship.
+
 Status: blank template prepared by the agent. No student answers or approval are implied.
 
 The completed baseline used inherited8.75kN/m2/g floor mass. Its pre-solve numerical predictions were agent-authored while the student was away. Do not relabel them as the student's predictions.

@@ -59,7 +59,7 @@ def main():
     sensitivity=[]
     for path in (HW/'outputs').glob('*/results.json'):
         r=json.loads(path.read_text());s=r['sensitivities'];direct=s['actual_OpenSees_responseSpectrumAnalysis']
-        sensitivity.append({'building':r['building'],'direct_spectrum_passed':direct['status']=='ok'and direct['max_relative_displacement_error_vs_equivalent_mode_loads']<1e-6,
+        sensitivity.append({'building':r['building'],'direct_spectrum_passed':direct['status']=='ok'and direct['max_relative_displacement_error_vs_equivalent_mode_loads']<1e-6 and all(x['mixed_tolerance_pass']for x in direct.get('group_comparison_checks',[])),
            'arm_100_to_1000_below_one_percent':abs(s['arms_1000']['max_static_corner_drift_relative_to_primary'])<.01})
     passed=all(c['passed']for c in source_checks)and all(r['summary']['status']=='pass'for r in reports)and not errors and hook['passed']and mechanics['passed']and all(all(v for k,v in row.items()if k!='building')for row in sensitivity)
     report={'prepared_utc':datetime.now(timezone.utc).isoformat(),'passed':passed,

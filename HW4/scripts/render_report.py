@@ -1,5 +1,6 @@
 """Render the controlled report Markdown to real HTML/PDF tables, images and typography."""
 import hashlib
+import argparse
 import html
 import json
 from pathlib import Path
@@ -99,6 +100,11 @@ def blocks(text):
 
 
 def main():
+    global PDF,HTML,MD
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--revision',choices=['R2','R3'],default='R3');args=parser.parse_args()
+    revision=args.revision
+    PDF=ROOT/f'output/pdf/HW4_Reading_Report_{revision}.pdf';HTML=ROOT/f'HW4_Reading_Report_{revision}.html'
+    if revision=='R2'and(ROOT/'HW4_Review_Report_R2.md').exists():MD=ROOT/'HW4_Review_Report_R2.md'
     selected_fonts=fonts();source=MD.read_text(encoding='utf-8');items=list(blocks(source))
     PDF.parent.mkdir(parents=True,exist_ok=True)
     width=A4[0]-84
@@ -148,21 +154,22 @@ def main():
             web.append('<table><thead><tr>'+''.join('<th>'+inline(t)+'</th>'for t in value[0])+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+inline(t)+'</td>'for t in row)+'</tr>'for row in value[1:])+'</tbody></table>')
     def footer(canvas,doc):
         canvas.saveState();canvas.setStrokeColor(colors.HexColor('#b7c6c9'));canvas.line(42,35,A4[0]-42,35)
-        canvas.setFont('Body',7);canvas.setFillColor(colors.HexColor('#596871'));canvas.drawString(42,23,'DISC 5203 | Fangyutong | 21353319 | Review edition R2')
+        canvas.setFont('Body',7);canvas.setFillColor(colors.HexColor('#596871'));canvas.drawString(42,23,'DISC 5203 | Fangyutong | 21353319 | AI-assisted edition '+revision)
         canvas.drawRightString(A4[0]-42,23,str(doc.page));canvas.restoreState()
     doc=SimpleDocTemplate(str(PDF),pagesize=A4,leftMargin=42,rightMargin=42,topMargin=39,bottomMargin=46,
-                          title='DISC 5203 HW4 - 3D building response - review edition R2',author='Fangyutong')
+                          title='DISC 5203 HW4 - 3D building response - '+revision,author='Fangyutong')
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
     css='''body{font:15px/1.55 Arial,sans-serif;color:#202a33;max-width:950px;margin:35px auto;padding:0 25px}h1,h2,h3{color:#155a63}table{border-collapse:collapse;width:100%;font-size:13px;margin:15px 0}th{background:#155a63;color:white;text-align:left}td,th{padding:8px;border-bottom:1px solid #d1dcdf;vertical-align:top}tr:nth-child(even){background:#f1f5f6}figure{text-align:center;margin:20px 0}img{max-width:100%;max-height:520px}figcaption{font-size:12px;color:#596871}pre{white-space:pre-wrap;background:#f0f4f5;padding:14px}a{color:#145d66}.pagebreak{border-top:1px solid #d1dcdf;margin:35px 0}@media print{@page{size:A4;margin:15mm}.pagebreak{break-before:page;border:0;margin:0}tr,figure{break-inside:avoid}thead{display:table-header-group}body{margin:0;font-size:10pt}img{max-height:75mm}}'''
-    HTML.write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DISC5203 HW4 R2</title><style>'+css+'</style></head><body>'+''.join(web)+'</body></html>',encoding='utf-8',newline='\n')
+    HTML.write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DISC5203 HW4 '+revision+'</title><style>'+css+'</style></head><body>'+''.join(web)+'</body></html>',encoding='utf-8',newline='\n')
     reader=PdfReader(PDF);pages=[]
     for i,p in enumerate(reader.pages,1):
         text=p.extract_text()or''
         pages.append({'page':i,'text_characters':len(text),'image_count':len(p.images),'raw_markdown_image_syntax':'!['in text,'raw_table_delimiter':'|---'in text})
-    record={'scope':'Rendered tables/images and portable PDF links; numerical results are unchanged','source_md_sha256':hashlib.sha256(MD.read_bytes()).hexdigest(),
+    record={'scope':'Rendered tables/images and portable PDF links; numerical file snapshots checked separately','source_md_sha256':hashlib.sha256(MD.read_bytes()).hexdigest(),
             'pdf_sha256':hashlib.sha256(PDF.read_bytes()).hexdigest(),'pdf':str(PDF),'html':str(HTML),'fonts':selected_fonts,'pages':pages,
             'figures_referenced':images,'page_count':len(reader.pages),'visual_inspection_status':'pending'}
-    (ROOT/'HW4/records/Step_10_Rendering_Validation.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8',newline='\n')
+    record_name='Step_10_Rendering_Validation.json'if revision=='R2'else'Step_11_Rendering_Validation.json'
+    (ROOT/'HW4/records'/record_name).write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(json.dumps({'pdf_pages':len(reader.pages),'images':len(images),'page_text_lengths':[p['text_characters']for p in pages],
                       'page_image_counts':[p['image_count']for p in pages]},indent=2))
 

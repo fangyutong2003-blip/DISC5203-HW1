@@ -9,9 +9,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
-ROOT=Path(__file__).resolve().parents[2];HW=ROOT/'HW4';FIG=HW/'outputs/figures'
-NAMES=['Plan3','Eccentric_Core_Demonstrator','NIST_Conditional']
-LABELS=['Plan 3','Eccentric core\n8 storeys','NIST\nconditional']
+ROOT=Path(__file__).resolve().parents[2];HW=ROOT/'HW4';FIG=HW/'outputs/figures_R3'
+NAMES=['Plan3','Eccentric_Core_Demonstrator','OpenSees_Public_Frame']
+LABELS=['Plan 3','Eccentric core\n8 storeys','Public frame\n3 storeys']
 
 
 def corners(c):

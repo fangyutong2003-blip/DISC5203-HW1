@@ -1,0 +1,16 @@
+building,analysis,base_shear_kN,roof_CM_x_mm,max_corner_drift_percent,max_torsion_ratio
+Plan3,"Static, no accidental offset",565.38,3.990,0.0394,1.287
+Plan3,"Static, +5% offset",565.38,3.899,0.0325,1.056
+Plan3,"Static, -5% offset",565.38,4.080,0.0464,1.513
+Plan3,"Response spectrum, CQC",355.79,2.675,0.0367,1.317
+Plan3,"Response spectrum, SRSS",312.52,2.405,0.0376,1.322
+Eccentric_Core_Demonstrator,"Static, no accidental offset",1535.95,11.152,0.0569,1.013
+Eccentric_Core_Demonstrator,"Static, +5% offset",1535.95,11.141,0.0617,1.164
+Eccentric_Core_Demonstrator,"Static, -5% offset",1535.95,11.163,0.0629,1.173
+Eccentric_Core_Demonstrator,"Response spectrum, CQC",1155.61,8.398,0.0458,1.097
+Eccentric_Core_Demonstrator,"Response spectrum, SRSS",1149.81,8.380,0.0466,1.126
+OpenSees_Public_Frame,"Static, no accidental offset",67.50,6.780,0.0758,1.000
+OpenSees_Public_Frame,"Static, +5% offset",67.50,6.780,0.0793,1.047
+OpenSees_Public_Frame,"Static, -5% offset",67.50,6.780,0.0793,1.047
+OpenSees_Public_Frame,"Response spectrum, CQC",54.75,5.629,0.0630,1.000
+OpenSees_Public_Frame,"Response spectrum, SRSS",54.67,5.627,0.0629,1.000

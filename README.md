@@ -10,7 +10,7 @@ This repository contains the retained Homework 1/2 submissions and the Homework 
 
 For HW4, start with the [3D building workflow and review record](HW4/README.md). Development continues on `codex/hw4-3d-building` from the retained HW3 state. Actual three-building spatial analyses and independent numerical checks are retained; the student briefing/spectrum review and personal verdict remain pending.
 
-The current [HW4 Markdown report](HW4_Final_Report.md), [rendered PDF reading edition](output/pdf/HW4_Reading_Report_R2.pdf) and [HTML reading edition](HW4_Reading_Report_R2.html) present current results first and retain the original review as separate process evidence.
+The current [HW4 Markdown report](HW4_Final_Report.md), [R3 PDF](output/pdf/HW4_Reading_Report_R3.pdf) and [R3 HTML](HW4_Reading_Report_R3.html) include complete AI-assisted briefing/judgement text, a source-defined public frame and a genuine prospective mass variation. Original/R2 reports remain retained.
 
 For HW3 submission, start with the [continuous final English report](HW3_Final_Report.md), [requirement-to-evidence audit](HW3/records/Submission_Requirements_Audit.md), and [reproduction / Git-free inspection guide](HW3/records/Submission_Reproduction.md). All original step files remain available. The [task status](HW3/records/Task_Status.md) and [iteration log](HW3/records/Iteration_Log.md) distinguish completed conditional calculations from open experimental/source limitations.
 

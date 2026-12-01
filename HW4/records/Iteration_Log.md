@@ -33,3 +33,9 @@ An additional mechanical check matches the preserved one-storey HW3 hand matrix 
 ## Step10 - Editorial R2 and proper rendering
 
 The student authorised improvements to report clarity after supplying the previous PDF. It contained the old Markdown source, no annotations, and no independent teacher feedback. Preserved the earlier HW4 report and rebuilt the current body with a two-page results/decisions summary, signed modal interpretation, explicit current assumptions and evidence appendices. Actual numerical responses are unchanged. Added a proper PDF/HTML renderer with embedded images and tables; fixed a sparse overflow page before visual acceptance. See Step_10_Editorial_Revision.md and the actual rendering validation record. Human review and course spectrum remain pending.
+
+## Step11 - Requested full drafting and new-case completion
+
+The student delegated remaining writing on2026-11-30, then instructed continuation on2026-12-01. Saved an actual authorisation record and a prospective agent briefing/prediction before new mass/public-frame solves. The source-defined public frame replaces uncertain NIST in the main comparison, with NIST retained as supplementary evidence. Completed English briefing, conceptual explanations and conditional engineering judgement; no independent student signoff or unaided pre-solve authorship is claimed.
+
+The original2037 numerical checks remain valid; the new mass/public cases add602/446 for3085 total. Retained failed repeated-mode comparisons, repaired covariance handling and independent zero-wall validation. Seven declared mass predictions pass. R3 preserves all earlier diagrams/PDFs and embeds the new comparison and prospective experiment in12 pages. Delivery is dated2026-12-01; earlier prediction/solve dates are not changed. Final extracted-copy checks and archive hashes are captured in the delivery receipt.

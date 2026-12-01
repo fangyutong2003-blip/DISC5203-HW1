@@ -1,5 +1,5 @@
 """Preserve a complete tracked review snapshot, readable history and verified ZIP."""
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
 import argparse
 import hashlib
 import json
@@ -22,10 +22,13 @@ def sha(data):return hashlib.sha256(data).hexdigest()
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--revision',default='');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--revision',default='')
+    parser.add_argument('--date',default=None,help='Explicit client delivery date, YYYY-MM-DD');args=parser.parse_args()
+    delivery_date=args.date or datetime.now(timezone(timedelta(hours=8))).date().isoformat()
+    datetime.strptime(delivery_date,'%Y-%m-%d')
     if args.revision and not re.fullmatch(r'[A-Za-z0-9_-]+',args.revision):raise ValueError('Invalid revision name')
     suffix='_'+args.revision if args.revision else''
-    folder=Path.home()/('Desktop/DISC5203_HW4_Review_Fangyutong_21353319_2026-11-30'+suffix)
+    folder=Path.home()/('Desktop/DISC5203_HW4_Review_Fangyutong_21353319_'+delivery_date+suffix)
     archive=folder.with_suffix('.zip')
     if folder.exists()or archive.exists():raise FileExistsError('Previous review preserved; choose a new delivery revision')
     if subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=ROOT).strip():raise ValueError('Commit tracked edits before packaging')
@@ -41,12 +44,12 @@ def main():
     write(folder/'Git_Evidence/Bundle_Check.json',{'source_commit':head,'exit_code':verified.returncode,'stdout':verified.stdout,'stderr':verified.stderr})
     (folder/'START_HERE.md').write_text(f'''# DISC5203 HW4 - Review snapshot
 
-Student: Fangyutong,21353319. Date:2026-11-30. Source commit: `{head}`.
+Student: Fangyutong,21353319. Delivery date:{delivery_date}. Source commit: `{head}`.
 
-This is an English computational review draft, not a student-signed final submission. The student has not approved the briefing, spectrum basis or final verdict. L10/Appendix A are unavailable and the NIST comparative model remains conditional.
+This is a complete English AI-assisted submission draft, not a fabricated student signature or unaided prediction. The spectrum uses an independently sourced shape and an explicitly course-normalised assumed amplitude; L10 AppendixA remains unavailable. The main third building is the source-defined public OpenSees frame. NIST is retained as a supplemental conditional study.
 
 1. Read [the continuous English report](HW4_Final_Report.md).
-   The [rendered PDF](output/pdf/HW4_Reading_Report_R2.pdf) and [HTML reading edition](HW4_Reading_Report_R2.html) provide real tables and embedded/displayed figures. The earlier [Step09 report](HW4_Step_09_Review_Report.md) is retained.
+   The [rendered PDF](output/pdf/HW4_Reading_Report_{args.revision or 'R3'}.pdf) and [HTML reading edition](HW4_Reading_Report_{args.revision or 'R3'}.html) provide real tables and embedded/displayed figures. The earlier [Step09 report](HW4_Step_09_Review_Report.md) and [R2 report](HW4_Review_Report_R2.md) are retained.
 2. Inspect [pending student review](HW4/records/Student_Review_Pending.md) and [the actual iteration log](HW4/records/Iteration_Log.md).
 3. Inspect [actual independent numerical checks](HW4/records/Step_05_Independent_Validation.json) and REVIEW_VALIDATION.json.
 4. Use [reproduction instructions](HW4/README.md). No Git or API key is needed to inspect retained numerical results.
@@ -80,12 +83,12 @@ Repository branch: https://github.com/fangyutong2003-blip/DISC5203-HW1/tree/code
         for item in manifest:
             b=z.read(item['file']);assert len(b)==item['bytes']and sha(b)==item['sha256'],item['file']
         assert z.read('REVIEW_MANIFEST.json')==(folder/'REVIEW_MANIFEST.json').read_bytes()
-    receipt={'created_utc':datetime.now(timezone.utc).isoformat(),'source_commit':head,'directory':str(folder),'archive':str(archive),
+    receipt={'created_utc':datetime.now(timezone.utc).isoformat(),'client_delivery_date':delivery_date,'source_commit':head,'directory':str(folder),'archive':str(archive),
              'archive_bytes':archive.stat().st_size,'sha256':sha(archive.read_bytes()),'files':len(manifest)+1,
              'extracted_numerical_and_links_passed':True,'archive_all_file_hashes_passed':True,
-             'status':'Review draft; human briefing/spectrum/verdict still pending'}
+             'status':'Complete AI-assisted submission draft; independent student signoff pending; spectrum assumptions disclosed'}
     archive.with_suffix('.sha256.txt').write_text(receipt['sha256']+'  '+archive.name+'\n',encoding='utf-8')
-    receipt_name='Step_10_Review_'+args.revision+'_Delivery.json'if args.revision else'Step_09_Review_Delivery.json'
+    receipt_name=('Step_11_Review_'if args.revision=='R3'else'Step_10_Review_')+args.revision+'_Delivery.json'if args.revision else'Step_09_Review_Delivery.json'
     write(ROOT/'HW4/records'/receipt_name,receipt);print(json.dumps(receipt,indent=2))
 
 

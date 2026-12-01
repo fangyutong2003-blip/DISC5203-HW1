@@ -4,7 +4,7 @@ Student: Fangyutong,21353319. Course: DISC5203. Date started:2026-11-30. Final d
 
 The English report is at the repository root as HW4_Final_Report.md. This is a review draft until the student confirms the briefing, spectrum and engineering verdict. No LMS submission is implied.
 
-The R2 reading edition is [the rendered PDF](../output/pdf/HW4_Reading_Report_R2.pdf), with [a browser-readable HTML edition](../HW4_Reading_Report_R2.html). The first two pages give the main model, results, judgements and open decisions. The [Step09 report](../HW4_Step_09_Review_Report.md) remains unchanged as earlier evidence. The current body describes only the adopted version; history and process links are collected in the appendices.
+The current R3 edition is [the rendered PDF](../output/pdf/HW4_Reading_Report_R3.pdf), with [HTML](../HW4_Reading_Report_R3.html). It includes complete AI-assisted briefing/judgement text, a source-defined public comparator and a prospective mass experiment. The [R2 PDF](../output/pdf/HW4_Reading_Report_R2.pdf), [R2 report](../HW4_Review_Report_R2.md), [Step09 report](../HW4_Step_09_Review_Report.md) and original figure directory remain preserved.
 
 ## Start with the review record
 
@@ -32,13 +32,18 @@ To replay calculations, use a separate copy and retain the original snapshot. St
 
 ```text
 python HW4/scripts/prepare_inputs.py
+python HW4/scripts/prepare_completion.py
 python HW4/scripts/response.py --building all
 python HW4/scripts/sensitivities.py
+python HW4/scripts/response.py --building Plan3_Mass_1t_R3
+python HW4/scripts/sensitivities.py --building Plan3_Mass_1t_R3
+python HW4/scripts/complete_narratives.py
 python HW4/scripts/member_readout.py
 python HW4/scripts/compatibility_diagnostic.py
 python HW4/scripts/independent_checks.py HW4/outputs/Plan3/results.json HW4/outputs/Eccentric_Core_Demonstrator/results.json HW4/outputs/NIST_Conditional/results.json --report HW4/records/Step_05_Independent_Validation.json
+python HW4/scripts/independent_checks.py HW4/outputs/OpenSees_Public_Frame/results.json HW4/outputs/Plan3_Mass_1t_R3/results.json --report HW4/records/Step_11_New_Cases_Independent_Validation.json
 python HW4/scripts/make_report.py
-python HW4/scripts/render_report.py
+python HW4/scripts/render_report.py --revision R3
 python HW4/scripts/verify_project.py
 ```
 
@@ -46,7 +51,9 @@ A replay may change timestamps, floating-point roundoff and arbitrary eigenvecto
 
 Rendering uses reportlab and pypdf. The delivered PDF used the bundled Python document runtime, separately from the numerical interpreter. The renderer locates fonts through platform candidates and embeds available TrueType fonts; it does not require a single Windows-only font path. It embeds real images and tables, and writes a rendering audit. HTML preserves relative image paths; PDF evidence links target the public HW4 branch. Inspect the output pages before delivery.
 
-Run `python HW4/scripts/audit_reading_pdf.py --render-pages` with pypdfium2 available to audit the actual PDF and save page images. The `--visual-review-complete` flag must only be used after inspecting those pages; it records agent visual inspection, not student engineering approval. The R2 review package uses `python HW4/scripts/package_review.py --revision R2` and preserves the older review folder/ZIP.
+Run `python HW4/scripts/audit_reading_pdf.py --revision R3 --render-pages` with pypdfium2 available. Use `--visual-review-complete` only after inspecting pages; it records agent visual inspection, not student approval. The latest delivery uses `python HW4/scripts/package_review.py --revision R3 --date 2026-12-01` and preserves older folders/ZIPs.
+
+The optional `--require-preserved-baselines` PDF-audit flag verifies original baseline bytes for an editorial-only revision. Omit it after intentionally replaying numerical analyses, which can change timestamps and eigenvector signs. Exact symmetry is retained in the public frame: all9 condensed modes form its primary response, while three direct OpenSees spectrum modes independently corroborate its complete first repeated pair without the dense solver's nonorthogonal repeated basis.
 
 ## Git and actual staged-data hooks
 
@@ -62,4 +69,4 @@ The hook validates actual staged JSON, including a corrupted numerical value sta
 
 ## Scope and source limits
 
-Plan3 uses the inherited original, unmodified geometry and mass. The second building is an explicitly analyst-specified eight-storey eccentric four-wall/frame demonstrator. The third is a five-storey comparative idealisation of the retained public NIST figure, with assumed column/beam sections and unresolved21/25-column source discrepancy. L10 and Appendix A have not been supplied; the earthquake spectrum is an assumed EC8-shaped design demand, not a verified Hong Kong hazard or capacity design. See the report and pending review before acceptance.
+Plan3 uses inherited original geometry and mass. The second building is the specified eight-storey eccentric-core demonstrator. The third uses the fully specified public OpenSees frame source with explicit course elastic normalisation. NIST remains supplemental with its known source gaps. The new1t/m2 Plan3 variation was predicted by the agent in Git before its solve. AppendixA remains unavailable; Type1 B shape is independently referenced and amplitude explicitly calibrated to the assignment's illustrative demand, not a verified site hazard. Complete requested writing is in Step_11_Briefing_and_Engineering_Judgement.md. Independent student signoff is not invented.

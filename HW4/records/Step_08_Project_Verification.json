@@ -1,5 +1,5 @@
 {
-  "prepared_utc": "2026-11-30T12:14:28.392505+00:00",
+  "prepared_utc": "2026-12-01T07:23:39.866475+00:00",
   "passed": true,
   "scope": "Retained numerical consistency, source bytes/EOL, English authored text and local-link audit; not student signoff, fresh dependency install or verified hazard",
   "source_checks": [
@@ -130,6 +130,43 @@
       }
     },
     {
+      "file": "HW4/outputs/OpenSees_Public_Frame/results.json",
+      "sha256": "6d2c1fa194eecdb5b5fca6b5753f8596fcda9d685bbd67e96921e879c08db4f7",
+      "summary": {
+        "id": "OpenSees_Public_Frame",
+        "status": "pass",
+        "numerical_status": "pass",
+        "counts": {
+          "pass": 446,
+          "fail": 0,
+          "pending": 0
+        },
+        "human_review_status": "Not recorded by this numerical audit",
+        "reviewer": "Agent-authored independent numerical audit; no student signoff",
+        "scope": "Numerical consistency only; source geometry/hazard/engineering acceptance not certified",
+        "spectrum_basis": {
+          "name": "Assumed EC8-shaped type-1 B design demand, not verified HK hazard",
+          "ag_g": 0.07,
+          "soil_S": 1.2,
+          "TB_s": 0.15,
+          "TC_s": 0.5,
+          "TD_s": 2.0,
+          "q": 3.0,
+          "beta": 0.2,
+          "damping_ratio": 0.05,
+          "lambda": 1.0,
+          "g_m_s2": 9.81,
+          "status": "Assumed pending student/course L10 Appendix A review"
+        },
+        "tolerances": {
+          "scaled_symmetry": 1e-06,
+          "relative": 1e-06,
+          "absolute": 1e-09,
+          "analytic_algebra": 1e-10
+        }
+      }
+    },
+    {
       "file": "HW4/outputs/Plan3/results.json",
       "sha256": "7aa19a7a4e79dda98dfd0ad090271716981b347c032249a481b3e94cf90bb8d4",
       "summary": {
@@ -165,11 +202,48 @@
           "analytic_algebra": 1e-10
         }
       }
+    },
+    {
+      "file": "HW4/outputs/Plan3_Mass_1t_R3/results.json",
+      "sha256": "1bb31361b2c9ad36a6044e7d0c9d6921e5d83ddb3e7d7fbd0d107cbcacdc1c6d",
+      "summary": {
+        "id": "Plan3_Mass_1t_R3",
+        "status": "pass",
+        "numerical_status": "pass",
+        "counts": {
+          "pass": 602,
+          "fail": 0,
+          "pending": 0
+        },
+        "human_review_status": "Not recorded by this numerical audit",
+        "reviewer": "Agent-authored independent numerical audit; no student signoff",
+        "scope": "Numerical consistency only; source geometry/hazard/engineering acceptance not certified",
+        "spectrum_basis": {
+          "name": "Assumed EC8-shaped type-1 B design demand, not verified HK hazard",
+          "ag_g": 0.07,
+          "soil_S": 1.2,
+          "TB_s": 0.15,
+          "TC_s": 0.5,
+          "TD_s": 2.0,
+          "q": 3.0,
+          "beta": 0.2,
+          "damping_ratio": 0.05,
+          "lambda": 1.0,
+          "g_m_s2": 9.81,
+          "status": "Assumed pending student/course L10 Appendix A review"
+        },
+        "tolerances": {
+          "scaled_symmetry": 1e-06,
+          "relative": 1e-06,
+          "absolute": 1e-09,
+          "analytic_algebra": 1e-10
+        }
+      }
     }
   ],
-  "independent_numerical_checks": 2037,
-  "text_files_checked": 73,
-  "local_links_checked": 45,
+  "independent_numerical_checks": 3085,
+  "text_files_checked": 107,
+  "local_links_checked": 52,
   "errors": [],
   "actual_hook_exercise_passed": true,
   "retained_HW3_hand_and_compatibility_check_passed": true,
@@ -185,7 +259,17 @@
       "arm_100_to_1000_below_one_percent": true
     },
     {
+      "building": "OpenSees_Public_Frame",
+      "direct_spectrum_passed": true,
+      "arm_100_to_1000_below_one_percent": true
+    },
+    {
       "building": "Plan3",
+      "direct_spectrum_passed": true,
+      "arm_100_to_1000_below_one_percent": true
+    },
+    {
+      "building": "Plan3_Mass_1t_R3",
       "direct_spectrum_passed": true,
       "arm_100_to_1000_below_one_percent": true
     }

@@ -1,9 +1,10 @@
 """Write a current-result report with a two-page summary and evidence appendices."""
 import json
+import csv
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2];HW=ROOT/'HW4'
-NAMES=['Plan3','Eccentric_Core_Demonstrator','NIST_Conditional']
+NAMES=['Plan3','Eccentric_Core_Demonstrator','OpenSees_Public_Frame']
 BREAK='\n<!-- PAGEBREAK -->\n'
 
 
@@ -12,7 +13,7 @@ def table(headers,rows):
                      ['| '+' | '.join(str(v)for v in row)+' |'for row in rows])+'\n'
 
 
-def img(label,name):return f'![{label}](HW4/outputs/figures/{name})\n'
+def img(label,name):return f'![{label}](HW4/outputs/figures_R3/{name})\n'
 
 
 def summary_rows(r):
@@ -32,7 +33,7 @@ def build_review_report(results=None):
 
 **Fangyutong | Student ID 21353319 | Revised 30 November 2026**
 
-**Review status:** calculations are complete for the stated idealisations. The course spectrum, connection interpretation and student-authored verdict remain unconfirmed. This is an English review draft, not a signed final submission.
+**R3 status:** computational results and requested AI-assisted briefing/judgement text are complete for the stated idealisations. The spectrum amplitude is an explicit course-normalised assumption; independent student signoff is not claimed.
 
 The original Plan 3 is extended from HW1-HW3 into a continuous five-storey frame-and-wall building. The same building is analysed under an assumed x-only earthquake by equivalent static and response-spectrum methods. The following are the governing results, rather than a history of intermediate attempts.
 
@@ -63,10 +64,10 @@ The original, unmodified HW3 walls are used; the separate T9/T10 alignment propo
         ['Retained HW3 wall stiffness, matched to new material/J convention','Relative matrix difference = 1.17e-10','Source/local-axis benchmark passed']])+'''
 ### Open decisions - not completed approvals
 
-- **Course spectrum:** L10 and Appendix A have not been supplied. The present parameters are illustrative assumptions, not an authenticated Hong Kong hazard.
+- **Course spectrum:** the Type1 B shape is independently sourced and its amplitude is calibrated to the assignment's illustrative 7%-weight plateau. L10 Appendix A remains unavailable; this is not an authenticated Hong Kong hazard.
 - **Connections:** review the explicit 0.45 m beam-end association and the D03/C1 split against the drawing; original source coordinates remain recorded.
-- **Student judgement:** the briefing proposal and original pre-solve numbers were agent-authored. The student's own acceptance or revision remains pending; it is not backdated.
-- **Third building:** NIST sections and column count remain uncertain. It is a conditional comparison, not a reconstruction of the source design.
+- **Writing and authorship:** the requested complete briefing and engineering judgement are provided as AI-assisted text. The prospective mass experiment was predicted in Git before its new solve; it is not relabelled as an independently written student prediction.
+- **Third building:** the main comparison now uses a fully specified public OpenSees frame. The earlier uncertain NIST study is retained as supplemental evidence.
 ''')
     sections.append('''## 2. Continuous 3D assembly and analysis definition
 
@@ -83,6 +84,8 @@ The assigned floor polar inertia is m(Bx2 + By2)/12 = 7421.669632 t m2. The exac
 ### Spectrum and accidental eccentricity
 
 The assumed design spectrum has ag = 0.07g, S = 1.2, TB = 0.15 s, TC = 0.5 s, TD = 2 s, beta = 0.2 and q = 3. Its plateau is 0.07g. The FE model is elastic; q does not demonstrate ductility. A true q = 1 elastic-spectrum sensitivity uses the same assumed hazard and a separately evaluated short-period branch.
+
+The Type1 B shape is checked against [European Commission JRC training material](https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/S6_EC8-Lisbon_A%20PLUMIER.pdf). Setting the assignment's illustrative plateau to 0.07g gives ag/g = 0.07q/(2.5S) = 0.07. This is an auditable educational calibration, not a measured site hazard or an invented course Appendix. The full basis is retained separately.
 
 Static base shear is Sd(Tx) times total mass times lambda, with lambda = 1. Tx is the dominant x-effective-mass period. This directional convention is stated because the global first mode can be y dominated. Floor forces are proportional to mass times elevation. At the CM, accidental offset ea adds Tz = -ea Fx for ea = 0, +0.05By and -0.05By. Inherent torsion already exists and is not applied a second time.
 
@@ -184,12 +187,12 @@ Maximum error in the period ratio 1/sqrt(2) is {broken['max_period_ratio_error']
 '''+table(['Building','Storeys','T1 (s)','Modes to 90% x','CQC V (kN)','Drift (%)','Eta'],comparison)+'\n'+img('Same analysis procedure on three different declared buildings','Three_Building_Comparison.png')+'''
 The second case is a fully specified original 24 x 18 m, eight-storey demonstrator: 600 mm square columns, 350 x 650 mm beams and four 6 m wall members forming an eccentric-core representation. It is not an observed building. Its first mode is y dominated, so the x-Rayleigh value 0.6886 s is compared with Tx = 0.6891 s, rather than global T1 = 0.8682 s. The global-period empirical screen remains an approximate review check, not a calibration target.
 
-The third case is a five-storey educational idealisation of [NIST TN 2351 Figure 2](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2351.pdf). It reuses the retained public plan and measured coordinates. The 600 mm columns, 350 x 650 mm beams, nominal 250 mm walls and repeated 3 m storeys are assumptions. The 21-symbol/25-column discrepancy remains unresolved. It is not claimed to reproduce the original research building design.
+The third case uses the published [OpenSees RigidFrame3D benchmark](https://opensees.berkeley.edu/OpenSees/manuals/ExamplesManual/HTML/800.htm): three 3.6576 m storeys, a 6.096 m square plan, four corner columns and perimeter beams. Explicit column A/I/J and beam dimensions/torsion are retained in SI; beam bending is linearised and material/mass are course-normalised. It has no walls, explaining a longer period than the taller wall-rich Plan3. Its static M/(VH) matches the three-floor value 7/9. This is a public numerical benchmark, not its original nonlinear time-history response.
 
 '''+table(['CQC versus static 0','V difference','Roof difference','Drift difference'],differences)+'''
-For each building, differences above 10% arise from total-height static force shape versus signed multi-mode demand and different modal ordinates. Periods, participating mass and the same complete mode set explain those differences without per-building solver tuning. Plan 3 has the strongest x-induced torsion. The demonstrator's core eccentricity is mainly along x: x loading couples torsion through a y lever arm, so eccentric distance alone does not rank x torsion. The NIST near-symmetry is only nominal at the precision of its source.
+For each building, differences above 10% arise from total-height static force shape versus signed multi-mode demand and different modal ordinates. Plan 3 has the strongest x-induced torsion. The demonstrator's core eccentricity is mainly along x, while x loading couples torsion through a y lever arm. The public frame is exactly symmetric: its nominal x torsion ratio is 1 and accidental offset produces torsion. Its repeated x/y modes are compared as subspaces, without perturbing the source geometry.
 
-What generalised was the builder, mass assignment, signed quantities(), analyses and numerical verification. Source certainty did not generalise; unresolved data remain explicit rather than being counted as extraction success.
+What generalised was the builder, mass assignment, signed quantities(), analyses and numerical verification. Source uncertainty remains explicit for the original image-derived plan and supplemental NIST study. In the exactly repeated public-frame pair, individual mode direction and SRSS values depend on the eigenbasis; grouped CQC is invariant. A small SRSS difference for one chosen basis does not validate SRSS for repeated modes.
 ''')
     sections.append('''## 8. Sensitivities, limitations and acceptance decisions
 
@@ -201,12 +204,21 @@ What generalised was the builder, mass assignment, signed quantities(), analyses
         ['Rigid floors, no physical offsets','Changes torsion and joint compatibility','Membrane/shell-floor and verified-offset comparisons'],
         ['Fixed base and first-order elasticity','No foundation flexibility or nonlinear/geometric feedback','Soil/foundation data, P-Delta and capacity studies'],
         ['x-only excitation, no time history','No independent y demand or actual acceleration history','Additional directional/record analyses outside current scope'],
-        ['Assumed NIST sections / column discrepancy','Periods, sharing and source credibility depend on unverified data','Verified full model or a better specified public comparator']])+'''
+        ['Public-frame adaptation','Original beam nonlinearity and load/material values are not reproduced','Explicit source property mapping and course normalisation retained; NIST remains supplemental']])+'''
 ### Current judgement
 
 The retained idealisation passes numerical consistency, force equilibrium, the one-floor hand benchmark and the controlled compatibility experiment. It supports a comparative explanation of periods, modal correlation, drift and torsion under the stated educational input. It does not establish site-specific hazard, reinforcement capacity, source geometry certainty or complete code compliance.
 
-The student must still confirm the briefing and source connections, supply or confirm the L10 spectrum basis, and write a personal acceptance/rejection/amendment. The pre-solve proposal is not relabelled as a signed student prediction. The existing unrun mass-revision template remains available for a genuinely prospective student-authored prediction before a later calculation.
+The requested complete [briefing and engineering judgement](HW4/Step_11_Briefing_and_Engineering_Judgement.md) are provided with AI assistance and actual timing disclosed. Independent student review/signoff is not fabricated. The original baseline is preserved; the following new experiment was predicted by the agent in commit d1a37b1 and mapped in 8976e29 before its first solve.
+
+### Prospective mass-definition experiment
+'''+table(['Quantity','8.75 kN/m2/g baseline','1 t/m2 new case','Prediction / judgement'],[
+        ['Floor mass','164.666794 t','184.615000 t','Ratio 9.81/8.75 = 1.121143'],
+        ['First period','0.384449 s','0.407070 s','All periods scale by sqrt(r) = 1.058840'],
+        ['Static base shear','565.383 kN','633.876 kN','Same plateau; V scales by r'],
+        ['Static roof displacement','3.989550 mm','4.472856 mm','Same K; displacement scales by r'],
+        ['Mode shapes / participation','Original modes','Same physical shapes and fractions','Minimum MAC = 1; seven declared comparisons pass']])+'''
+The mode normalisation changes with mass, not the physical shapes. Higher-mode periods move on the short-period branch, so CQC response is not assumed to be an exact global r multiple. This is genuine prospective agent workflow evidence, not a backdated claim of student authorship.
 ''')
     for x in results[1:]:
         name=x['building'];rows=x['modal']['rows'][:6]
@@ -221,23 +233,26 @@ The student must still confirm the briefing and source connections, supply or co
 
 The original Step 09 review is retained in [the earlier continuous report](HW4_Step_09_Review_Report.md). Historical files remain evidence rather than competing current-status paragraphs in the body. The original student instruction, pre-solve proposal, failed attempts, numerical results and later revisions remain separate.
 
+The [R2 report](HW4_Review_Report_R2.md), original figure directory and R2 PDF/ZIP remain preserved. NIST and the new mass case are supplemental studies, while the primary comparison is Plan3, the specified eccentric core, and the public OpenSees frame.
+
 '''+table(['Evidence','Location / purpose'],[
         ['Student instruction / proposal','[Actual instruction](HW4/records/Step_00_Student_Instructions.md); [agent proposal and pre-solve predictions](HW4/records/Step_00_PreSolve_Briefing_Proposal.md)'],
         ['Connection / source audit','[Plan 3 input mapping](HW4/inputs/Plan3.json); [paired source hashes](HW4/records/Step_01_Inherited_Source_Hashes_R2.json)'],
-        ['Primary result / same pipeline','[Plan 3 results](HW4/outputs/Plan3/results.json); [demonstrator](HW4/outputs/Eccentric_Core_Demonstrator/results.json); [NIST conditional](HW4/outputs/NIST_Conditional/results.json)'],
-        ['Independent numerical review','[2037 independent checks](HW4/records/Step_05_Independent_Validation.json); numerical agreement is not source/human acceptance'],
+        ['Primary result / same pipeline','[Plan 3 results](HW4/outputs/Plan3/results.json); [demonstrator](HW4/outputs/Eccentric_Core_Demonstrator/results.json); [public frame](HW4/outputs/OpenSees_Public_Frame/results.json)'],
+        ['Independent numerical review','[Original 2037 checks](HW4/records/Step_05_Independent_Validation.json); [1048 new-case checks](HW4/records/Step_11_New_Cases_Independent_Validation.json); numerical agreement is not student signoff'],
         ['Actual hook rejection / repair','[Staged malformed and numerically corrupted fixtures](HW4/records/Step_05_Actual_Hook_Exercise.json); original index object restored'],
         ['Hand / mechanism benchmark','[Retained HW3 hand comparison and compatibility experiment](HW4/outputs/Plan3/Step_07_Compatibility_Diagnostic.json)'],
         ['Member demand / stability','[Detailed force and qualified stability readout](HW4/Step_07_Member_Forces_and_Stability.md)'],
         ['Readable history / iterations','[English Git history and patches](HW4/records/git_evidence/History_English.md); [actual iteration log](HW4/records/Iteration_Log.md)'],
-        ['Human review','[Pending decisions](HW4/records/Student_Review_Pending.md); [unrun prospective revision template](HW4/records/Student_Prospective_Revision_Template.md)']])+'''
+        ['Briefing and judgement','[Complete AI-assisted text](HW4/Step_11_Briefing_and_Engineering_Judgement.md); [actual mass prediction comparison](HW4/outputs/Step_11_Mass_Prediction_Comparison.json)'],
+        ['Source completeness','[Public frame source values](HW4/sources/OpenSees_Public_Frame_Parameters.json); [spectrum basis](HW4/records/Step_11_Spectrum_Basis.md)']])+'''
 Use [the reproduction guide](HW4/README.md) and the actual runtime versions in [project verification](HW4/records/Step_08_Project_Verification.json). No API key or Git is needed to inspect retained calculations. Run numerical scripts in a separate copy to preserve original timestamps and evidence. No fresh model reading, student prediction or source survey is fabricated by replaying a script.
 
 The report and figures are generated from the retained results.json files. The reading PDF embeds actual images and rendered tables; it is not a printout of Markdown syntax. Local Markdown links resolve in the repository; PDF evidence links point to the public HW4 branch for portability.
 
 ```text
 python HW4/scripts/make_report.py
-python HW4/scripts/render_report.py
+python HW4/scripts/render_report.py --revision R3
 python HW4/scripts/verify_project.py
 ```
 
@@ -245,6 +260,10 @@ Rendering requires reportlab and pypdf in addition to the numerical environment.
 ''')
     text=(BREAK.join(sections)).replace('kN2','kN^2')
     (ROOT/'HW4_Final_Report.md').write_text(text+'\n',encoding='utf-8',newline='\n')
+    with (HW/'outputs/Comparison_R3.csv').open('w',encoding='utf-8',newline='')as f:
+        writer=csv.writer(f);writer.writerow(['building','analysis','base_shear_kN','roof_CM_x_mm','max_corner_drift_percent','max_torsion_ratio'])
+        for case in results:
+            for row in summary_rows(case):writer.writerow([case['building'],*row])
     print('Rebuilt current report with',len(sections),'planned sections/pages; old Step09 retained')
 
 

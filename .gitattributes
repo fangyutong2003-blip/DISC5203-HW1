@@ -1,4 +1,6 @@
 HW4_Final_Report.md text eol=lf
 HW4_Step_09_Review_Report.md text eol=lf
 HW4_Reading_Report_R2.html text eol=lf
+HW4_Reading_Report_R3.html text eol=lf
+HW4_Review_Report_R2.md text eol=lf
 output/pdf/*.pdf -text

@@ -1,5 +1,9 @@
 # Pending student review - not agent signoff
 
+## Current Step11 status
+
+The student subsequently delegated remaining drafting. Complete AI-assisted briefing, explanations and judgement are in Step_11_Briefing_and_Engineering_Judgement.md. The extra mass case was predicted and run with prospective Git records. The public frame replaces NIST in the main comparison; NIST remains supplemental. Spectrum shape is independently sourced and the educational amplitude explicitly justified. No drafting blanks remain in the current text. Independent student signoff is not recorded or fabricated. The list below preserves the earlier review-stage record.
+
 The student authorised autonomous progress on 2026-11-30 while away. The following human actions remain unperformed. Numerical passes do not complete these actions.
 
 1. Read Step_00_PreSolve_Briefing_Proposal.md and confirm or amend geometry, supports, mass, cracking, spectrum and frame connections in the student's own words. The current proposal and predictions were agent-authored before solving; they are not retroactively student-authored.
